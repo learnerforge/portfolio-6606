@@ -2,39 +2,101 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#05050c" />
-    <meta name="color-scheme" content="dark" />
+    <title>Ganesh Bakkera — AI / ML engineer</title>
     <meta
       name="description"
-      content="Ganesh Bakkera — AI/ML Engineer & full-stack developer. Motion-built portfolio of AI products, LLM systems and full-stack applications, engineered end-to-end."
+      content="I build AI products and the systems underneath: agent memory, retrieval, evaluation, and the APIs that keep them running. Six case studies, all with public source."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ganesh Bakkera — Portfolio" />
-    <meta property="og:title" content="Ganesh Bakkera · AI / ML Engineer" />
+    <meta name="author" content="Ganesh Bakkera" />
+    <meta name="theme-color" content="#F4EFE3" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Self-hosted, subset to Latin. Preload only the faces used above the fold. -->
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-wght-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Ganesh Bakkera" />
+    <meta property="og:title" content="Ganesh Bakkera — AI / ML engineer" />
     <meta
       property="og:description"
-      content="Motion-built portfolio of AI products, LLM systems and full-stack applications, engineered end-to-end."
+      content="AI products and the systems underneath: agent memory, retrieval, evaluation, and the APIs that keep them running."
     />
-    <meta property="og:image" content="/images/profile/ganesh-avatar.svg" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ganesh Bakkera · AI / ML Engineer" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ganesh Bakkera, AI / ML engineer — warm paper page with the headline 'I build AI products and the systems underneath.'" />
+    <meta property="profile:first_name" content="Ganesh" />
+    <meta property="profile:last_name" content="Bakkera" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ganesh Bakkera — AI / ML engineer" />
     <meta
       name="twitter:description"
-      content="Motion-built portfolio of AI products, LLM systems and full-stack applications, engineered end-to-end."
+      content="AI products and the systems underneath: agent memory, retrieval, evaluation, and the APIs that keep them running."
     />
-    <meta name="twitter:image" content="/images/profile/ganesh-avatar.svg" />
-    <title>Ganesh Bakkera · AI / ML Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:image" content="/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ganesh Bakkera",
+        "jobTitle": "AI / ML engineer",
+        "email": "mailto:bakkeraganesh@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hyderabad",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Mahatma Gandhi Institute of Technology, Hyderabad"
+        },
+        "sameAs": [
+          "https://github.com/learnerforge",
+          "https://www.linkedin.com/in/ganesh-bakkera-898a0331b",
+          "https://leetcode.com/u/thinker_246606/"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; font-family: Georgia, serif; color: #191712; background: #f4efe3;">
+        <h1 style="font-size: 2rem; line-height: 1.1;">Ganesh Bakkera — AI / ML engineer</h1>
+        <p style="line-height: 1.7;">
+          This page is a small React app. The short version: I build AI products and the systems
+          underneath — agent memory, retrieval, evaluation, and the APIs that keep them running.
+        </p>
+        <p style="line-height: 1.7;">
+          Source: <a href="https://github.com/learnerforge" style="color: #9c451d;">github.com/learnerforge</a>.
+          Email: <a href="mailto:bakkeraganesh@gmail.com" style="color: #9c451d;">bakkeraganesh@gmail.com</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

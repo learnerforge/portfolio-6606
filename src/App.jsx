@@ -1,53 +1,123 @@
-import { useState } from 'react'
-import { portfolio } from './content/portfolio'
-import { Backdrop, Nav, Preloader, ScrollProgress } from './site/ambient'
-import { CursorAmbient, Marquee } from './site/kit'
-import About from './site/about'
-import Work from './site/work'
-import Hero from './site/hero'
-import { Contact, Footer } from './site/contact'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { projects } from './content/portfolio'
+import { About } from './site/About'
+import { Approach } from './site/Approach'
+import { CaseStudy } from './site/CaseStudy'
+import { CommandPalette } from './site/CommandPalette'
+import { Contact } from './site/Contact'
+import { Footer } from './site/Footer'
+import { Hero } from './site/Hero'
+import { Nav } from './site/Nav'
+import { Work } from './site/Work'
 
-const MARQUEE_ROWS = [
-  [...(portfolio.profile.roles ?? []), ...(portfolio.about.focus ?? [])],
-  [...(portfolio.personality.thingsIBuild ?? []), ...(portfolio.openTo ?? [])],
-]
+function caseFromHash() {
+  const match = window.location.hash.match(/^#case-([a-z0-9-]+)$/i)
+  return match ? match[1] : null
+}
 
 export default function App() {
-  const [booted, setBooted] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [caseId, setCaseId] = useState(caseFromHash)
+  const pushed = useRef(false)
+  const wasOpen = useRef(Boolean(caseId))
+  const initial = useRef(true)
+
+  const project = projects.find((item) => item.id === caseId) ?? null
+  const next = project ? projects[(projects.indexOf(project) + 1) % projects.length] : null
+
+  /* The URL is part of the case study: every one is deep-linkable, and closing
+     returns to the section the reader came from instead of dumping them on a
+     blank history entry. */
+  useEffect(() => {
+    const target = caseId ? `#case-${caseId}` : ''
+    const alreadyOpen = wasOpen.current
+    const onInitialLoad = initial.current
+    wasOpen.current = Boolean(caseId)
+    initial.current = false
+
+    if (caseId) {
+      if (alreadyOpen) {
+        window.history.replaceState({ caseId }, '', target)
+      } else if (window.location.hash === target) {
+        /* The browser already created this entry (anchor click or a hash the
+           reader pasted). Only a first-load deep link has no entry to go back
+           to; everything else closes with history.back(). */
+        if (onInitialLoad) {
+          window.history.replaceState({ caseId }, '', target)
+        } else {
+          pushed.current = true
+        }
+      } else {
+        window.history.pushState({ caseId }, '', target)
+        pushed.current = true
+      }
+      return
+    }
+
+    if (window.location.hash.startsWith('#case-')) {
+      if (pushed.current) {
+        pushed.current = false
+        window.history.back()
+      } else {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      }
+    }
+  }, [caseId])
+
+  useEffect(() => {
+    const onHash = () => setCaseId(caseFromHash())
+    window.addEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onHash)
+    }
+  }, [])
+
+  useEffect(() => {
+    const onKey = (event) => {
+      const command = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
+      if (command) {
+        event.preventDefault()
+        setPaletteOpen((value) => !value)
+        return
+      }
+      const target = event.target
+      const typing =
+        target instanceof HTMLElement &&
+        (target.closest('input, textarea, select, [contenteditable="true"]') !== null)
+      const dialogOpen = document.querySelector('dialog[open]') !== null
+      if (event.key === '/' && !typing && !dialogOpen && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault()
+        setPaletteOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const closeCase = useCallback(() => setCaseId(null), [])
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-surface-2 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-ink focus:shadow-deep"
-      >
+      <a className="skip" href="#main">
         Skip to content
       </a>
-      {!booted && <Preloader onDone={() => setBooted(true)} />}
 
-      <Backdrop />
-      <ScrollProgress />
-      <CursorAmbient />
+      <Nav onSearch={() => setPaletteOpen(true)} />
 
-      <Nav />
-
-      <main id="main" className="relative z-[5]">
+      <main id="main" tabIndex={-1}>
         <Hero />
-
-        <div aria-hidden="true" className="relative my-8 flex flex-col gap-6 overflow-hidden py-4">
-          <Marquee items={MARQUEE_ROWS[0]} speed={30} className="text-sm" />
-          <Marquee items={MARQUEE_ROWS[1]} speed={22} reverse className="text-[11px] text-fainter" />
-        </div>
-
         <Work />
+        <Approach />
         <About />
         <Contact />
       </main>
 
       <Footer />
 
-      <div className="noise" aria-hidden="true" />
-      <div className="vignette" aria-hidden="true" />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CaseStudy project={project} next={next} onClose={closeCase} onNext={setCaseId} />
     </>
   )
 }

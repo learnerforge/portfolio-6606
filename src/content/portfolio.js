@@ -1,264 +1,354 @@
-export const portfolio = {
-  os: {
-    name: 'GANESH OS',
-    version: 'v4.0.0',
-    user: 'ganesh',
-    hostname: 'portfolio'
-  },
+/* ---------------------------------------------------------------------------
+   Single source of truth.
+   Rule for this file: every number below is one that appears in a repository,
+   a README, or a shipped interface. If a figure can't be backed up, it is left
+   out rather than rounded up.
+   --------------------------------------------------------------------------- */
 
-  profile: {
-    name: 'Ganesh Bakkera',
-    first: 'Ganesh',
-    last: 'Bakkera',
-    monogram: 'GB',
-    roles: ['AI / ML Engineer', 'Full Stack Developer', 'LLM & NLP Builder'],
-    core: 'AI / ML Engineer',
-    tagline: 'From specification to deployment — AI products and full-stack systems, built end-to-end.',
-    location: 'Hyderabad, Telangana, India',
-    email: 'bakkeraganesh@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/ganesh-bakkera-898a0331b',
-    linkedinHandle: 'ganesh-bakkera-898a0331b',
+export const site = {
+  name: 'Ganesh Bakkera',
+  first: 'Ganesh',
+  last: 'Bakkera',
+  monogram: 'GB',
+  role: 'AI / ML engineer',
+  location: 'Hyderabad, India',
+  timezone: 'Asia/Kolkata',
+  email: 'bakkeraganesh@gmail.com',
+  availability: 'Open to AI/ML internships and research collaborations',
+  current: {
+    role: 'Research Intern',
+    company: 'BrightPitch',
+    period: 'Oct 2024 — present',
+    focus: 'agent memory, tool use, and agentic workflows',
+  },
+  links: {
     github: 'https://github.com/learnerforge',
     githubHandle: 'learnerforge',
-    avatar: '/images/profile/ganesh-avatar.svg'
+    linkedin: 'https://www.linkedin.com/in/ganesh-bakkera-898a0331b',
+    linkedinHandle: 'ganesh-bakkera-898a0331b',
   },
-
-  about: {
-    paragraphs: [
-      'I am Ganesh Bakkera, a Computer Science & Engineering student (AI & Machine Learning) at Mahatma Gandhi Institute of Technology, Hyderabad.',
-      'I design, build, and ship complete solutions — not demos. From pure-CSS art to production AI SaaS, I take ideas from specification to deployment with clean architecture, documentation, and observability.'
-    ],
-    focus: [
-      'Artificial Intelligence', 'Machine Learning', 'LLM Integration', 'NLP',
-      'Agentic Workflows', 'Full Stack Systems', 'System Design', 'Production ML'
-    ],
-    stats: [
-      { value: 10, suffix: '+', label: 'Repositories shipped' },
-      { value: 6, suffix: '', label: 'Production-grade projects' },
-      { value: 1, suffix: '', label: 'Flagship AI product' },
-      { value: 30, suffix: 's', label: 'Repo quality audits' }
-    ]
-  },
-
-  skills: {
-    languages: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML / CSS', 'Bash'],
-    frontend: ['React', 'Vite', 'Tailwind CSS', 'Motion', 'GSAP', 'Three.js / WebGL'],
-    backend: ['FastAPI', 'Flask', 'Node.js', 'PostgreSQL', 'SQLAlchemy', 'REST / WebSockets'],
-    devops: ['Docker', 'CI/CD', 'Git & GitHub', 'Vercel', 'Cloudflare Tunnel', 'Linux'],
-    ai: ['LLMs & Prompt Engineering', 'NLP (spaCy, TextRank)', 'scikit-learn', 'Agentic Workflows', 'CopilotKit', 'Gemini / OpenAI APIs']
-  },
-
-  experience: [
-    {
-      company: 'BrightPitch',
-      role: 'Research Intern',
-      period: 'Oct 2024 — Present',
-      type: 'Remote',
-      current: true,
-      points: [
-        'Exploring AI agents, agent memory, and agentic workflows with CopilotKit',
-        'Building tool-use and agent-skill ecosystems for real products'
-      ]
-    }
+  elsewhere: [
+    { label: 'LeetCode', href: 'https://leetcode.com/u/thinker_246606/' },
+    { label: 'CodeChef', href: 'https://www.codechef.com/users/ganesh_122006' },
+    { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/bakkeraganesh' },
+    { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/profile/bakkerarbgl' },
   ],
-
-  openTo: ['AI / ML internships', 'Research collaborations', 'Hackathon teams', 'Open-source contributions'],
-
-  education: [
-    {
-      degree: 'B.Tech',
-      program: 'Computer Science & Engineering (Artificial Intelligence & Machine Learning)',
-      institution: 'Mahatma Gandhi Institute of Technology (MGIT)',
-      location: 'Hyderabad, Telangana',
-      period: '2024 — 2028',
-      coursework: [
-        'Data Structures & Algorithms', 'Artificial Intelligence', 'Machine Learning',
-        'Database Management Systems', 'Operating Systems', 'Computer Networks',
-        'Software Engineering', 'Computer Organization', 'Web Development'
-      ]
-    }
-  ],
-
-  projects: [
-    {
-      id: 'pathforge-ai',
-      num: '01',
-      title: 'PathForge AI',
-      subtitle: 'AI-guided roadmap generator',
-      flagship: true,
-      tags: ['FastAPI', 'PostgreSQL 16', 'SQLAlchemy', 'React 18', 'Zustand', 'JWT + OAuth', 'Docker'],
-      description: 'Imports 87 real roadmaps from roadmap.sh, renders every topic as an interactive node graph, and enriches it with AI explanations, quizzes, and weekly study plans.',
-      longDescription: 'A flagship demonstration of end-to-end product engineering: data ingestion, async backend architecture, interactive visualization, and AI-assisted pedagogy — all behind authenticated, containerized infrastructure. 9,444 topics imported with staged caching for smooth ReactFlow rendering.',
-      stack: 'FastAPI · PostgreSQL 16 · SQLAlchemy (async) · React 18 · Zustand · ReactFlow · Docker',
-      github: 'https://github.com/learnerforge/Roadmaps-generator',
-      gradient: 'from-indigo-500 via-violet-500 to-fuchsia-500',
-      highlight: ['87 roadmaps', '9,444 topics', 'Async FastAPI', 'Dockerized']
-    },
-    {
-      id: 'ai-github-repo-analyzer',
-      num: '02',
-      title: 'Repo Quality Analyzer',
-      subtitle: '9-dimension GitHub audits in 30s',
-      tags: ['FastAPI', 'httpx', 'spaCy', 'TextRank', 'Q-Learning', 'NLP'],
-      description: 'Paste any GitHub URL and receive a 9-dimension quality analysis in under 30 seconds — deterministic offline NLP with a self-improving reinforcement-learning tuner.',
-      stack: 'FastAPI · httpx · spaCy · TextRank · TF-IDF · Q-Learning',
-      github: 'https://github.com/learnerforge/AI-GitHub-Repository-Analyzer',
-      gradient: 'from-sky-500 via-indigo-500 to-violet-500',
-      highlight: ['30s audits', 'Q-Learning tuner', 'Offline NLP']
-    },
-    {
-      id: 'remote-mouse',
-      num: '03',
-      title: 'Remote Mouse',
-      subtitle: 'Your phone becomes a wireless mouse',
-      tags: ['Flask', 'Socket.IO', 'PyAutoGUI', 'pynput', 'Cloudflare Tunnel'],
-      description: 'Turns your phone into a wireless mouse and media remote. Zero phone-side install — the laptop runs a Python server and the phone simply opens a URL.',
-      stack: 'Flask · Socket.IO · PyAutoGUI · pynput · Cloudflare Tunnel',
-      github: 'https://github.com/learnerforge/Remote_Mouse',
-      gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
-      highlight: ['0-install client', 'Media remote', 'Daily CI audits']
-    },
-    {
-      id: 'nexasite',
-      num: '04',
-      title: 'NexaSite',
-      subtitle: 'Production landing-page template',
-      tags: ['React 19', 'Vite', 'Tailwind CSS v4', 'AOS'],
-      description: 'A professional, responsive business landing-page template with a 3-mode theme system and polished scroll interactions — production-ready for freelancers and startups.',
-      stack: 'React 19 · Vite · Tailwind CSS v4 · AOS',
-      github: 'https://github.com/learnerforge/NexaSite',
-      gradient: 'from-amber-400 via-orange-500 to-rose-500',
-      highlight: ['3-mode theming', 'A11y validated forms', 'Responsive']
-    },
-    {
-      id: 'js-components',
-      num: '05',
-      title: 'JS Components',
-      subtitle: 'Open-source 3D component library',
-      tags: ['JavaScript', 'GLSL', 'WebGL', 'Three.js', '3D Web'],
-      description: 'A production-grade, open-source 3D component library for the web — 29 hand-built components including animated heroes, GLSL shaders, particle systems, scroll-driven scenes, and model viewers.',
-      stack: 'JavaScript · GLSL · WebGL · Three.js',
-      github: 'https://github.com/learnerforge/JS_Components',
-      gradient: 'from-fuchsia-500 via-purple-500 to-indigo-500',
-      highlight: ['29 components', 'GLSL shaders', 'MIT licensed']
-    },
-    {
-      id: 'push-to-github',
-      num: '06',
-      title: 'push-to-github',
-      subtitle: 'Automatic Git repo manager',
-      tags: ['Python', 'Git', 'CLI', 'Automation'],
-      description: 'The safe, automatic Git repository manager for your local machine — discovers, scans, synchronizes, commits, pushes, verifies, and monitors all your repositories with safety gates.',
-      stack: 'Python · Git · CLI Automation',
-      github: 'https://github.com/learnerforge/push-to-github',
-      gradient: 'from-slate-500 via-gray-500 to-zinc-600',
-      highlight: ['Safety gates', 'HTML activity report', 'Cross-repo monitor']
-    }
-  ],
-
-  expertise: [
-    { domain: 'LLM Integration', level: 'Advanced', detail: 'Gemini 2.0, GPT-4o-mini fallback, prompt engineering, structured output' },
-    { domain: 'NLP', level: 'Advanced', detail: 'TextRank, TF-IDF, spaCy, extractive summarization, entity extraction' },
-    { domain: 'Machine Learning', level: 'Intermediate', detail: 'scikit-learn, Random Forest, Decision Trees, model evaluation' },
-    { domain: 'Reinforcement Learning', level: 'Intermediate', detail: 'Q-learning tuners applied to real scoring systems' },
-    { domain: 'Agentic Workflows', level: 'Exploring', detail: 'Agent memory, tool-use, agent-skill ecosystems, CopilotKit' }
-  ],
-
-  achievements: [
-    {
-      title: 'Flagship Product',
-      org: 'PathForge AI',
-      desc: 'Built PathForge AI end-to-end — 87 roadmaps and 9,444 topics shipped with AI explanations, quizzes, and weekly study plans.',
-      tag: '2026'
-    },
-    {
-      title: 'Consistent Shipping',
-      org: 'Remote Mouse',
-      desc: 'Remote_Mouse updated daily with CI security audits — a real-world device-control tool in daily use.',
-      tag: '2026'
-    },
-    {
-      title: 'Open Source',
-      org: 'Repo Quality Analyzer',
-      desc: 'MIT-licensed repository analysis engine combining NLP, security tooling, and reinforcement learning.',
-      tag: '2026'
-    },
-    {
-      title: 'Deep Research',
-      org: 'BrightPitch',
-      desc: 'Active exploration of AI agents, agent memory, agentic workflows, and CopilotKit.',
-      tag: '2024 — Present'
-    }
-  ],
-
-  certifications: [
-    { name: 'AWS Cloud Foundations', issuer: 'AWS' },
-    { name: 'Cloud Infrastructure', issuer: 'Oracle' },
-    { name: 'Programming & Data Science', issuer: 'NPTEL' },
-    { name: 'Cybersecurity Essentials', issuer: 'Cisco' }
-  ],
-
-  codingProfiles: [
-    { name: 'LeetCode', url: 'https://leetcode.com/u/thinker_246606/' },
-    { name: 'GeeksforGeeks', url: 'https://www.geeksforgeeks.org/profile/bakkerarbgl' },
-    { name: 'CodeChef', url: 'https://www.codechef.com/users/ganesh_122006' },
-    { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/bakkeraganesh' },
-    { name: 'Reddit', url: 'https://www.reddit.com/user/ganesh_2006_/' },
-    { name: 'X', url: 'https://x.com/ganesh_047' }
-  ],
-
-  personality: {
-    thingsIBuild: [
-      'AI products end-to-end', 'LLM integrations', 'Agentic systems',
-      'Full-stack web apps', 'Repo tooling & automation', 'Creative web UI'
-    ],
-    currentlyLearning: [
-      'Agent memory', 'CopilotKit', 'Reinforcement Learning', '3D web graphics'
-    ],
-    terminal: [
-      { cmd: 'whoami', out: 'ganesh — AI/ML engineer & full-stack builder' },
-      { cmd: 'ls ./now', out: 'working on  →  agent memory + tool-use ecosystems' },
-      { cmd: 'cat ./goal.toml', out: 'ship one production-grade product per semester' },
-      { cmd: 'status --energy', out: '92% · grinding, learning, shipping' }
-    ]
-  }
 }
 
-export const staticRepos = [
+export const hero = {
+  kicker: 'AI / ML engineer — Hyderabad, India',
+  headline: ['I build AI products', 'and the systems underneath'],
+  intro:
+    'Computer science student at MGIT and research intern at BrightPitch. I work on agent memory and tool use, and build the parts that keep an AI feature alive outside a demo: schemas, retrieval, evaluation, and error states.',
+  primary: { label: 'Read the case studies', href: '#work' },
+  secondary: { label: 'Email me', href: 'mailto:bakkeraganesh@gmail.com' },
+  figures: [
+    { value: '87', label: 'roadmaps imported', href: '#case-pathforge-ai' },
+    { value: '9,444', label: 'topics in the graph', href: '#case-pathforge-ai' },
+    { value: '9', label: 'audit dimensions', href: '#case-repo-analyzer' },
+    { value: '29', label: 'open-source components', href: '#case-js-components' },
+  ],
+}
+
+/* Case studies follow the same shape so the reading experience is consistent:
+   context -> what was built -> one decision -> outcome -> architecture. */
+export const projects = [
   {
-    name: 'Roadmaps-generator',
-    description: 'PathForge AI — AI-guided roadmap generator with 87 roadmaps and 9,444 interactive topics.',
-    language: 'Python',
-    html_url: 'https://github.com/learnerforge/Roadmaps-generator'
+    id: 'pathforge-ai',
+    index: '01',
+    title: 'PathForge AI',
+    tagline: 'An AI-guided roadmap generator for people who bounce off tutorial lists.',
+    listNote: '87 roadmaps, 9,444 topics, AI explanations and study plans.',
+    status: 'Flagship',
+    stack: ['FastAPI', 'PostgreSQL 16', 'async SQLAlchemy', 'React 18', 'Zustand', 'ReactFlow', 'Docker'],
+    repo: 'https://github.com/learnerforge/Roadmaps-generator',
+    context:
+      'Roadmaps are useful until you are forty nodes in and cannot tell what to do next. PathForge imports 87 real roadmaps from roadmap.sh, renders every topic as an interactive graph, and adds explanations, quizzes, and a weekly plan on top.',
+    role: 'Solo build — data import, API, interface, containerised deployment.',
+    built: [
+      'An importer that normalises roadmap.sh data into 9,444 topics in PostgreSQL.',
+      'Async FastAPI endpoints and SQLAlchemy models for graphs, topics, and progress.',
+      'A ReactFlow canvas with staged loading and caching so large roadmaps stay usable.',
+      'AI explanations, quizzes, and weekly study plans behind authenticated access.',
+      'A Dockerised setup with JWT and OAuth sign-in.',
+    ],
+    decision: {
+      title: 'Load a roadmap at a time, not all 9,444 topics',
+      body: 'Handing every node to ReactFlow at once makes the canvas fight the browser. The importer stages topics in Postgres and the client requests one roadmap at a time, caching what it has already seen. The graph keeps its full shape without holding the entire dataset in memory.',
+    },
+    outcomes: [
+      { value: '87', label: 'roadmaps normalised' },
+      { value: '9,444', label: 'topics imported' },
+      { value: '3', label: 'AI surfaces: explain, quiz, plan' },
+    ],
+    architecture: [
+      { label: 'Client', tech: 'React 18 · Zustand · ReactFlow' },
+      { label: 'API', tech: 'FastAPI · async SQLAlchemy · JWT/OAuth' },
+      { label: 'Data', tech: 'PostgreSQL 16' },
+      { label: 'AI layer', tech: 'LLM explanations, quizzes, weekly plans' },
+      { label: 'Deploy', tech: 'Docker' },
+    ],
   },
   {
-    name: 'AI-GitHub-Repository-Analyzer',
-    description: '9-dimension GitHub quality audits in under 30 seconds, with an RL tuner.',
-    language: 'Python',
-    html_url: 'https://github.com/learnerforge/AI-GitHub-Repository-Analyzer'
+    id: 'repo-analyzer',
+    index: '02',
+    title: 'Repository Analyzer',
+    tagline: 'Nine-dimension GitHub audits in under thirty seconds.',
+    listNote: 'Deterministic NLP first, reinforcement learning second.',
+    status: 'Open source',
+    stack: ['FastAPI', 'httpx', 'spaCy', 'TextRank', 'TF-IDF', 'Q-Learning'],
+    repo: 'https://github.com/learnerforge/AI-GitHub-Repository-Analyzer',
+    context:
+      'Pasting a GitHub URL usually gets you a vibe check. This service fetches the repository, reads what is actually there, and returns a scored audit across nine dimensions in under thirty seconds.',
+    role: 'Solo build — crawler, scoring engine, API, tuning loop.',
+    built: [
+      'A FastAPI service that fetches repository metadata and file trees with httpx.',
+      'Documentation and structure analysis with spaCy, TextRank, and TF-IDF.',
+      'Nine scoring dimensions, each returning evidence rather than a bare score.',
+      'A Q-learning tuner that adjusts dimension weights from scored outcomes.',
+    ],
+    decision: {
+      title: 'Score offline first, learn second',
+      body: 'An audit that depends on a paid model call is slower, costs money per request, and fails when the provider does. The scoring pass is deterministic NLP; the reinforcement-learning layer only tunes weights afterwards. The report is reproducible, and the whole thing works without an API key.',
+    },
+    outcomes: [
+      { value: '9', label: 'audit dimensions' },
+      { value: '<30s', label: 'per repository' },
+      { value: '0', label: 'model calls required' },
+    ],
+    architecture: [
+      { label: 'Input', tech: 'GitHub URL via httpx' },
+      { label: 'API', tech: 'FastAPI request pipeline' },
+      { label: 'Analysis', tech: 'spaCy · TextRank · TF-IDF' },
+      { label: 'Tuning', tech: 'Q-learning weight update' },
+      { label: 'Output', tech: 'Nine-dimension report' },
+    ],
   },
   {
-    name: 'Remote_Mouse',
-    description: 'Turn your phone into a wireless mouse and media remote — zero install.',
-    language: 'Python',
-    html_url: 'https://github.com/learnerforge/Remote_Mouse'
+    id: 'remote-mouse',
+    index: '03',
+    title: 'Remote Mouse',
+    tagline: 'Your phone is a better trackpad than your trackpad.',
+    listNote: 'Zero installs on the phone. One URL, then a real wireless mouse.',
+    status: 'In daily use',
+    stack: ['Flask', 'Socket.IO', 'PyAutoGUI', 'pynput', 'Cloudflare Tunnel'],
+    repo: 'https://github.com/learnerforge/Remote_Mouse',
+    context:
+      'Turn a phone into a wireless mouse and media remote without installing anything on the phone. The laptop runs the server; the phone opens a URL. It is used daily, so it has to survive reconnects and browser quirks rather than just demo well.',
+    role: 'Solo build — server, input layer, networking, CI.',
+    built: [
+      'A Flask and Socket.IO server that translates pointer events into desktop input.',
+      'PyAutoGUI and pynput bindings for movement, clicks, scrolling, and media keys.',
+      'A mobile-first control surface served straight from the laptop.',
+      'A Cloudflare Tunnel setup so the phone can connect over HTTPS from another network.',
+      'Daily CI security audits on the repository.',
+    ],
+    decision: {
+      title: 'Put the whole app on the laptop',
+      body: 'A native phone app means an install, a store review, and a second codebase for a tool used in short bursts. Serving the controller from the laptop keeps the phone as a thin browser client: one URL, no permissions prompts, and updates land the moment the server restarts.',
+    },
+    outcomes: [
+      { value: '0', label: 'phone-side installs' },
+      { value: '1', label: 'URL to connect' },
+      { value: 'Daily', label: 'CI security audits' },
+    ],
+    architecture: [
+      { label: 'Client', tech: 'Mobile browser · touch and media controls' },
+      { label: 'Transport', tech: 'Socket.IO over HTTPS' },
+      { label: 'Server', tech: 'Flask on the laptop' },
+      { label: 'Input', tech: 'PyAutoGUI · pynput' },
+      { label: 'Access', tech: 'Cloudflare Tunnel' },
+    ],
   },
   {
-    name: 'NexaSite',
-    description: 'Production landing-page template with a 3-mode theme system.',
-    language: 'React',
-    html_url: 'https://github.com/learnerforge/NexaSite'
+    id: 'js-components',
+    index: '04',
+    title: 'JS Components',
+    tagline: 'A 3D component library that ships as code, not asset packs.',
+    listNote: '29 hand-built WebGL components — shaders, particle scenes, model viewers.',
+    status: 'MIT licensed',
+    stack: ['JavaScript', 'Three.js', 'WebGL', 'GLSL'],
+    repo: 'https://github.com/learnerforge/JS_Components',
+    context:
+      'A production-grade, open-source set of 3D web components: animated heroes, GLSL shaders, particle systems, scroll-driven scenes, and model viewers. Twenty-nine pieces, built to be taken apart.',
+    role: 'Solo build — component design, shaders, documentation.',
+    built: [
+      '29 standalone components covering heroes, particles, shaders, and viewers.',
+      'Procedural scenes generated from geometry and shaders instead of heavyweight assets.',
+      'Scroll and pointer interactions written per component.',
+      'MIT-licensed source with usage notes for each piece.',
+    ],
+    decision: {
+      title: 'Generate the visuals, do not download them',
+      body: 'A 3D hero loses its advantage if it arrives with a 12 MB model and three textures. These scenes are built from geometry, particles, and shaders, so the library stays portable and every effect is editable source rather than a binary asset.',
+    },
+    outcomes: [
+      { value: '29', label: 'components' },
+      { value: '1', label: 'dependency: Three.js' },
+      { value: 'MIT', label: 'licence' },
+    ],
+    architecture: [
+      { label: 'Runtime', tech: 'Vanilla JavaScript' },
+      { label: 'Render', tech: 'Three.js · WebGL' },
+      { label: 'Effects', tech: 'Hand-written GLSL' },
+      { label: 'Assets', tech: 'Procedural geometry only' },
+    ],
   },
   {
-    name: 'JS_Components',
-    description: '29 hand-built 3D web components — heroes, GLSL shaders, particle scenes.',
-    language: 'JavaScript',
-    html_url: 'https://github.com/learnerforge/JS_Components'
+    id: 'push-to-github',
+    index: '05',
+    title: 'push-to-github',
+    tagline: 'A repository cleanup tool with a conscience.',
+    listNote: 'Discovers, scans, commits, pushes — with safety gates and a report.',
+    status: 'Tooling',
+    stack: ['Python', 'Git CLI', 'Automation'],
+    repo: 'https://github.com/learnerforge/push-to-github',
+    context:
+      'A laptop accumulates repositories that are half-committed and half-pushed. This CLI finds them, checks what is safe to publish, and runs the whole loop — scan, commit, push, verify — without silently doing something you will regret.',
+    role: 'Solo build — discovery, safety checks, reporting.',
+    built: [
+      'Repository discovery across a local machine.',
+      'Secret and hygiene checks before anything is staged.',
+      'Commit, push, and post-push verification in one pass.',
+      'An HTML activity report for auditing what changed.',
+    ],
+    decision: {
+      title: 'Stop before the irreversible step',
+      body: 'Most automation scripts optimise for completing the run. This one is designed to stop: a failed check halts the pipeline before a commit is created, and each push is verified afterwards. Recovering from a bad push costs far more than a run that refuses to continue.',
+    },
+    outcomes: [
+      { value: 'Gated', label: 'before every commit' },
+      { value: 'Verified', label: 'after every push' },
+      { value: 'HTML', label: 'activity report' },
+    ],
+    architecture: [
+      { label: 'Discovery', tech: 'Local filesystem scan' },
+      { label: 'Checks', tech: 'Secret and hygiene gates' },
+      { label: 'Action', tech: 'git CLI' },
+      { label: 'Verification', tech: 'Post-push state check' },
+      { label: 'Report', tech: 'Static HTML' },
+    ],
   },
   {
-    name: 'push-to-github',
-    description: 'Automatic, safe Git repository manager with verification and safety gates.',
-    language: 'Python',
-    html_url: 'https://github.com/learnerforge/push-to-github'
-  }
+    id: 'nexasite',
+    index: '06',
+    title: 'NexaSite',
+    tagline: 'A landing-page template that does not look like a template.',
+    listNote: 'React 19, three theme modes, accessible forms.',
+    status: 'Template',
+    stack: ['React 19', 'Vite', 'Tailwind CSS v4', 'AOS'],
+    repo: 'https://github.com/learnerforge/NexaSite',
+    context:
+      'A responsive business landing page built as a starting point for freelancers and small teams: three theme modes, scroll interactions, and a form that holds up for keyboard and screen-reader users.',
+    role: 'Solo build — layout, theming, form accessibility.',
+    built: [
+      'A responsive page structure with three switchable theme modes.',
+      'Scroll-triggered section reveals via AOS.',
+      'Validated, labelled form fields with visible state changes.',
+    ],
+    decision: {
+      title: 'Theme with custom properties, not duplicate styles',
+      body: 'Three themes are three sets of tokens on one component tree. Nothing is forked per mode, so a layout fix lands everywhere at once and the bundle does not carry three copies of the same CSS.',
+    },
+    outcomes: [
+      { value: '3', label: 'theme modes' },
+      { value: '1', label: 'component tree' },
+      { value: 'WCAG', label: 'labelled form controls' },
+    ],
+    architecture: [
+      { label: 'Build', tech: 'Vite' },
+      { label: 'UI', tech: 'React 19 · Tailwind CSS v4' },
+      { label: 'Motion', tech: 'AOS scroll reveals' },
+      { label: 'Output', tech: 'Static bundle' },
+    ],
+  },
+]
+
+/* The judgement section. Every row is a decision made in this repository. */
+export const approach = [
+  {
+    choice: 'React and Vite, built to static files',
+    over: 'Next.js, a CMS, or a database',
+    why: 'This is one page of writing and six case studies. A server runtime would add deployment surface and nothing a reader can see.',
+  },
+  {
+    choice: 'Hand-written CSS with design tokens',
+    over: 'shadcn/ui, Tailwind utilities, or a template',
+    why: 'A component library would pick the spacing scale, the radii, and the type ramp for me. The whole system here is about forty custom properties.',
+  },
+  {
+    choice: 'The native <dialog> element',
+    over: 'A modal package',
+    why: 'Focus handling, Escape, inert background content, and ::backdrop are already in the browser. A dependency would only re-implement them.',
+  },
+  {
+    choice: 'CSS scroll-driven reveals',
+    over: 'Motion or GSAP for this page',
+    why: 'Section entrances run off the main thread, and browsers without support simply show the content. Motion stays out of the bundle.',
+  },
+  {
+    choice: 'Self-hosted Fraunces, Geist, and Geist Mono',
+    over: 'the Google Fonts CDN',
+    why: 'Three OFL-licensed families, subset to Latin, served from the same origin. No third-party request and no font blocking the first paint.',
+  },
+  {
+    choice: 'No WebGL, parallax, or custom cursor',
+    over: 'A Three.js hero and scroll effects',
+    why: 'The work is the visual. A 3D scene would be the heaviest thing on the page and the least informative.',
+  },
+]
+
+export const about = {
+  paragraphs: [
+    'I am Ganesh, a computer science student at Mahatma Gandhi Institute of Technology in Hyderabad, specialising in AI and machine learning. Since October 2024 I have been a research intern at BrightPitch, working on agent memory, tool use, and agentic workflows.',
+    'Most of what I enjoy sits between the model and the user: database schemas, retrieval, retries, evaluation, and the error state nobody demos. I would rather ship one service with a clear README than five prototypes that only run on my laptop.',
+  ],
+  aside: {
+    note: 'I keep a folder of pure-CSS drawings from before I could afford a GPU. It is still the fastest way I know to explain what a layout engine actually does.',
+  },
+  education: {
+    degree: 'B.Tech, Computer Science & Engineering (AI & ML)',
+    institution: 'Mahatma Gandhi Institute of Technology, Hyderabad',
+    period: '2024 — 2028',
+  },
+  certifications: [
+    'AWS Cloud Foundations',
+    'Oracle Cloud Infrastructure',
+    'NPTEL — Programming & Data Science',
+    'Cisco — Cybersecurity Essentials',
+  ],
+  capabilities: [
+    {
+      area: 'AI & ML',
+      items: ['LLM integration', 'Prompt engineering', 'spaCy', 'TextRank', 'scikit-learn', 'Q-learning', 'Agentic workflows', 'CopilotKit'],
+    },
+    {
+      area: 'Backend',
+      items: ['Python', 'FastAPI', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'REST', 'WebSockets'],
+    },
+    {
+      area: 'Frontend',
+      items: ['React', 'JavaScript', 'TypeScript', 'Vite', 'CSS architecture', 'WebGL / GLSL'],
+    },
+    {
+      area: 'Operations',
+      items: ['Docker', 'Git & GitHub', 'CI/CD', 'Linux', 'Cloudflare Tunnel', 'Vercel'],
+    },
+  ],
+}
+
+export const contact = {
+  heading: 'If the problem is hard, I would like to hear about it.',
+  body: 'I am open to AI and ML internships, research collaborations, and open-source work where the outcome is a running system, not a slide deck.',
+  actions: {
+    email: 'bakkeraganesh@gmail.com',
+    subject: 'Hello Ganesh',
+  },
+}
+
+export const nav = [
+  { id: 'work', label: 'Work' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ]

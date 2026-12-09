@@ -1,101 +1,87 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-export function useInView({ threshold = 0.15, once = true, rootMargin = '0px 0px -8% 0px' } = {}) {
-  const ref = useRef(null)
-  const [inView, setInView] = useState(false)
+/** Which section is under the reading line. One observer, no scroll handler. */
+export function useScrollSpy(ids) {
+  const [active, setActive] = useState(ids[0] ?? '')
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (typeof IntersectionObserver === 'undefined') {
-      setInView(true)
-      return
-    }
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return
+
+    const visible = new Map()
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setInView(true)
-            if (once) io.unobserve(e.target)
-          } else if (!once) {
-            setInView(false)
-          }
-        })
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top)
+          else visible.delete(entry.target.id)
+        }
+        const next = ids.find((id) => visible.has(id))
+        if (next) setActive(next)
       },
-      { threshold, rootMargin }
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
     )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [threshold, once, rootMargin])
 
-  return [ref, inView]
+    sections.forEach((section) => io.observe(section))
+    return () => io.disconnect()
+  }, [ids])
+
+  return active
 }
 
-export function usePrefersReducedMotion() {
-  const [reduce, setReduce] = useState(false)
+/** Local time in a fixed zone, refreshed on the minute. */
+export function useClock(timeZone) {
+  const [time, setTime] = useState('')
 
   useEffect(() => {
-    if (typeof matchMedia === 'undefined') return
-    const mq = matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduce(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
+    const format = () => {
+      const now = new Date()
+      setTime(
+        new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone,
+        }).format(now)
+      )
+      return now
+    }
+    format()
+    const id = setInterval(format, 30_000)
+    return () => clearInterval(id)
+  }, [timeZone])
+
+  return time
+}
+
+/** Clipboard with a real success/failure state and a timeout that cleans up. */
+export function useCopy() {
+  const [state, setState] = useState('idle')
+  const timer = useRef(0)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copy = useCallback(async (text) => {
+    clearTimeout(timer.current)
+    try {
+      await navigator.clipboard.writeText(text)
+      setState('copied')
+    } catch {
+      setState('failed')
+    }
+    timer.current = setTimeout(() => setState('idle'), 2600)
   }, [])
 
-  return reduce
+  return [state, copy]
 }
 
-export function useMedia(query, initial = false) {
-  const [matches, setMatches] = useState(initial)
+/** Mac shows ⌘, everywhere else shows Ctrl. Resolved after mount only. */
+export function useShortcutLabel() {
+  const [label, setLabel] = useState('Ctrl K')
 
   useEffect(() => {
-    if (typeof matchMedia === 'undefined') return
-    const mq = matchMedia(query)
-    const update = () => setMatches(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [query])
+    const isMac = /mac|iphone|ipad/i.test(navigator.userAgent)
+    setLabel(isMac ? '⌘ K' : 'Ctrl K')
+  }, [])
 
-  return matches
-}
-
-export function useScrolled(threshold = 24) {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > threshold)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [threshold])
-
-  return scrolled
-}
-
-export function useCountUp(end, { active = true, duration = 1400, start = 0 } = {}) {
-  const [value, setValue] = useState(start)
-
-  useEffect(() => {
-    if (!active) return
-    if (typeof window === 'undefined') return
-    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(end)
-      return
-    }
-    const t0 = performance.now()
-    let raf = 0
-    const tick = (now) => {
-      const p = Math.min((now - t0) / duration, 1)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setValue(start + (end - start) * eased)
-      if (p < 1) raf = requestAnimationFrame(tick)
-      else setValue(end)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [active, end, duration, start])
-
-  return value
+  return label
 }

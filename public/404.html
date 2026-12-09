@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4EFE3" />
+    <title>Page not found — Ganesh Bakkera</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist';
+        src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --paper: #f4efe3;
+        --ink: #191712;
+        --muted: #665f51;
+        --rule: #d7cfbd;
+        --copper: #9c451d;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Geist', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        width: min(100% - 40px, 1240px);
+        margin-inline: auto;
+      }
+
+      header {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.6rem;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding-block: clamp(4rem, 12vw, 8rem);
+      }
+
+      .code {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--copper);
+      }
+
+      h1 {
+        max-width: 15ch;
+        margin: 1.2rem 0 0;
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.6rem, 7vw + 0.5rem, 5.6rem);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+
+      p {
+        max-width: 46ch;
+        margin: 1.5rem 0 0;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0.75rem 1.15rem;
+        background: var(--copper);
+        border: 1px solid var(--copper);
+        color: var(--paper);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .button:hover { background: #7c3414; border-color: #7c3414; }
+
+      .link {
+        color: inherit;
+        font-size: 0.875rem;
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 0.2rem;
+      }
+
+      .link:hover { color: var(--copper); border-color: var(--copper); }
+
+      footer {
+        border-top: 1px solid var(--rule);
+        padding-block: 1.25rem;
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.64rem;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+
+      :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true">GB</span>
+          Ganesh Bakkera
+        </a>
+        <a class="link" href="/#work">Work</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <p class="code">404 — wrong address</p>
+        <h1>This page was never built.</h1>
+        <p>
+          No route lives at this address. The six case studies, the approach notes, and the
+          contact details are all on the home page.
+        </p>
+        <div class="actions">
+          <a class="button" href="/">Back to the home page</a>
+          <a class="link" href="mailto:bakkeraganesh@gmail.com">Email me</a>
+          <a class="link" href="https://github.com/learnerforge">GitHub</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">Ganesh Bakkera — AI / ML engineer, Hyderabad</div>
+    </footer>
+  </body>
+</html>

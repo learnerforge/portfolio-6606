@@ -1,81 +1,153 @@
-# Ganesh Bakkera — Portfolio
+# Ganesh Bakkera — portfolio
 
-Personal portfolio of **Ganesh Bakkera** — AI/ML Engineer & Full Stack Developer.
-A deploy-ready single-page app built with **Vue 3, Three.js, and GSAP**, styled in a dark immersive "neo-orbit" theme (deep ink + cyan/violet gradient + glass + noise).
+Personal site for **Ganesh Bakkera**, an AI / ML engineer in Hyderabad. It is a
+single-page React app with six case studies, a real command palette, and
+deep-linkable dialogs. No CMS, no analytics, no chat widget pretending to be me.
 
-![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs) ![Three.js](https://img.shields.io/badge/Three.js-r185-000000?logo=threedotjs) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite) ![GSAP](https://img.shields.io/badge/GSAP-3-88CE02)
+> The site is deliberately not a template. It is a warm-paper editorial layout
+> with one accent, self-hosted type, and motion that is either native CSS or not
+> there at all.
 
-## Highlights
+## Stack
 
-- **3D hero** — holographic core (wireframe icosahedron, particle shell, orbit rings, galaxy field) rendered with Three.js and choreographed by a GSAP intro sequence. Initialized after first paint so page load stays snappy
-- **Particle backdrop** — lazy-initialized Three.js cloud behind the projects banner (via IntersectionObserver, constant opacity)
-- **GSAP reveals** — every section fades/slides in as it scrolls into view (`data-reveal` attributes)
-- **Cohesive icon system** — all emojis replaced by a single 24×24 / 1.6-stroke inline SVG icon set
-- **Case-study modal**, typed hero roles, infinite marquee, cursor glow, scroll progress bar, boot overlay
-- Perf-minded: capped pixel ratio, no full-screen noise overlay, no backdrop-blur on cards
+| Layer | Choice | Why |
+| --- | --- | --- |
+| UI | React 19 + Vite 6 | One page, six dialogs. A server runtime would add deployment surface with nothing visible to show for it. |
+| Styles | Hand-written CSS in `src/styles/global.css` | The spacing scale, type ramp, and radii are decisions, not library defaults. |
+| Dialogs | Native `<dialog>` | Focus trap, Escape, inert background, and `::backdrop` are browser behaviour. No modal package. |
+| Motion | CSS animations + `animation-timeline: view()` | Reveals run off the main thread. Browsers without support simply show the content. |
+| Palette | Hand-written | ~200 lines, keyboard-navigable, no `cmdk` dependency. |
+| Type | Fraunces, Geist, Geist Mono | Self-hosted WOFF2, Latin subset, ~140 KB total. All three are OFL-1.1. |
 
-## Sections
+There is no Tailwind, no component library, no animation runtime, and no icon
+package. The entire icon set is a dozen inline SVG paths in `src/site/icons.jsx`.
 
-- Cover hero · About · Experience · Education · Projects (with case-study modal)
-- AI/ML Expertise · Achievements · Certifications · Coding Profiles · Skills · Contact
-
-## Getting Started
-
-```bash
-npm install        # install dependencies
-npm run dev        # local dev server at http://localhost:5173
-npm run build      # production build -> dist/
-npm run preview    # preview the production build
-npm run smoke      # build to dist-smoke/ and run a lightweight output audit
-```
-
-## Deploy
-
-The `base` is set to `./`, so the built `dist/` works on any static host.
-
-### Vercel (recommended)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/learnerforge/portfolio-6606)
-
-Or via CLI:
+## Commands
 
 ```bash
-npm i -g vercel
-vercel          # first deploy
-vercel --prod   # production
+npm install     # dependencies
+npm run dev     # http://localhost:5173
+npm run build   # production build -> dist/
+npm run preview # serve the production build locally
 ```
 
-A `vercel.json` (framework: vite, output: `dist`) is included.
+Node 22 is the development baseline (see `.nvmrc`).
 
-### GitHub Pages
-
-Push to `main` — the included `.github/workflows/deploy.yml` builds and publishes the site to GitHub Pages automatically. Enable **Settings → Pages → Source → GitHub Actions** once.
-
-### Netlify
-
-Import the repo; build command `npm run build`, publish directory `dist`.
-
-## Content
-
-All portfolio content lives in one file: [`src/data/portfolio.js`](src/data/portfolio.js). Update projects, skills, experience, and contact info there. The profile photo lives at `public/images/profile/ganesh-profile.png`.
-
-## Structure
+## Where things live
 
 ```
 src/
-├── main.js                # entry — mounts App, fades out boot overlay
-├── App.vue                # layout, cursor glow, scroll progress, section order
-├── styles/main.css        # "neo-orbit" design system (tokens, glass, buttons, chips)
-├── data/portfolio.js      # single source of truth for all content
-├── three/
-│   ├── heroScene.js       # Three.js holographic core + GSAP intro sequence
-│   └── particleBackdrop.js# scroll-scrubbed particle cloud for the projects banner
-├── composables/
-│   └── useReveal.js       # GSAP ScrollTrigger reveal engine (data-reveal)
-└── components/            # one SFC per section
+├── App.jsx                  # composition, hash routing, palette shortcut, dialogs
+├── main.jsx                 # entry
+├── content/portfolio.js     # ALL site content: profile, projects, decisions, contact
+├── site/
+│   ├── Nav.jsx              # sticky nav, scroll-spy, mobile disclosure
+│   ├── Hero.jsx             # headline, current work, IST clock, linked figures
+│   ├── Work.jsx             # the six build rows
+│   ├── CaseStudy.jsx        # native dialog + copy-link
+│   ├── Approach.jsx         # "what I chose / what I turned down"
+│   ├── About.jsx            # background, certifications, capabilities
+│   ├── Contact.jsx          # email, clipboard fallback, links
+│   ├── CommandPalette.jsx   # Ctrl/⌘ K search across sections, cases, links
+│   ├── Footer.jsx           # build date, source, back to top
+│   ├── icons.jsx            # the whole icon set
+│   ├── hooks.js             # scroll-spy, clock, clipboard, OS shortcut label
+│   └── ui.jsx               # Eyebrow, SectionHead
+└── styles/global.css        # tokens, layout, components, motion, print, responsive
 ```
 
-## Built With
+## Editing content
 
-- Vue 3 (Composition API) · Vite 8 · Three.js · GSAP (ScrollTrigger)
+Everything a reader sees comes from `src/content/portfolio.js`. Components never
+hard-code copy. To add a project, append an object to `projects` with the same
+shape as the others:
 
+```js
+{
+  id: 'my-project',              // used for #case-my-project
+  index: '07',
+  title: 'My Project',
+  tagline: 'One sentence a reader can repeat.',
+  listNote: 'The detail that earns the row.',
+  status: 'Open source',
+  stack: ['Python', 'FastAPI'],
+  repo: 'https://github.com/learnerforge/...',
+  context: 'What was missing before this existed.',
+  role: 'What you personally built.',
+  built: ['Concrete thing', 'Concrete thing'],
+  decision: { title: 'The trade-off', body: 'Why this and not the obvious alternative.' },
+  outcomes: [{ value: '9', label: 'what the number measures' }],
+  architecture: [{ label: 'API', tech: 'FastAPI' }],
+}
+```
+
+Rules for this file:
+
+- **Every number must be checkable.** If it is not in a repository, a README, or
+  a running interface, it does not go in.
+- **No invented clients, testimonials, credentials, or live demos.** There is no
+  AI chat demo on this site because there is no deployed endpoint behind one.
+- **Outcome labels say what is being measured.** "9 audit dimensions" is a fact;
+  "10× faster" without a baseline is not.
+
+Nav labels, hero copy, the approach rows, and contact details live in the same
+file.
+
+## Design system
+
+Tokens are defined once at the top of `global.css`:
+
+- Paper `#F4EFE3`, raised paper `#FAF6EC`, tint `#ECE5D6`
+- Ink `#191712`, soft `#4F4A3F`, muted `#665F51`
+- Rules `#D7CFBD` / `#B9B09C`, copper `#9C451D` (hover `#7C3414`)
+- Type: Fraunces display, Geist text, Geist Mono metadata
+- Spacing on a 4px base; content max `1240px`; nav `68px`
+- Two radii: `2px` for controls, `6px` for dialogs
+- Easing `cubic-bezier(0.22, 1, 0.36, 1)` for entrances,
+  `cubic-bezier(0.4, 0, 0.2, 1)` for state changes
+
+Contrast on paper, measured: ink 15.6:1, soft 7.7:1, muted 5.5:1, copper 5.6:1.
+The lighter grey (`#7D7666`, 3.9:1) is not used for text.
+
+### Motion conventions
+
+- Hero elements enter with a 60–80 ms stagger; nothing else animates on load.
+- Section items use `.reveal`, driven by `view()` and `entry 0% → entry 38%`.
+- Hover moves the arrow 3px and shifts colour; cards do not scale.
+- Buttons press down 1px and keep a visible `:focus-visible` ring.
+- Under `prefers-reduced-motion: reduce`, animation durations collapse and the
+  scroll timeline is removed. The content is never hidden behind motion.
+
+## Accessibility notes
+
+- Skip link, `header` / `main` / `nav` / `footer` landmarks, one `h1`.
+- Native dialogs trap focus and restore it; Escape closes without leaving a hash.
+- The palette is a `combobox` + `listbox` with `aria-activedescendant`; arrow
+  keys, Home, End, Enter, and Escape work without a mouse.
+- `aria-current="location"` marks the section under the reading line.
+- Copy actions report success and a clipboard-blocked fallback in a live region.
+- All text colours meet 4.5:1 on their surface.
+
+## Social preview and 404
+
+- `public/og.png` is a hand-composed 1200×630 card using the same type, tokens,
+  and facts as the hero. It is not a screenshot of the live page, so it stays
+  stable across viewports. Replace it whenever the headline or tokens change.
+- `public/404.html` is a static page in the same visual language for unknown
+  paths. Hash routes (`/#case-…`) do not need server rewrites.
+
+`og:image` is written as `/og.png` because the deployment domain is not fixed in
+this repository. Once the site has a canonical URL, make the `og:image` and
+`twitter:image` values absolute so social scrapers do not have to resolve them.
+
+## Deploy
+
+The build is static. `vercel.json` sets the Vite framework and `dist` output, so
+importing the repository into Vercel is enough. Netlify and GitHub Pages work
+with build command `npm run build` and publish directory `dist`.
+
+## Licences
+
+Fraunces and Geist (including Geist Mono) are SIL Open Font License 1.1; the
+licence texts are kept beside the font files in `public/fonts/`. React is MIT.
+Everything else in this repository is hand-written.

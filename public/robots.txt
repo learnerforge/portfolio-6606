@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Case studies use hash routes, so every URL below / is the same document.
