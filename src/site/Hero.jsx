@@ -1,6 +1,7 @@
 import { hero, site } from '../content/portfolio'
 import { useClock } from './hooks'
 import { ArrowRight, ArrowUpRight, GitHubIcon } from './icons'
+import { HeroLineArt } from './LineArt'
 
 export function Hero() {
   const time = useClock(site.timezone)
@@ -71,6 +72,8 @@ export function Hero() {
           </div>
         </aside>
       </div>
+
+      <HeroLineArt />
 
       <div className="page">
         <ul className="hero-figures enter-stagger" style={{ '--enter-delay': '470ms' }} aria-label="Selected figures">

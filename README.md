@@ -4,9 +4,9 @@ Personal site for **Ganesh Bakkera**, an AI / ML engineer in Hyderabad. It is a
 single-page React app with six case studies, a real command palette, and
 deep-linkable dialogs. No CMS, no analytics, no chat widget pretending to be me.
 
-> The site is deliberately not a template. It is a warm-paper editorial layout
-> with one accent, self-hosted type, and motion that is either native CSS or not
-> there at all.
+> The site is deliberately not a template. It is a strict black-and-white editorial layout
+> with neutral grey construction lines, self-hosted type, and purposeful native
+> CSS/SVG motion.
 
 ## Stack
 
@@ -97,17 +97,16 @@ file.
 
 Tokens are defined once at the top of `global.css`:
 
-- Paper `#F4EFE3`, raised paper `#FAF6EC`, tint `#ECE5D6`
-- Ink `#191712`, soft `#4F4A3F`, muted `#665F51`
-- Rules `#D7CFBD` / `#B9B09C`, copper `#9C451D` (hover `#7C3414`)
+- White `#FFFFFF`, raised white `#FFFFFF`, neutral surface `#F3F3F3`
+- Ink `#080808`, soft ink `#303030`, muted `#555555`
+- Neutral rules `#D6D6D6` / `#A8A8A8`; no chromatic accent
 - Type: Fraunces display, Geist text, Geist Mono metadata
 - Spacing on a 4px base; content max `1240px`; nav `68px`
 - Two radii: `2px` for controls, `6px` for dialogs
 - Easing `cubic-bezier(0.22, 1, 0.36, 1)` for entrances,
   `cubic-bezier(0.4, 0, 0.2, 1)` for state changes
 
-Contrast on paper, measured: ink 15.6:1, soft 7.7:1, muted 5.5:1, copper 5.6:1.
-The lighter grey (`#7D7666`, 3.9:1) is not used for text.
+Text hierarchy uses black and dark neutral greys on white. Borders and construction lines use lighter neutral greys and are not relied on as the sole means of conveying information.
 
 ### Motion conventions
 
@@ -117,6 +116,15 @@ The lighter grey (`#7D7666`, 3.9:1) is not used for text.
 - Buttons press down 1px and keep a visible `:focus-visible` ring.
 - Under `prefers-reduced-motion: reduce`, animation durations collapse and the
   scroll timeline is removed. The content is never hidden behind motion.
+
+## Line art and motion
+
+- The hero system map is a scalable SVG with a staged route-draw and node reveal.
+- Each case-study architecture trace is generated from the same data as its semantic ordered list.
+- SVG drawings are decorative and hidden from assistive technology; the HTML architecture list remains authoritative.
+- Stroke drawing uses `pathLength="1"` and CSS dash offsets; no animation runtime or path-length measurement is added.
+- Reduced-motion users receive the fully drawn static artwork. No continuous autoplay loop is introduced.
+- See `docs/FRONTEND-MOTION-SYSTEM.md` for the animation inventory and QA checklist.
 
 ## Accessibility notes
 

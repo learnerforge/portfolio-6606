@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useCopy } from './hooks'
 import { ArrowRight, ArrowUpRight, CheckIcon, CloseIcon, CopyIcon, GitHubIcon } from './icons'
+import { ArchitectureLineArt } from './LineArt'
 
 export function CaseStudy({ project, next, onClose, onNext }) {
   const dialogRef = useRef(null)
@@ -122,6 +123,7 @@ export function CaseStudy({ project, next, onClose, onNext }) {
 
               <section className="case-section">
                 <h3>Architecture</h3>
+                <ArchitectureLineArt layers={project.architecture} />
                 <ol className="architecture">
                   {project.architecture.map((layer, index) => (
                     <li key={layer.label}>
