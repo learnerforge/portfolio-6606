@@ -51,6 +51,7 @@ src/
 │   ├── CommandPalette.jsx   # Ctrl/⌘ K search across sections, cases, links
 │   ├── Footer.jsx           # build date, source, back to top
 │   ├── icons.jsx            # the whole icon set
+│   ├── LineArt.jsx          # animated hero and data-driven architecture SVGs
 │   ├── hooks.js             # scroll-spy, clock, clipboard, OS shortcut label
 │   └── ui.jsx               # Eyebrow, SectionHead
 └── styles/global.css        # tokens, layout, components, motion, print, responsive
@@ -110,9 +111,9 @@ Text hierarchy uses black and dark neutral greys on white. Borders and construct
 
 ### Motion conventions
 
-- Hero elements enter with a 60–80 ms stagger; nothing else animates on load.
+- Hero copy enters with a 60–80 ms stagger; the technical line-art map draws once on load.
 - Section items use `.reveal`, driven by `view()` and `entry 0% → entry 38%`.
-- Hover moves the arrow 3px and shifts colour; cards do not scale.
+- Hover moves the arrow 3px and increases monochrome contrast; cards do not scale.
 - Buttons press down 1px and keep a visible `:focus-visible` ring.
 - Under `prefers-reduced-motion: reduce`, animation durations collapse and the
   scroll timeline is removed. The content is never hidden behind motion.

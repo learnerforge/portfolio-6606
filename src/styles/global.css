@@ -49,9 +49,9 @@
   --muted: #555555;
   --rule: #D6D6D6;
   --rule-strong: #A8A8A8;
-  --copper: #111111;
-  --copper-hover: #000000;
-  --copper-wash: #EEEEEE;
+  --ink-action: #111111;
+  --ink-action-hover: #000000;
+  --surface-hover: #EEEEEE;
 
   --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --font-text: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -169,12 +169,12 @@ a {
 }
 
 ::selection {
-  background: var(--copper);
+  background: var(--ink-action);
   color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--ink-action);
   outline-offset: 3px;
 }
 
@@ -236,7 +236,7 @@ p {
 }
 
 .eyebrow-index {
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .sr-only {
@@ -306,9 +306,9 @@ p {
   gap: 0.6rem;
   min-height: 46px;
   padding: 0.75rem 1.15rem;
-  border: 1px solid var(--copper);
+  border: 1px solid var(--ink-action);
   border-radius: var(--r-sm);
-  background: var(--copper);
+  background: var(--ink-action);
   color: var(--paper);
   font-size: 0.875rem;
   font-weight: 500;
@@ -327,8 +327,8 @@ p {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--copper-hover);
-    border-color: var(--copper-hover);
+    background: var(--ink-action-hover);
+    border-color: var(--ink-action-hover);
   }
 
   .button:hover svg {
@@ -359,8 +359,8 @@ p {
 
 @media (hover: hover) {
   .text-link:hover {
-    color: var(--copper);
-    border-color: var(--copper);
+    color: var(--ink-action);
+    border-color: var(--ink-action);
   }
 }
 
@@ -470,7 +470,7 @@ kbd {
 
 .nav-links a[aria-current='location'] {
   color: var(--ink);
-  border-bottom-color: var(--copper);
+  border-bottom-color: var(--ink-action);
 }
 
 @media (hover: hover) {
@@ -540,8 +540,8 @@ kbd {
 
 @media (hover: hover) {
   .nav-email:hover {
-    color: var(--copper);
-    border-color: var(--copper);
+    color: var(--ink-action);
+    border-color: var(--ink-action);
   }
 }
 
@@ -589,7 +589,7 @@ kbd {
 .site-menu a span {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .site-menu a:last-child {
@@ -632,7 +632,7 @@ kbd {
 .hero-mark {
   width: 26px;
   height: 1px;
-  background: var(--copper);
+  background: var(--ink-action);
 }
 
 .hero-title {
@@ -653,7 +653,7 @@ kbd {
 
 .hero-line-italic::after {
   content: '.';
-  color: var(--copper);
+  color: var(--ink-action);
   font-style: normal;
 }
 
@@ -734,8 +734,8 @@ kbd {
 
 @media (hover: hover) {
   .aside-link:hover {
-    color: var(--copper);
-    border-color: var(--copper);
+    color: var(--ink-action);
+    border-color: var(--ink-action);
   }
 }
 
@@ -784,7 +784,7 @@ kbd {
 
 @media (hover: hover) {
   .hero-figures a:hover .figure-value {
-    color: var(--copper);
+    color: var(--ink-action);
   }
 }
 
@@ -875,7 +875,7 @@ kbd {
   position: absolute;
   inset: 0 -14px;
   z-index: -1;
-  background: var(--copper-wash);
+  background: var(--surface-hover);
   opacity: 0;
   transition: opacity 0.15s var(--ease-state);
 }
@@ -884,7 +884,7 @@ kbd {
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .work-title-wrap {
@@ -932,11 +932,11 @@ kbd {
   }
 
   .work-row:hover .work-title {
-    color: var(--copper);
+    color: var(--ink-action);
   }
 
   .work-row:hover .work-arrow {
-    color: var(--copper);
+    color: var(--ink-action);
     transform: translate(3px, -3px);
   }
 }
@@ -958,8 +958,8 @@ kbd {
 }
 
 .work-foot a {
-  color: var(--copper);
-  text-decoration-color: color-mix(in srgb, var(--copper) 40%, transparent);
+  color: var(--ink-action);
+  text-decoration-color: color-mix(in srgb, var(--ink-action) 40%, transparent);
 }
 
 @media (hover: hover) {
@@ -1050,7 +1050,7 @@ kbd {
 .about-note {
   margin-top: 1.9rem;
   padding-left: 1rem;
-  border-left: 2px solid var(--copper);
+  border-left: 2px solid var(--ink-action);
   font-size: 0.9rem;
   line-height: 1.65;
   color: var(--muted);
@@ -1105,7 +1105,7 @@ kbd {
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .capability-grid dd {
@@ -1163,7 +1163,7 @@ kbd {
   flex: none;
   width: 5px;
   height: 5px;
-  background: var(--copper);
+  background: var(--ink-action);
 }
 
 .email-row {
@@ -1194,8 +1194,8 @@ kbd {
 
 @media (hover: hover) {
   .email-link:hover {
-    color: var(--copper);
-    border-color: var(--copper);
+    color: var(--ink-action);
+    border-color: var(--ink-action);
   }
 }
 
@@ -1265,8 +1265,8 @@ kbd {
 
 @media (hover: hover) {
   .contact-links a:hover {
-    color: var(--copper);
-    border-color: var(--copper);
+    color: var(--ink-action);
+    border-color: var(--ink-action);
   }
 }
 
@@ -1314,7 +1314,7 @@ kbd {
 
 @media (hover: hover) {
   .footer-col a:hover {
-    color: var(--copper);
+    color: var(--ink-action);
   }
 }
 
@@ -1477,7 +1477,7 @@ dialog[open]::backdrop {
 }
 
 .case-meta span[aria-hidden] {
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .case-body {
@@ -1513,7 +1513,7 @@ dialog[open]::backdrop {
   letter-spacing: 0.13em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .case-section p {
@@ -1540,7 +1540,7 @@ dialog[open]::backdrop {
   content: '—';
   position: absolute;
   left: 0;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .case-decision {
@@ -1616,7 +1616,7 @@ dialog[open]::backdrop {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 500;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .arch-label {
@@ -1684,7 +1684,7 @@ dialog[open]::backdrop {
 
 @media (hover: hover) {
   .next-case:hover {
-    color: var(--copper);
+    color: var(--ink-action);
   }
 }
 
@@ -1788,13 +1788,13 @@ dialog[open]::backdrop {
 }
 
 .palette-option[data-active='true'] {
-  background: var(--copper-wash);
-  box-shadow: inset 2px 0 0 var(--copper);
+  background: var(--surface-hover);
+  box-shadow: inset 2px 0 0 var(--ink-action);
 }
 
 .palette-option svg {
   flex: none;
-  color: var(--copper);
+  color: var(--ink-action);
 }
 
 .palette-copy {
@@ -1848,7 +1848,7 @@ dialog[open]::backdrop {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--copper);
+  color: var(--ink-action);
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -2175,7 +2175,7 @@ dialog[open]::backdrop {
   bottom: -2px;
   width: 100%;
   height: 1px;
-  background: var(--copper);
+  background: var(--ink-action);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.26s var(--ease-out);

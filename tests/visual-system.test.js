@@ -4,10 +4,18 @@ import { readFile } from 'node:fs/promises'
 
 test('the visual system uses monochrome design tokens', async () => {
   const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8')
-  for (const token of ['--paper: #FFFFFF', '--ink: #080808', '--muted: #555555', '--copper: #111111']) {
+  for (const token of ['--paper: #FFFFFF', '--ink: #080808', '--muted: #555555', '--ink-action: #111111', '--ink-action-hover: #000000', '--surface-hover: #EEEEEE']) {
     assert.ok(css.includes(token), `missing monochrome token: ${token}`)
   }
-  assert.doesNotMatch(css, /#9c451d|#7c3414|#f0e0cf/i, 'legacy chromatic accents must not return')
+  assert.doesNotMatch(css, /--copper|#9c451d|#7c3414|#f0e0cf/i, 'legacy accent naming and chromatic values must not return')
+  const [notFound, favicon, html] = await Promise.all([
+    readFile(new URL('../public/404.html', import.meta.url), 'utf8'),
+    readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../index.html', import.meta.url), 'utf8'),
+  ])
+  for (const source of [notFound, favicon, html]) {
+    assert.doesNotMatch(source, /#9c451d|#7c3414|#f4efe3|#191712/i, 'static fallback assets must match the monochrome system')
+  }
 })
 
 test('line art is SVG-based and resolves to a static reduced-motion state', async () => {
