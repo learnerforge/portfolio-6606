@@ -2607,3 +2607,98 @@ dialog[open]::backdrop {
     color: #555;
   }
 }
+
+
+/* --- Human line-art and restrained motion study -------------------------- */
+.motion-study {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  overflow: clip;
+}
+.motion-study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.motion-study-copy h2 {
+  max-width: 13ch;
+  margin: 1.2rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.8vw, 4.4rem);
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+.motion-study-copy > p:not(.eyebrow) { max-width: 48ch; color: var(--muted); }
+.gesture-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 0.7rem var(--font-mono);
+  text-transform: uppercase;
+}
+.gesture-legend span { color: var(--ink); margin-right: 0.45rem; }
+.motion-study-stage {
+  min-height: 390px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+}
+.presenter-pose { position: absolute; inset: 8% 22% 8% 22%; display: grid; place-items: center; }
+.presenter-figure { width: min(100%, 250px); height: auto; overflow: visible; }
+.presenter-construction { fill: none; stroke: var(--rule-strong); stroke-width: 0.8; stroke-dasharray: 2 4; }
+.presenter-body { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.presenter-joints { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.presenter-pose--one { animation: pose-one 9s ease-in-out infinite; }
+.presenter-pose--two { animation: pose-two 9s ease-in-out infinite; }
+.presenter-pose--three { animation: pose-three 9s ease-in-out infinite; }
+@keyframes pose-one { 0%, 27% { opacity: 1; transform: translateY(0); } 33%, 94% { opacity: 0; transform: translateY(-5px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes pose-two { 0%, 27% { opacity: 0; transform: translateY(5px); } 33%, 60% { opacity: 1; transform: translateY(0); } 66%, 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes pose-three { 0%, 60% { opacity: 0; transform: translateY(5px); } 66%, 94% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-5px); } }
+.presenter-stage-axis {
+  position: absolute; inset: auto 1rem 0.9rem;
+  display: flex; justify-content: space-between;
+  color: var(--muted); font: 0.58rem var(--font-mono);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.companion-bot { position: absolute; width: 88px; right: 1.2rem; bottom: 2.2rem; }
+.bot-lines { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bot-status { fill: var(--ink); animation: bot-blink 4s steps(1, end) infinite; }
+@keyframes bot-blink { 0%, 94%, 100% { opacity: 1; } 95%, 97% { opacity: 0.15; } }
+.human-presenter { margin: 0; display: grid; justify-items: center; }
+.presenter-caption { margin-top: 0.6rem; color: var(--muted); font: 0.62rem var(--font-mono); text-transform: uppercase; }
+.system-diagram { width: 100%; margin: 0.4rem 0 1.1rem; }
+.system-diagram-art { display: block; width: 100%; height: auto; overflow: visible; }
+.system-diagram-route { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.system-diagram-node circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.system-diagram-node:first-of-type circle, .system-diagram-node:last-of-type circle { fill: var(--ink); }
+.system-diagram-node path { stroke: var(--rule-strong); stroke-width: 1; }
+.system-diagram-node text { fill: var(--muted); font: 9px var(--font-mono); }
+.system-diagram-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.system-diagram-list li { display: grid; grid-template-columns: 2rem minmax(5rem, 0.7fr) minmax(0, 1.5fr); gap: 0.65rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.system-diagram-index { color: var(--muted); font: 0.65rem var(--font-mono); }
+.system-diagram-label { font-size: 0.85rem; font-weight: 600; }
+.system-diagram-tech { color: var(--muted); font-size: 0.78rem; }
+@media (prefers-reduced-motion: reduce) {
+  .presenter-pose--one, .presenter-pose--two, .presenter-pose--three, .bot-status { animation: none !important; }
+  .presenter-pose--one { opacity: 1 !important; }
+  .presenter-pose--two, .presenter-pose--three { opacity: 0 !important; }
+}
+@media (max-width: 760px) {
+  .motion-study-grid { grid-template-columns: minmax(0, 1fr); }
+  .motion-study-stage { min-height: 330px; }
+  .presenter-pose { inset-inline: 18%; }
+  .companion-bot { width: 68px; right: 0.5rem; bottom: 2rem; }
+  .system-diagram-art { min-width: 460px; }
+  .system-diagram { overflow-x: auto; }
+}
