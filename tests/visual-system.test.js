@@ -85,7 +85,7 @@ test('architecture relationships have a semantic text equivalent and no duplicat
 test('unused animation utilities are not shipped in the global stylesheet', async () => {
   const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8')
   for (const selector of ['enter-scale', 'float-subtle', 'pulse-dot', 'reveal-scale', 'reveal-left']) {
-    assert.doesNotMatch(css, new RegExp(`\\\\.${selector}\\\\s*\\\\{`), `unused selector remains: ${selector}`)
-    assert.doesNotMatch(css, new RegExp(`@keyframes ${selector}\\\\b`), `unused keyframe remains: ${selector}`)
+    assert.equal(css.includes(`.${selector} {`), false, `unused selector remains: ${selector}`)
+    assert.equal(css.includes(`@keyframes ${selector}`), false, `unused keyframe remains: ${selector}`)
   }
 })
