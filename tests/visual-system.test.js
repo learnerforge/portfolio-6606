@@ -80,3 +80,12 @@ test('architecture relationships have a semantic text equivalent and no duplicat
   assert.doesNotMatch(caseStudy, /className="architecture"/)
   assert.doesNotMatch(css, /\.architecture\s*\{/)
 })
+
+
+test('unused animation utilities are not shipped in the global stylesheet', async () => {
+  const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8')
+  for (const selector of ['enter-scale', 'float-subtle', 'pulse-dot', 'reveal-scale', 'reveal-left']) {
+    assert.equal(css.includes(`.${selector} {`), false, `unused selector remains: ${selector}`)
+    assert.equal(css.includes(`@keyframes ${selector}`), false, `unused keyframe remains: ${selector}`)
+  }
+})
