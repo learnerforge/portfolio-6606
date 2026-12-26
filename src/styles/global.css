@@ -2660,7 +2660,7 @@ dialog[open]::backdrop {
 .presenter-caption { margin-top: 0.6rem; color: var(--muted); font: 0.62rem var(--font-mono); text-transform: uppercase; }
 .system-diagram { width: 100%; margin: 0.4rem 0 1.1rem; }
 .system-diagram-art { display: block; width: 100%; height: auto; overflow: visible; }
-.system-diagram-route { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.system-diagram-edges path { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .system-diagram-node circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .system-diagram-node:first-of-type circle, .system-diagram-node:last-of-type circle { fill: var(--ink); }
 .system-diagram-node path { stroke: var(--rule-strong); stroke-width: 1; }
