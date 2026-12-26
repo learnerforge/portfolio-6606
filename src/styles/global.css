@@ -1578,45 +1578,6 @@ dialog[open]::backdrop {
   color: var(--ink);
 }
 
-.architecture {
-  list-style: none;
-}
-
-.architecture li {
-  display: grid;
-  grid-template-columns: 22px 68px minmax(0, 1fr);
-  gap: 0.5rem;
-  align-items: baseline;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.8rem;
-  line-height: 1.5;
-}
-
-.architecture li:last-child {
-  border-bottom: 0;
-}
-
-.arch-step {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 500;
-  color: var(--ink-action);
-}
-
-.arch-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.arch-tech {
-  color: var(--muted);
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -2808,3 +2769,16 @@ dialog[open]::backdrop {
   .system-diagram-list li { grid-template-columns: 1.8rem minmax(0, 1fr); }
   .system-diagram-tech { grid-column: 2; }
 }
+
+.system-diagram-relations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 0.68rem var(--font-mono);
+}
+.system-diagram-relations li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.system-diagram-relations li span:nth-child(2) { color: var(--ink); }
