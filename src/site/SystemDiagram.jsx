@@ -28,8 +28,8 @@ export function SystemDiagram({ layers = [], graph, title = 'System flow' }) {
       <svg
         className="system-diagram-art"
         viewBox={`${minX} ${minY} ${width} ${height}`}
-        role="img"
-        aria-label={title}
+        role="presentation"
+        aria-hidden="true"
         focusable="false"
       >
         <g className="system-diagram-edges" aria-hidden="true">
@@ -55,6 +55,17 @@ export function SystemDiagram({ layers = [], graph, title = 'System flow' }) {
           </li>
         ))}
       </ol>
+      {candidate.edges.length > 0 ? (
+        <ul className="system-diagram-relations" aria-label={`${title} connections`}>
+          {candidate.edges.map((edge) => (
+            <li key={`${edge.from}-${edge.to}`}>
+              <span>{byId.get(edge.from).label}</span>
+              <span aria-hidden="true">→</span>
+              <span>{byId.get(edge.to).label}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   )
 }
