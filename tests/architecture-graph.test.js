@@ -26,3 +26,11 @@ test('legacy linear architecture data is converted into a connected graph', () =
   assert.deepEqual(graph.edges[0], { from: 'stage-1', to: 'stage-2' })
   assert.equal(validateArchitectureGraph(graph).valid, true)
 })
+
+test('every project has a valid visual graph or a valid linear fallback', () => {
+  for (const project of projects) {
+    const graph = project.architectureGraph ?? createLinearArchitectureGraph(project.architecture)
+    const result = validateArchitectureGraph(graph)
+    assert.equal(result.valid, true, `${project.id}: ${result.errors.join('; ')}`)
+  }
+})

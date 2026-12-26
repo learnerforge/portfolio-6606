@@ -124,15 +124,7 @@ export function CaseStudy({ project, next, onClose, onNext }) {
               <section className="case-section">
                 <h3>Architecture</h3>
                 <SystemDiagram key={project.id} layers={project.architecture} graph={project.architectureGraph} title={`${project.title} architecture flow`} />
-                <ol className="architecture">
-                  {project.architecture.map((layer, index) => (
-                    <li key={layer.label}>
-                      <span className="arch-step">{String(index + 1).padStart(2, '0')}</span>
-                      <span className="arch-label">{layer.label}</span>
-                      <span className="arch-tech">{layer.tech}</span>
-                    </li>
-                  ))}
-                </ol>
+                {/* SystemDiagram owns both the SVG and its accessible text equivalent. */}
               </section>
 
               <section className="case-section">
