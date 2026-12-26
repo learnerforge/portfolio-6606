@@ -2702,3 +2702,27 @@ dialog[open]::backdrop {
   .system-diagram-art { min-width: 460px; }
   .system-diagram { overflow-x: auto; }
 }
+
+/* Scroll progress is the timeline. Browsers without support keep one complete pose. */
+.presenter-pose { opacity: 0; }
+.presenter-pose--one { opacity: 1; }
+.bot-status { animation: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .presenter-pose--one, .presenter-pose--two, .presenter-pose--three {
+      animation-duration: 1s;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 70%;
+    }
+    .presenter-pose--one { animation-name: pose-one; }
+    .presenter-pose--two { animation-name: pose-two; }
+    .presenter-pose--three { animation-name: pose-three; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presenter-pose--one { opacity: 1; }
+  .presenter-pose--two, .presenter-pose--three { opacity: 0; }
+}
