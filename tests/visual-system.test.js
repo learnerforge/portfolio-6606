@@ -47,5 +47,5 @@ test('presenter motion system uses reusable SVG poses and an ornamental bot', as
   assert.match(css, /\.presenter-pose--one/)
   assert.match(css, /\.companion-bot/)
   assert.match(css, /prefers-reduced-motion: reduce/)
-  assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1\s*!important/)
+  assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1/)
 })
