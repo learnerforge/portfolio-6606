@@ -30,3 +30,23 @@ test('line art is SVG-based and resolves to a static reduced-motion state', asyn
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
   assert.match(css, /stroke-dashoffset: 0/)
 })
+
+test('presenter motion system uses reusable SVG poses and an ornamental bot', async () => {
+  const [presenter, app, css, diagram] = await Promise.all([
+    readFile(new URL('../src/site/HumanPresenter.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8'),
+    readFile(new URL('../src/site/SystemDiagram.jsx', import.meta.url), 'utf8'),
+  ])
+  for (const pose of ['neutral', 'explain', 'frame', 'think']) assert.ok(presenter.includes(pose), `missing presenter pose: ${pose}`)
+  assert.match(presenter, /export function PresenterMotionStudy/)
+  assert.match(presenter, /export function SeatedCompanionBot/)
+  assert.match(presenter, /aria-hidden="true"/)
+  assert.match(app, /<PresenterMotionStudy\s*\/>/)
+  assert.match(diagram, /export function SystemDiagram/)
+  assert.match(diagram, /layers\.map/)
+  assert.match(css, /\.presenter-pose--one/)
+  assert.match(css, /\.companion-bot/)
+  assert.match(css, /prefers-reduced-motion: reduce/)
+  assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1\s*!important/)
+})
