@@ -123,7 +123,7 @@ export function CaseStudy({ project, next, onClose, onNext }) {
 
               <section className="case-section">
                 <h3>Architecture</h3>
-                <SystemDiagram key={project.id} layers={project.architecture} title={`${project.title} architecture flow`} />
+                <SystemDiagram key={project.id} layers={project.architecture} graph={project.architectureGraph} title={`${project.title} architecture flow`} />
                 <ol className="architecture">
                   {project.architecture.map((layer, index) => (
                     <li key={layer.label}>
