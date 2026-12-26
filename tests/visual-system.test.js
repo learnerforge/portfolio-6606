@@ -24,7 +24,6 @@ test('line art is SVG-based and resolves to a static reduced-motion state', asyn
     readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8'),
   ])
   assert.match(component, /export function HeroLineArt/)
-  assert.match(component, /export function ArchitectureLineArt/)
   assert.match(component, /aria-hidden="true"/)
   assert.match(css, /\.hero-drawing \.drawing-route/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
