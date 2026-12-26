@@ -2662,6 +2662,15 @@ dialog[open]::backdrop {
   vector-effect: non-scaling-stroke;
 }
 .bot-status { fill: var(--ink); }
+.network-pose-lines {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.network-pose-nodes { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
 .human-presenter { margin: 0; display: grid; justify-items: center; }
 .human-presenter .presenter-figure { width: min(100%, 280px); height: auto; }
 .presenter-caption {
@@ -2683,8 +2692,12 @@ dialog[open]::backdrop {
 }
 @keyframes presenter-think {
   0%, 60% { opacity: 0; transform: translateY(7px); }
-  67%, 94% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-6px); }
+  67%, 86% { opacity: 1; transform: translateY(0); }
+  92%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes presenter-network {
+  0%, 86% { opacity: 0; transform: scale(0.96); }
+  94%, 100% { opacity: 1; transform: scale(1); }
 }
 .motion-study-stage {
   view-timeline-name: --presenter-stage;
@@ -2694,7 +2707,8 @@ dialog[open]::backdrop {
   @media (prefers-reduced-motion: no-preference) {
     .presenter-pose--one,
     .presenter-pose--two,
-    .presenter-pose--three {
+    .presenter-pose--three,
+    .presenter-pose--four {
       animation-duration: 1s;
       animation-timing-function: linear;
       animation-iteration-count: 1;
@@ -2705,6 +2719,7 @@ dialog[open]::backdrop {
     .presenter-pose--one { animation-name: presenter-explain; }
     .presenter-pose--two { animation-name: presenter-frame; }
     .presenter-pose--three { animation-name: presenter-think; }
+    .presenter-pose--four { animation-name: presenter-network; }
   }
 }
 @media (max-width: 760px) {
@@ -2729,7 +2744,8 @@ dialog[open]::backdrop {
   }
   .presenter-pose--one { opacity: 1; }
   .presenter-pose--two,
-  .presenter-pose--three { opacity: 0; }
+  .presenter-pose--three,
+  .presenter-pose--four { opacity: 0; }
 }
 
 /* --- Reusable architecture diagram --------------------------------------- */
