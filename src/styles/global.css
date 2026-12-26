@@ -830,7 +830,11 @@ kbd {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-drawing .drawing-route,
-  .hero-drawing .drawing-node,
+  .hero-drawing .drawing-node {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 /* --- Work ----------------------------------------------------------------- */
