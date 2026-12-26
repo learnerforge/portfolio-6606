@@ -51,7 +51,10 @@ src/
 │   ├── CommandPalette.jsx   # Ctrl/⌘ K search across sections, cases, links
 │   ├── Footer.jsx           # build date, source, back to top
 │   ├── icons.jsx            # the whole icon set
-│   ├── LineArt.jsx          # animated hero and data-driven architecture SVGs
+│   ├── LineArt.jsx          # animated hero route illustration
+│   ├── HumanPresenter.jsx   # pose library, scroll timeline, seated companion bot
+│   ├── SystemDiagram.jsx   # validated SVG architecture graph + semantic relationships
+│   ├── architecture.js     # graph validation and linear legacy-data adapter
 │   ├── hooks.js             # scroll-spy, clock, clipboard, OS shortcut label
 │   └── ui.jsx               # Eyebrow, SectionHead
 └── styles/global.css        # tokens, layout, components, motion, print, responsive
@@ -121,7 +124,9 @@ Text hierarchy uses black and dark neutral greys on white. Borders and construct
 ## Line art and motion
 
 - The hero system map is a scalable SVG with a staged route-draw and node reveal.
-- Each case-study architecture trace is generated from the same data as its semantic ordered list.
+- Each case-study architecture trace is generated from validated node/edge data; its semantic node and relationship lists expose the same structure to assistive technology.
+- The human presenter uses a reusable SVG pose library and a finite, reversible native scroll timeline; the seated bot remains decorative and static.
+- Reduced-motion users receive one complete, static presenter pose; no autoplay loop or animation runtime is introduced.
 - SVG drawings are decorative and hidden from assistive technology; the HTML architecture list remains authoritative.
 - Stroke drawing uses `pathLength="1"` and CSS dash offsets; no animation runtime or path-length measurement is added.
 - Reduced-motion users receive the fully drawn static artwork. No continuous autoplay loop is introduced.
