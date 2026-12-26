@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useCopy } from './hooks'
 import { ArrowRight, ArrowUpRight, CheckIcon, CloseIcon, CopyIcon, GitHubIcon } from './icons'
-import { ArchitectureLineArt } from './LineArt'
+import { SystemDiagram } from './SystemDiagram'
 
 export function CaseStudy({ project, next, onClose, onNext }) {
   const dialogRef = useRef(null)
@@ -123,16 +123,8 @@ export function CaseStudy({ project, next, onClose, onNext }) {
 
               <section className="case-section">
                 <h3>Architecture</h3>
-                <ArchitectureLineArt key={project.id} layers={project.architecture} />
-                <ol className="architecture">
-                  {project.architecture.map((layer, index) => (
-                    <li key={layer.label}>
-                      <span className="arch-step">{String(index + 1).padStart(2, '0')}</span>
-                      <span className="arch-label">{layer.label}</span>
-                      <span className="arch-tech">{layer.tech}</span>
-                    </li>
-                  ))}
-                </ol>
+                <SystemDiagram key={project.id} layers={project.architecture} graph={project.architectureGraph} title={`${project.title} architecture flow`} />
+                {/* SystemDiagram owns both the SVG and its accessible text equivalent. */}
               </section>
 
               <section className="case-section">

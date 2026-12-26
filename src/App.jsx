@@ -7,6 +7,7 @@ import { CommandPalette } from './site/CommandPalette'
 import { Contact } from './site/Contact'
 import { Footer } from './site/Footer'
 import { Hero } from './site/Hero'
+import { PresenterMotionStudy } from './site/HumanPresenter'
 import { Nav } from './site/Nav'
 import { Work } from './site/Work'
 
@@ -108,6 +109,7 @@ export default function App() {
 
       <main id="main" tabIndex={-1}>
         <Hero />
+        <PresenterMotionStudy />
         <Work />
         <Approach />
         <About />
