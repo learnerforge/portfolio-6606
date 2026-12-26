@@ -60,6 +60,10 @@ test('presenter poses use anatomy landmarks and finite scroll-driven states', as
     assert.ok(presenter.includes(landmark), `missing pose landmark: ${landmark}`)
   }
   assert.match(presenter, /viewBox="0 0 240 320"/)
+  assert.match(presenter, /function NetworkPose/)
+  assert.match(presenter, /presenter-pose--four/)
+  assert.match(css, /@keyframes presenter-network/)
+  assert.match(css, /animation-name: presenter-network/)
   assert.match(css, /animation-timeline: --presenter-stage/)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
   assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1/)
