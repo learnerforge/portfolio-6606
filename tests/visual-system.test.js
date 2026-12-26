@@ -43,7 +43,7 @@ test('presenter motion system uses reusable SVG poses and an ornamental bot', as
   assert.match(presenter, /aria-hidden="true"/)
   assert.match(app, /<PresenterMotionStudy\s*\/>/)
   assert.match(diagram, /export function SystemDiagram/)
-  assert.match(diagram, /layers\.map/)
+  assert.match(diagram, /createLinearArchitectureGraph/)
   assert.match(css, /\.presenter-pose--one/)
   assert.match(css, /\.companion-bot/)
   assert.match(css, /prefers-reduced-motion: reduce/)
