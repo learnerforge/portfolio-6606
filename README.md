@@ -125,7 +125,7 @@ Text hierarchy uses black and dark neutral greys on white. Borders and construct
 - SVG drawings are decorative and hidden from assistive technology; the HTML architecture list remains authoritative.
 - Stroke drawing uses `pathLength="1"` and CSS dash offsets; no animation runtime or path-length measurement is added.
 - Reduced-motion users receive the fully drawn static artwork. No continuous autoplay loop is introduced.
-- See `docs/FRONTEND-MOTION-SYSTEM.md` for the animation inventory and QA checklist.
+- See `docs/FRONTEND-MOTION-SYSTEM.md` for the animation inventory and QA checklist. See [`docs/PORTFOLIO-COMPONENT-RD.md`](docs/PORTFOLIO-COMPONENT-RD.md) for the full component audit, project cases, presenter / companion-bot direction, animation contracts, and implementation roadmap.
 
 ## Accessibility notes
 
