@@ -1819,20 +1819,7 @@ dialog[open]::backdrop {
   to {
     opacity: 1;
   }
-}
-
-@keyframes enter-scale {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes enter-slide-right {
+}@keyframes enter-slide-right {
   from {
     opacity: 0;
     transform: translateX(-12px);
@@ -1863,29 +1850,7 @@ dialog[open]::backdrop {
     transform: scaleX(1);
     transform-origin: left;
   }
-}
-
-@keyframes float-subtle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-.enter {
+}.enter {
   animation: enter 0.72s var(--ease-out) both;
   animation-delay: var(--enter-delay, 0ms);
 }
@@ -1893,14 +1858,7 @@ dialog[open]::backdrop {
 .enter-fade {
   animation: enter-fade 0.8s var(--ease-out) both;
   animation-delay: var(--enter-delay, 0ms);
-}
-
-.enter-scale {
-  animation: enter-scale 0.76s var(--ease-out) both;
-  animation-delay: var(--enter-delay, 0ms);
-}
-
-.enter-right {
+}.enter-right {
   animation: enter-slide-right 0.72s var(--ease-out) both;
   animation-delay: var(--enter-delay, 0ms);
 }
@@ -1908,17 +1866,7 @@ dialog[open]::backdrop {
 .enter-left {
   animation: enter-slide-left 0.72s var(--ease-out) both;
   animation-delay: var(--enter-delay, 0ms);
-}
-
-.float-subtle {
-  animation: float-subtle 6s ease-in-out infinite;
-}
-
-.pulse-dot {
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-
-@keyframes reveal-in {
+}@keyframes reveal-in {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -1927,31 +1875,7 @@ dialog[open]::backdrop {
     opacity: 1;
     transform: none;
   }
-}
-
-@keyframes reveal-scale {
-  from {
-    opacity: 0;
-    transform: scale(0.985) translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes reveal-right {
+}@keyframes reveal-right {
   from {
     opacity: 0;
     transform: translateX(16px);
@@ -1970,19 +1894,7 @@ dialog[open]::backdrop {
       animation-range: entry 0% entry 38%;
     }
 
-    .reveal-scale {
-      animation: reveal-scale linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 42%;
-    }
-
-    .reveal-left {
-      animation: reveal-left linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-
-    .reveal-right {
+            .reveal-right {
       animation: reveal-right linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
@@ -2027,17 +1939,12 @@ dialog[open]::backdrop {
   }
 
   .reveal,
-  .reveal-scale,
-  .reveal-left,
   .reveal-right,
   .reveal-stagger > *,
   .enter,
   .enter-fade,
-  .enter-scale,
   .enter-right,
-  .enter-left,
-  .float-subtle,
-  .pulse-dot {
+  .enter-left {
     animation: none !important;
   }
 }
@@ -2738,7 +2645,8 @@ dialog[open]::backdrop {
   .presenter-pose,
   .presenter-pose--one,
   .presenter-pose--two,
-  .presenter-pose--three {
+  .presenter-pose--three,
+  .presenter-pose--four {
     animation: none !important;
     transform: none !important;
   }
