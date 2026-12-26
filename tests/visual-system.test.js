@@ -49,3 +49,30 @@ test('presenter motion system uses reusable SVG poses and an ornamental bot', as
   assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1/)
 })
+
+
+test('presenter poses use anatomy landmarks and finite scroll-driven states', async () => {
+  const [presenter, css] = await Promise.all([
+    readFile(new URL('../src/site/HumanPresenter.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8'),
+  ])
+  for (const landmark of ['leftArm', 'rightArm', 'leftLeg', 'rightLeg', 'leftHand', 'rightHand']) {
+    assert.ok(presenter.includes(landmark), `missing pose landmark: ${landmark}`)
+  }
+  assert.match(presenter, /viewBox="0 0 240 320"/)
+  assert.match(css, /animation-timeline: --presenter-stage/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/)
+  assert.match(css, /\.presenter-pose--one\s*\{\s*opacity:\s*1/)
+})
+
+test('architecture relationships have a semantic text equivalent and no duplicate legacy list', async () => {
+  const [diagram, caseStudy, css] = await Promise.all([
+    readFile(new URL('../src/site/SystemDiagram.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/site/CaseStudy.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8'),
+  ])
+  assert.match(diagram, /system-diagram-relations/)
+  assert.match(diagram, /aria-hidden="true"/)
+  assert.doesNotMatch(caseStudy, /className="architecture"/)
+  assert.doesNotMatch(css, /\.architecture\s*\{/)
+})
