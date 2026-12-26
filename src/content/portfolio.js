@@ -81,6 +81,23 @@ export const projects = [
       { value: '9,444', label: 'topics imported' },
       { value: '3', label: 'AI surfaces: explain, quiz, plan' },
     ],
+    architectureGraph: {
+      nodes: [
+        { id: 'roadmap-source', label: 'Roadmap.sh', tech: '87 source roadmaps', x: 64, y: 62 },
+        { id: 'importer', label: 'Importer', tech: 'Normalise and stage topics', x: 220, y: 62 },
+        { id: 'postgres', label: 'PostgreSQL', tech: '9,444 topic records', x: 376, y: 62 },
+        { id: 'api', label: 'FastAPI', tech: 'Async graph and progress APIs', x: 532, y: 62 },
+        { id: 'reactflow', label: 'ReactFlow', tech: 'Roadmap canvas and progress UI', x: 688, y: 62 },
+        { id: 'ai-services', label: 'AI services', tech: 'Explanations, quizzes, weekly plans', x: 532, y: 166 },
+      ],
+      edges: [
+        { from: 'roadmap-source', to: 'importer' },
+        { from: 'importer', to: 'postgres' },
+        { from: 'postgres', to: 'api' },
+        { from: 'api', to: 'reactflow' },
+        { from: 'api', to: 'ai-services' },
+      ],
+    },
     architecture: [
       { label: 'Client', tech: 'React 18 · Zustand · ReactFlow' },
       { label: 'API', tech: 'FastAPI · async SQLAlchemy · JWT/OAuth' },
