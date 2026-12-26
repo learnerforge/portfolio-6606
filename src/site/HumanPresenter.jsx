@@ -37,7 +37,7 @@ const pointPath = (points) => points.map(([x, y], index) => `${index ? 'L' : 'M'
 
 function FigurePose({ pose = 'neutral', className = '' }) {
   const shape = POSES[pose] ?? POSES.neutral
-  const joints = [shape.leftArm[1], shape.rightArm[1], shape.leftLeg[1], shape.rightLeg[1]]
+  const joints = [...shape.leftArm, ...shape.rightArm, ...shape.leftLeg, ...shape.rightLeg]
   return (
     <svg className={`presenter-figure ${className}`} viewBox="0 0 240 320" role="presentation" aria-hidden="true" focusable="false">
       <g className="presenter-construction">
@@ -75,6 +75,21 @@ export function HumanPresenter({ pose = 'neutral', label = 'Human presenter line
   )
 }
 
+
+function NetworkPose() {
+  return (
+    <svg className="presenter-figure network-pose-art" viewBox="0 0 240 320" role="presentation" aria-hidden="true" focusable="false">
+      <g className="network-pose-lines">
+        <path d="M120 61 83 111 58 166 91 238 120 278 151 238 182 166 157 111Z" />
+        <path d="M83 111 157 111M58 166H182M91 238H151M83 111 182 166M157 111 58 166M91 238 182 166M151 238 58 166M120 61V278M83 111 151 238M157 111 91 238" />
+      </g>
+      <g className="network-pose-nodes">
+        {[[120,61],[83,111],[157,111],[58,166],[182,166],[91,238],[151,238],[120,278]].map(([x,y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" />)}
+      </g>
+    </svg>
+  )
+}
+
 export function PresenterMotionStudy() {
   return (
     <section className="motion-study" id="motion-study" aria-labelledby="motion-study-title">
@@ -91,7 +106,8 @@ export function PresenterMotionStudy() {
           <div className="presenter-pose presenter-pose--one"><FigurePose pose="explain" /></div>
           <div className="presenter-pose presenter-pose--two"><FigurePose pose="frame" /></div>
           <div className="presenter-pose presenter-pose--three"><FigurePose pose="think" /></div>
-          <div className="presenter-stage-axis" aria-hidden="true"><span>gesture</span><span>structure</span><span>clarity</span></div>
+          <div className="presenter-pose presenter-pose--four"><NetworkPose /></div>
+          <div className="presenter-stage-axis" aria-hidden="true"><span>gesture</span><span>structure</span><span>network</span></div>
           <SeatedCompanionBot />
         </div>
       </div>
