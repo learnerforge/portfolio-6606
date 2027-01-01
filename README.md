@@ -1,44 +1,40 @@
 # portfolio-6606
 
-Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`), built around a minimal monochrome visual concept: a classic vintage endurance racing automobile in continuous line-art traveling along a single transforming racing road from opening scene to contact finish.
+Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`): classic vintage endurance racing automobile + minimal monochrome continuous line-art + one transforming racing road spanning opening scene to contact finish.
 
-> **Current Status:** Phase 00 — Foundation & Architecture Blueprint (Pending User Approval)  
-> No website implementation, UI components, or final car SVG assets have been built yet.
+> **Current Status:** Phase 00 — Project Initialization, Research & Blueprint (Pending User Approval)  
+> No website implementation, car illustrations, or animation components have been built yet.
 
-## Documentation Index
+## Documentation Map
 
-| Document | Purpose |
+| Area | Document |
 | --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Master project constitution, engineering rules, verification standards, and phase workflow |
-| [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) | Project goals, visual blueprint, continuous road concept, and complete portfolio journey |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture (component, asset, motion, road, content, testing, deployment) |
-| [`docs/TECH_STACK.md`](docs/TECH_STACK.md) | Framework and library evaluation (Astro, React, TypeScript, SVG, GSAP) with recommendation |
-| [`docs/USER_PROFILE.md`](docs/USER_PROFILE.md) | Evidence-backed GitHub profile and 19-repository inventory classified by verification status |
-| [`docs/PHASE_TRACKER.md`](docs/PHASE_TRACKER.md) | Phase gates, approval status, deliverables, and roadmap for upcoming docs |
+| **Governance** | [`AGENTS.md`](AGENTS.md) — Master project constitution, engineering & workflow rules |
+| **Project Overview** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) — Concept, scope, exclusions & success criteria |
+| **Phase Tracker** | [`docs/PHASE_TRACKER.md`](docs/PHASE_TRACKER.md) — Phases 00–07, criteria, dependencies & approvals |
+| **Tech Stack** | [`docs/TECH_STACK.md`](docs/TECH_STACK.md) — Evaluation of all 11 technologies (runtime, motion, assets, QA) |
+| **Developer Profile** | [`docs/developer-profile/PROFILE.md`](docs/developer-profile/PROFILE.md) — Verified identity, focus & principles |
+| | [`docs/developer-profile/PROJECT_INVENTORY.md`](docs/developer-profile/PROJECT_INVENTORY.md) — All 19 public repos (original vs fork) |
+| | [`docs/developer-profile/TECHNICAL_EVIDENCE.md`](docs/developer-profile/TECHNICAL_EVIDENCE.md) — Source-linked capability matrix |
+| **Architecture** | [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) — System layers, structure, provenance & deployment |
+| | [`docs/architecture/ASSET_PIPELINE.md`](docs/architecture/ASSET_PIPELINE.md) — Media separation, SVG rig & optimization |
+| | [`docs/architecture/ANIMATION_ENGINE.md`](docs/architecture/ANIMATION_ENGINE.md) — GSAP engine, scroll lifecycle & wheel coupling |
+| | [`docs/architecture/ROAD_SYSTEM.md`](docs/architecture/ROAD_SYSTEM.md) — Single continuous transforming road spec |
+| **Visual Blueprint** | [`docs/design/VISUAL_IDENTITY.md`](docs/design/VISUAL_IDENTITY.md) — Aesthetic thesis, vintage car direction & tone |
+| | [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md) — Color, typography, stroke, spacing & breakpoint tokens |
+| **Animation Blueprint** | [`docs/animation/STORYBOARD.md`](docs/animation/STORYBOARD.md) — Scene-by-scene journey (Scenes 00–06) |
+| | [`docs/animation/MOTION_SPECIFICATIONS.md`](docs/animation/MOTION_SPECIFICATIONS.md) — Complete 10-state motion specs |
 
-## Planned Documentation (Subsequent Phases)
+## Planned Later-Phase Documents
 
-Per [`AGENTS.md`](AGENTS.md) Section 13, the following documents will be added in their respective approved phases:
-
-- `docs/DESIGN_SYSTEM.md` (typography, spacing, palette, outline stroke tokens)
-- `docs/ANIMATION_SYSTEM.md` (state machine specs, triggers, durations, easing, reduced-motion)
-- `docs/ASSET_PIPELINE.md` (reference media isolation, SVG reconstruction, optimization, licensing)
-- `docs/STORYBOARD.md` (scene-by-scene visual framing and scroll-linked transitions)
-- `docs/TESTING.md` (test strategy, matrix, accessibility, responsive, and performance audit logs)
-- `docs/CHANGELOG.md` (milestone history)
-
-## Repository Workflow
-
-- Default branch: `main`
-- One commit per approved phase following `type(scope): description`
-- No pull requests, no force pushes, no fabricated profile claims
-- Every phase ends with a structured report and waits for explicit user approval before committing or advancing
+- `docs/TESTING.md` — Phase 06 (QA matrix, Playwright, axe-core, link checks)
+- `docs/CHANGELOG.md` — Phase 01+ (milestone history)
 
 ## Repository Notice
 
-During Phase 00 inspection, an untracked `stale-spectrum/` directory (a locally scaffolded Astro `^7.5.8` starter template) was detected inside the workspace root. It was left untouched and uncommitted pending user direction.
+An external commit `69c963f` (`committed at 2027-01-01 22:56:20`) exists on `main` and includes an Astro `^7.5.8` starter directory under `stale-spectrum/`. It has been left untouched pending user direction on whether to adopt, archive, or remove it cleanly in Phase 01.
 
-## Repository Link
+## Links
 
-- GitHub: <https://github.com/learnerforge/portfolio-6606>
-- Owner profile: <https://github.com/learnerforge>
+- Repository: <https://github.com/learnerforge/portfolio-6606>
+- Profile: <https://github.com/learnerforge>

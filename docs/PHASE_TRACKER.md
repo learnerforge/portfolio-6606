@@ -1,56 +1,71 @@
 # Phase Tracker — portfolio-6606
 
-Tracks approved development phases, deliverables, commit hashes, and CI verification per [`AGENTS.md`](../AGENTS.md) §14.
+> **Governance:** Every phase requires explicit user approval before committing and before starting the next phase ([`AGENTS.md`](../AGENTS.md) §14).  
+> **Current Branch:** `main` (`origin/main`)  
+> **Observed HEAD:** `69c963f623fad463733bfb8a7d0cdf268cccd953` (`committed at 2027-01-01 22:56:20` — pre-existing external commit on `main` containing earlier Phase 00 drafts and untracked `stale-spectrum/` Astro starter)
 
 ---
 
-## Phase Overview
+## 1. Master Phase Schedule
 
-| Phase | Name | Status | Commit Hash | CI Status | Approval |
-| --- | --- | --- | --- | --- | --- |
-| 00 | Foundation, Research & Architecture Blueprint | **IN REVIEW (Uncommitted)** | *Pending user approval* | N/A (no workflow yet) | Awaiting explicit user approval |
-| 01 | Toolchain Scaffold & Design System (`DESIGN_SYSTEM.md`, Astro + TS setup) | `NOT STARTED` | — | — | Requires Phase 00 sign-off |
-| 02 | Master Car SVG & Asset Pipeline (`ASSET_PIPELINE.md`) | `NOT STARTED` | — | — | Requires Phase 01 sign-off |
-| 03 | Continuous Road Architecture & Storyboard (`STORYBOARD.md`, `ANIMATION_SYSTEM.md`) | `NOT STARTED` | — | — | Requires Phase 02 sign-off |
-| 04 | Core Portfolio Sections & Verified Content Wiring | `NOT STARTED` | — | — | Requires Phase 03 sign-off |
-| 05 | GSAP ScrollTrigger & Car State Machine Integration | `NOT STARTED` | — | — | Requires Phase 04 sign-off |
-| 06 | Responsive, Accessibility, Reduced-Motion & Link Hardening (`TESTING.md`) | `NOT STARTED` | — | — | Requires Phase 05 sign-off |
-| 07 | Performance Audit, CI Workflow & Deployment (`CHANGELOG.md`) | `NOT STARTED` | — | — | Requires Phase 06 sign-off |
+| Phase | Title | Dependencies | Key Deliverables | Acceptance Criteria | Approval Status | Commit / CI |
+| --- | --- | --- | --- | --- | --- | --- |
+| **00** | Project Initialization, Research & Blueprint | Repository verification | `AGENTS.md`, `README.md`, `.gitignore`, `docs/developer-profile/*`, `docs/TECH_STACK.md`, `docs/architecture/*`, `docs/design/*`, `docs/animation/*`, `docs/PHASE_TRACKER.md` | All factual claims have source URLs; no fabricated details; 11 technologies evaluated; complete visual/road/motion specs documented; zero website code built; all relative links & secret checks pass | **IN REVIEW (Uncommitted updates)** | HEAD `69c963f` holds earlier draft; current Phase 00 expansion uncommitted; CI: N/A (no workflow yet) |
+| **01** | Toolchain Scaffold & Design Tokens | Phase 00 approval + decision on `stale-spectrum/` & ground polarity | Root Astro + strict TS config, `src/styles/tokens.css`, `base.css`, `layout.css`, `LICENSE`, `docs/CHANGELOG.md` | Clean root `astro check` + `tsc --noEmit` + `astro build`; zero unused deps; verified token contrast ratios | `NOT STARTED` | — |
+| **02** | Master Vintage Racing Car SVG & Asset Pipeline | Phase 01 approval + car angle/reference confirmation | Canonical `MasterCar.astro` modular SVG rig, `favicon.svg`, updated provenance log in `ASSET_PIPELINE.md` | Consistent vintage endurance car silhouette; clean modular groups (`chassis`, `cockpit`, `wheel-front`, `wheel-rear`, `exhaust`, `brake`); optimized ≤ 8 KB raw; zero raw videos bundled | `NOT STARTED` | — |
+| **03** | Continuous Road System Geometry & Prototype | Phase 02 approval | `roadGeometry.ts` DOM-anchored path generator, `MasterRoad.astro`, unit tests for continuity invariants | Single continuous `<path>` (one `M` command); strictly monotonic Y anchors; finite bounds; adapts cleanly across desktop/tablet/mobile | `NOT STARTED` | — |
+| **04** | Editorial Portfolio Sections & Verified Content Wiring | Phase 03 approval + owner confirmation on open profile items | Typed `src/data/*.ts`, `BaseLayout`, `Header`, `Footer`, all 7 semantic sections & UI primitives | Zero `UNKNOWN` claims; every project links to verified GitHub URL; forks honestly attributed; full keyboard readability without JS | `NOT STARTED` | — |
+| **05** | GSAP ScrollTrigger & Car State Machine Integration | Phase 04 approval | `carStates.ts`, `timeline.ts`, `reducedMotion.ts`, bidirectional scrub + wheel arc-length coupling + 10 car states | All 10 states implemented per `MOTION_SPECIFICATIONS.md`; smooth forward & reverse scroll; zero scroll hijacking; calm static `prefers-reduced-motion`; zero idle loops | `NOT STARTED` | — |
+| **06** | Responsive, Accessibility, Link & Visual QA | Phase 05 approval | `docs/TESTING.md`, Playwright E2E suite, `@axe-core/playwright`, link checker | PASS across 5 viewports (Desktop, Laptop, Tablet, Mobile Portrait, Mobile Landscape); zero horizontal overflow; zero text behind SVG; zero critical a11y violations; all links validated | `NOT STARTED` | — |
+| **07** | Performance Audit, CI Workflow & Static Deployment | Phase 06 approval + hosting choice (GitHub Pages vs Vercel) | `.github/workflows/ci.yml`, Lighthouse audit results, final `CHANGELOG.md`, deployment verification | Production build green in CI; measured LCP/CLS/INP & JS transfer size recorded; live deployed URL verified; docs synced with implementation | `NOT STARTED` | — |
 
 ---
 
-## Phase 00 — Detailed Status
+## 2. Phase 00 — Detailed Checklist
 
-**Objective:** Verify repository state and permissions, establish foundational project documentation, research `learnerforge`'s public GitHub profile and repositories, evaluate the tech stack, and define the system and visual architecture without implementing the website or committing yet.
-
-### Completed Deliverables
-- Verified local repo, remote (`origin`), default branch (`main`), initial commit (`4c4818c`), and GitHub `ADMIN` permission via `gh` CLI.
-- Verified existing [`AGENTS.md`](../AGENTS.md) matches Master Project Constitution (kept intact).
-- Created/updated:
-  - [`README.md`](../README.md)
-  - [`.gitignore`](../.gitignore)
-  - [`docs/PROJECT_BRIEF.md`](PROJECT_BRIEF.md)
-  - [`docs/ARCHITECTURE.md`](ARCHITECTURE.md)
+### Completed Work (Current Working Tree)
+- [x] `AGENTS.md` read completely and verified intact.
+- [x] Git remote, current branch, ownership, GitHub connectivity, `ADMIN` permission, and Git status verified (including detection of external commit `69c963f`).
+- [x] Developer profile research created with source URLs:
+  - [`docs/developer-profile/PROFILE.md`](developer-profile/PROFILE.md)
+  - [`docs/developer-profile/PROJECT_INVENTORY.md`](developer-profile/PROJECT_INVENTORY.md)
+  - [`docs/developer-profile/TECHNICAL_EVIDENCE.md`](developer-profile/TECHNICAL_EVIDENCE.md)
+- [x] Technology evaluation updated for all 11 requested technologies:
   - [`docs/TECH_STACK.md`](TECH_STACK.md)
-  - [`docs/USER_PROFILE.md`](USER_PROFILE.md)
-  - [`docs/PHASE_TRACKER.md`](PHASE_TRACKER.md)
-- Catalogued all 19 public repositories of `learnerforge` with factual evidence and clear original-vs-fork separation.
+- [x] Architecture blueprints created:
+  - [`docs/architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md)
+  - [`docs/architecture/ASSET_PIPELINE.md`](architecture/ASSET_PIPELINE.md)
+  - [`docs/architecture/ANIMATION_ENGINE.md`](architecture/ANIMATION_ENGINE.md)
+  - [`docs/architecture/ROAD_SYSTEM.md`](architecture/ROAD_SYSTEM.md)
+- [x] Visual & motion blueprints created:
+  - [`docs/design/VISUAL_IDENTITY.md`](design/VISUAL_IDENTITY.md)
+  - [`docs/design/DESIGN_SYSTEM.md`](design/DESIGN_SYSTEM.md)
+  - [`docs/animation/STORYBOARD.md`](animation/STORYBOARD.md)
+  - [`docs/animation/MOTION_SPECIFICATIONS.md`](animation/MOTION_SPECIFICATIONS.md)
+- [x] Index files synchronized (`README.md`, `docs/ARCHITECTURE.md`, `docs/USER_PROFILE.md`).
+- [x] Zero website code, car illustrations, animation components, or commits created.
 
-### Remaining Items Before Phase 00 Commit
-- Explicit user review and approval of Phase 00 docs.
-- User decision on pre-existing untracked `stale-spectrum/` Astro starter folder (keep, relocate, adopt for Phase 01, or remove).
-- User answers to open profile verification items listed in [`USER_PROFILE.md`](USER_PROFILE.md#5-pending-verification-items-before-publishing-copy).
-- Proposed commit message upon approval: `docs(foundation): establish Phase 00 blueprint and profile research`.
+### Open Decisions Blocking Phase 01
+1. **Commit approval:** Approve committing these Phase 00 documentation updates (`docs(foundation): complete Phase 00 specs and research`).
+2. **`stale-spectrum/` disposition:** Already committed inside external commit `69c963f` — decide whether to adopt/promote it to repo root, leave archived, or remove in a clean forward commit (never rewrite history).
+3. **Ground polarity:** Confirm Light Editorial (recommended default) vs Dark Matte Ground for `DESIGN_SYSTEM.md`.
+4. **Optional accent:** Confirm pure monochrome vs one restrained signal accent (e.g., `#B8292F` for brake/ignition indicator).
+5. **Profile confirmations:** Confirm whether to publish `bakkeraganesh@gmail.com`, exclude `bganesh_csm246606@mgit.ac.in`, confirm current "Open to" status, clarify fork contributor roles, and choose whether to link/supersede `https://learnerforge.github.io/learnerforge/`.
+6. **License & hosting:** Choose repository license (e.g., MIT) and deployment host (GitHub Pages vs Vercel).
 
 ---
 
-## Planned Documents Not Yet Created
+## 3. `AGENTS.md` §13 Documentation Mapping
 
-These documents from [`AGENTS.md`](../AGENTS.md) §13 will be authored inside their matching phases (keeping Phase 00 focused):
-
-- `docs/DESIGN_SYSTEM.md` → Phase 01
-- `docs/ASSET_PIPELINE.md` → Phase 02
-- `docs/STORYBOARD.md` → Phase 03
-- `docs/ANIMATION_SYSTEM.md` → Phase 03
-- `docs/TESTING.md` → Phase 06
-- `docs/CHANGELOG.md` → Phase 07 (or updated on each milestone commit starting Phase 01)
+| `AGENTS.md` Path | Current Location / Status |
+| --- | --- |
+| `docs/PROJECT_BRIEF.md` | [`docs/PROJECT_BRIEF.md`](PROJECT_BRIEF.md) |
+| `docs/ARCHITECTURE.md` | Index pointer → [`docs/architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md) |
+| `docs/USER_PROFILE.md` | Index pointer → [`docs/developer-profile/PROFILE.md`](developer-profile/PROFILE.md) |
+| `docs/DESIGN_SYSTEM.md` | Planned location consolidated at [`docs/design/DESIGN_SYSTEM.md`](design/DESIGN_SYSTEM.md) |
+| `docs/ANIMATION_SYSTEM.md` | Consolidated at [`docs/architecture/ANIMATION_ENGINE.md`](architecture/ANIMATION_ENGINE.md) & [`docs/animation/MOTION_SPECIFICATIONS.md`](animation/MOTION_SPECIFICATIONS.md) |
+| `docs/ASSET_PIPELINE.md` | Consolidated at [`docs/architecture/ASSET_PIPELINE.md`](architecture/ASSET_PIPELINE.md) |
+| `docs/STORYBOARD.md` | Consolidated at [`docs/animation/STORYBOARD.md`](animation/STORYBOARD.md) |
+| `docs/TESTING.md` | Planned for Phase 06 |
+| `docs/CHANGELOG.md` | Planned for Phase 01+ |
+| `docs/PHASE_TRACKER.md` | This file |

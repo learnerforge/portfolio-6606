@@ -1,84 +1,114 @@
-# Technology Stack Evaluation — portfolio-6606
+# Technology Research & Evaluation — portfolio-6606
 
-## 1. Decision Summary
+> **Scope:** Complete evaluation of all 11 candidate technologies across **runtime**, **motion**, **asset preparation**, and **testing** pipelines, grounded in [`AGENTS.md`](../AGENTS.md) §§7–12.  
+> **Note:** No new dependencies were installed during Phase 00. Local availability reflects checks executed on 2027-01-01.
 
-**Recommended Stack:** **Astro + TypeScript + Semantic HTML + Modular CSS + Inline SVG + GSAP (Core + ScrollTrigger + MotionPathPlugin)**
+---
 
-**React:** **Deferred / Not installed in the core shell.**  
-Re-evaluate React only if a later approved phase introduces complex stateful interactive UI that clearly justifies an island runtime.
+## 1. Executive Recommendation
 
-This is the simplest, lightest, and most maintainable architecture that satisfies every visual, animation, performance, and accessibility requirement in [`AGENTS.md`](../AGENTS.md).
-
-## 2. Detailed Evaluation
-
-### Astro
-
-| Aspect | Assessment |
-| --- | --- |
-| Role | Static site framework, layout/component composition, asset optimization, scoped styling |
-| Strengths | Zero JavaScript shipped by default; clean `.astro` components; native TypeScript support; effortless static deployment; island support if React is ever needed later |
-| Trade-offs | Client-side animation code runs inside `<script>` modules rather than reactive component state — which is actually ideal for GSAP imperative timelines |
-| Local Note | Node `v26.15.1` / npm `11.21.3` observed on machine; untracked local starter `stale-spectrum/` contains `astro: ^7.5.8` |
-| Verdict | **ADOPT** — Best fit for fast initial render, minimal bundle, and content-first portfolio architecture |
-
-### React
-
-| Aspect | Assessment |
-| --- | --- |
-| Role | Optional UI component runtime for interactive islands |
-| Strengths | Familiar ecosystem (owner already used React 18/19 in `OPP-Track`, `CAMPUS_WEBSITE`, `Roadmaps-generator`, `NexaSite`) |
-| Trade-offs | Adds ~40–45 KB gzipped runtime + hydration overhead for mostly static portfolio content; virtual DOM reconciliation conflicts with imperative GSAP SVG timelines unless wrapped carefully with refs/cleanup |
-| Verdict | **DEFER (Do Not Install Initially)** — Violates `AGENTS.md` §9 ("Avoid unnecessary dependencies. Avoid unnecessary client-side JavaScript") for a static single-page narrative portfolio. Add only as an isolated Astro island if a genuinely complex widget requires it |
-
-### TypeScript
-
-| Aspect | Assessment |
-| --- | --- |
-| Role | Strict typing for profile/project data, road geometry calculations, animation state machines, and Astro props |
-| Strengths | Catches broken content schemas, missing evidence fields, and geometry math errors at build time; zero runtime overhead |
-| Verdict | **ADOPT** — Use `strict` mode from Phase 01 onward |
-
-### SVG (Native Inline Vector Graphics)
-
-| Aspect | Assessment |
-| --- | --- |
-| Role | Master vintage racing car artwork, continuous transforming road, track markers, minimal icons |
-| Strengths | Resolution-independent crisp monochrome lines at any DPR; tiny file size; directly scriptable via DOM/CSS/GSAP (`stroke-dasharray`, `stroke-dashoffset`, `getTotalLength()`, transform origins on wheel groups); zero raster bloat |
-| Trade-offs | Complex paths need disciplined authoring and optimization (clean `viewBox`, minimal redundant nodes, unified stroke tokens) |
-| Verdict | **ADOPT** — Core visual medium for both the master car and continuous road |
-
-### GSAP (Core + ScrollTrigger + MotionPathPlugin)
-
-| Aspect | Assessment |
-| --- | --- |
-| Role | Scroll-linked choreography, path-following car motion, state machine transitions, responsive media rules |
-| Strengths | Industry-standard timeline control; native `MotionPathPlugin` aligns car position and tangent angle along any SVG `<path>`; `ScrollTrigger` handles smooth bidirectional `scrub` without hijacking native scroll; `gsap.matchMedia()` cleanly coordinates breakpoints and `prefers-reduced-motion` |
-| Trade-offs | Adds client-side JS weight (confirm exact minified/gzipped bundle cost during Phase 01 install & build measurement); verify exact current license terms of GSAP and plugins in the installed package before publishing |
-| Alternatives Considered | CSS Scroll-Driven Animations (great progressive enhancement, but browser support/complex MotionPath-with-state-machine control is still uneven compared to GSAP); Framer Motion (tied to React runtime — unnecessary overhead) |
-| Verdict | **ADOPT** — Simplest proven tool capable of the full car state machine + bidirectional continuous road choreography |
-
-## 3. Supporting Tooling (To Install Only When Approved)
-
-| Category | Candidate | Why / When |
+| Layer | Recommended Stack | Local Status (2027-01-01) |
 | --- | --- | --- |
-| Styling | Modular vanilla CSS + Custom Properties | Zero build-time bloat, crisp token control for monochrome stroke/type system; Tailwind CSS not needed unless requested |
-| Type Checking | `@astrojs/check` + `typescript` | Build-time template and strict TS verification |
-| Linting & Formatting | ESLint + Prettier (or Biome) | Consistent code style & a11y lint rules |
-| Unit Testing | Vitest (or Node native `node:test`) | Fast validation for data provenance schemas and road geometry math |
-| E2E / Responsive / A11y | Playwright + `@axe-core/playwright` | Real-browser verification across 5 viewports, bidirectional scroll, and reduced-motion |
-| Performance Audit | Lighthouse CLI | Measured Core Web Vitals and bundle verification |
-| Hosting | GitHub Pages (default recommendation) or Vercel | Free, static-friendly, automated via GitHub Actions |
+| Site Framework | **Astro** (static output) | Node `v26.15.1` / npm `11.21.3` installed; pre-existing untracked `stale-spectrum/` contains `astro: ^7.5.8` |
+| Type System | **TypeScript (`strict`)** | Bundled/installed during Phase 01 |
+| UI Runtime | **No React in base shell** (defer to optional island only if justified) | Not installed at root |
+| Graphics Medium | **Native Inline SVG** + modular CSS | Native browser standard |
+| Motion Engine | **GSAP + ScrollTrigger + MotionPathPlugin** | Installed in Phase 01/05; verify exact package license terms at install |
+| Reference Frame Extraction | **FFmpeg** (offline/dev-only, never bundled) | `ffmpeg 9.1-full_build` **installed** |
+| Frame Analysis / Edge Reference | **OpenCV** (offline/optional Python helper) | Not installed in default Python `3.11.9` |
+| Vector Cleanup & Authoring | **Inkscape** (offline/optional authoring tool) | Not installed on `PATH` |
+| Browser, Responsive, Scroll & A11y Testing | **Playwright** (+ axe-core integration in QA phase) | Not installed at root |
 
-## 4. What We Intentionally Exclude
+---
 
-- No Three.js / WebGL / 3D engines (`AGENTS.md` §9).
-- No React/Next.js/Svelte runtime in the base shell.
-- No heavy CSS component libraries or generic portfolio templates.
-- No runtime CMS, backend API, or database.
-- No large bundled raw video files (`.mp4`/`.webm` reference media stays outside production bundles).
-- No external analytics/tracking scripts unless explicitly requested.
+## 2. Runtime & Frontend Technologies
 
-## 5. Phase 00 Dependency Status
+### 2.1 Astro
+- **Role:** Static-first site builder, layout/component composition, scoped CSS, SVG handling, asset optimization.
+- **Advantages:** Ships zero JavaScript by default; native TypeScript support; clean `.astro` components; straightforward static output (`dist/`) for GitHub Pages/Vercel/Cloudflare; optional island hydration if an interactive widget is later needed.
+- **Limitations:** Client-side interactivity uses `<script>` modules rather than stateful hooks — though for imperative GSAP timelines, direct DOM scripting is actually cleaner than React reconciliation.
+- **Recommendation:** **ADOPT** as core framework.
 
-**Zero dependencies installed by this Phase 00 foundation.**  
-Package installation will occur only after explicit user approval to enter Phase 01 (and after clarifying what to do with the pre-existing untracked `stale-spectrum/` Astro starter folder).
+### 2.2 React
+- **Role:** Optional component runtime for stateful UI islands.
+- **Advantages:** Owner has verified experience across `OPP-Track`, `CAMPUS_WEBSITE`, `Roadmaps-generator`, and `NexaSite`; mature ecosystem for complex client state.
+- **Limitations:** Adds ~40–45 KB gzipped runtime + hydration work for predominantly static editorial content; virtual DOM updates require extra lifecycle discipline alongside GSAP SVG timelines; conflicts with `AGENTS.md` §9 (*avoid unnecessary client-side JavaScript*).
+- **Recommendation:** **DEFER / EXCLUDE from base shell.** Only adopt as a targeted Astro island (`client:visible` / `client:idle`) if a future approved phase adds complex interactive UI that justifies the runtime cost.
+
+### 2.3 TypeScript
+- **Role:** Static type safety across content schemas (`src/data/`), road geometry math, car state machine definitions, and Astro component props.
+- **Advantages:** Eliminates entire classes of runtime bugs; enforces `VERIFIED` / `USER_CONFIRMATION_REQUIRED` provenance unions so `UNKNOWN` data cannot leak into production markup; zero runtime overhead.
+- **Limitations:** Requires strict configuration (`astro check` + `tsc --noEmit`) and clean type definitions for SVG/GSAP references.
+- **Recommendation:** **ADOPT** in `strict` mode from Phase 01 onward.
+
+### 2.4 SVG (Scalable Vector Graphics)
+- **Role:** Master vintage racing car illustration, continuous transforming road, track markers, minimalist icons.
+- **Advantages:** Crisp monochrome line-art at every resolution/DPR; tiny payload compared to raster/video; full DOM access for independent wheel rotation, chassis pitch, stroke-dasharray drawing, and `getTotalLength()`; CSS custom properties keep stroke color/width consistent.
+- **Limitations:** Over-complex auto-traced paths inflate DOM size and hurt scroll smoothness; requires hand-cleaned curves, disciplined `viewBox`, and unified stroke tokens.
+- **Recommendation:** **ADOPT** as the sole primary visual medium for car and road artwork.
+
+---
+
+## 3. Motion & Choreography Technologies
+
+### 3.5 GSAP (GreenSock Animation Platform)
+- **Role:** Core timeline orchestration, easing, transforms, cleanup contexts (`gsap.context()` / `gsap.matchMedia()`).
+- **Advantages:** Industry-proven precision; deterministic timeline scrubbing; handles SVG `transformOrigin` cross-browser quirks reliably; clean teardown and responsive media queries including `prefers-reduced-motion`; avoids hand-rolled `requestAnimationFrame` loops.
+- **Limitations:** Adds client-side JS bundle weight (must be measured in Phase 05); verify exact license terms in the installed npm package before public launch.
+- **Recommendation:** **ADOPT** as primary animation engine.
+
+### 3.6 ScrollTrigger (GSAP Plugin)
+- **Role:** Links GSAP timelines directly to native browser scroll position.
+- **Advantages:** Seamless bidirectional scrubbing (`scrub: true` or small smoothing value); zero native scroll hijacking; handles resize refreshes and pinned sections safely when used with restraint; integrates with `gsap.matchMedia()`.
+- **Limitations:** Excessive pinning, layout-thrashing callbacks, or miscalibrated anchors on dynamic heights can cause jitter; must refresh cleanly after fonts/images load.
+- **Recommendation:** **ADOPT** — never hijack native scrolling; prefer minimal pinning and anchor-relative progress.
+
+### 3.7 MotionPathPlugin (GSAP Plugin)
+- **Role:** Drives the master car `<g>` precisely along the continuous SVG road `<path>` with automatic tangent rotation.
+- **Advantages:** Eliminates manual Bezier math drift between road stroke and car position; built-in `autoRotate` aligns the car with curves and chicanes; supports fractional start/end progress mapped cleanly to bidirectional scroll.
+- **Limitations:** Car orientation on vertical mobile roads or tight hairpins requires careful `autoRotate` offset/damping so the silhouette stays legible and never flips awkwardly; simplified mobile path rules are mandatory.
+- **Recommendation:** **ADOPT** for desktop/tablet curve following, paired with simplified vertical progression rules on narrow mobile viewports.
+
+---
+
+## 4. Offline Reference & Asset Preparation Tools (Dev-Only — Never Bundled)
+
+### 3.8 FFmpeg
+- **Role:** Extract selected reference frames, inspect frame timing/motion arcs, or generate lightweight reference contact sheets from any approved source video (`AGENTS.md` §8).
+- **Local Status:** **Installed** (`ffmpeg 9.1-full_build-www.gyan.dev`).
+- **Advantages:** Fast, deterministic CLI frame extraction (`-vf fps=...`, `-vf select=...`), lossless PNG export, metadata inspection (`ffprobe`), widely scriptable.
+- **Limitations:** Operates on raster video only — never converts video into clean vector architecture; large source videos must remain outside production bundles and gitignored.
+- **Recommendation:** **USE OFFLINE ONLY** when reference motion study is needed.
+
+### 3.9 OpenCV (`cv2`)
+- **Role:** Optional offline Python analysis of extracted reference frames (edge detection / Canny previews, silhouette stability checks, proportion/angle measurement across frames).
+- **Local Status:** Not installed in default Python `3.11.9` environment.
+- **Advantages:** Excellent for quantitative analysis of reference motion (wheelbase ratios, cornering pitch/slip angles, edge clarity) when studying a video reference.
+- **Limitations:** Auto-contour outputs are noisy and unsuitable for direct production SVG (`AGENTS.md` §8 forbids naive frame-by-frame SVG conversion).
+- **Recommendation:** **OPTIONAL OFFLINE TOOL** — install only inside an isolated venv if quantitative frame analysis is actually needed in Phase 02.
+
+### 3.10 Inkscape
+- **Role:** Optional vector authoring/cleanup editor for refining the canonical vintage racing car SVG paths, unifying stroke widths, organizing `<g>` rig layers, and simplifying node counts before SVGO optimization.
+- **Local Status:** Not installed on `PATH`.
+- **Advantages:** Open-source precision Bezier editing, boolean path operations, node simplification, clean plain-SVG export, CLI scriptability.
+- **Limitations:** Raw Inkscape exports contain editor metadata (`inkscape:*`, `sodipodi:*`) that must be stripped before committing to `src/`.
+- **Recommendation:** **OPTIONAL OFFLINE TOOL** — recommended if manual Bezier refinement is preferred alongside code-authored SVG paths; clean exported SVGs through optimization prior to commit.
+
+---
+
+## 5. Quality Assurance & Testing
+
+### 3.11 Playwright
+- **Role:** Automated real-browser verification across desktop, laptop, tablet, mobile portrait, and mobile landscape viewports.
+- **Advantages:** Tests real bidirectional scrolling, verifies computed SVG transforms and road alignment, checks zero horizontal overflow, asserts `prefers-reduced-motion: reduce` behavior, captures visual regression screenshots, catches console/page errors, validates links, and integrates cleanly with `@axe-core/playwright` for accessibility audits.
+- **Limitations:** Larger dev dependency browser download (dev-only, zero impact on production bundle); screenshot diffs require deterministic fonts/viewport setup.
+- **Recommendation:** **ADOPT** (dev dependency only) in Phase 06 alongside unit tests and Lighthouse performance audits.
+
+---
+
+## 6. Explicitly Excluded Technologies
+
+- **Three.js / WebGL / Canvas 3D:** Violates minimal monochrome line-art mandate and `AGENTS.md` §9.
+- **Runtime CMS / Backend / Database:** Unnecessary for a static verified portfolio.
+- **Heavy CSS UI frameworks / Generic templates:** Undermine bespoke editorial typography and monochrome identity.
+- **Frame-by-frame video-to-SVG dumps or bundled `.mp4`/`.webm` hero videos:** Violates `AGENTS.md` §8 & §10.
