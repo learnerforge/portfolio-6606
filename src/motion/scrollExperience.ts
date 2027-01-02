@@ -101,8 +101,9 @@ export function initScrollExperience(): () => void {
       for (let i = 0; i < count; i++) {
         const start = i / count;
         const local = clamp((pinP - start * 0.85) / 0.28);
-        const opacity = 0.22 + local * 0.78;
-        const ty = (1 - local) * 20;
+        // Minimum opacity 0.85 keeps h3 >= 10.3:1 and body/meta text >= 4.9:1 (WCAG AA)
+        const opacity = 0.85 + local * 0.15;
+        const ty = (1 - local) * 16;
         principleItems[i].style.opacity = opacity.toFixed(3);
         principleItems[i].style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
       }
