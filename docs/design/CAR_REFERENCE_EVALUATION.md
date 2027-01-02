@@ -1,0 +1,63 @@
+# Master Car Reference Evaluation Rubric — portfolio-6606
+
+> **Phase:** 02 — Quality Gate & Acceptance Checklist  
+> **Usage:** Score every generated Google Flow candidate image against this rubric before approving it as the canonical reference for manual SVG reconstruction.  
+> **Status:** Rubric ready — **awaiting prompt approval and candidate image generation.**
+
+---
+
+## 1. Hard Fail Gates (Any `NO` = Immediate Rejection)
+
+| # | Gate | Requirement | Pass / Fail |
+| --- | --- | --- | --- |
+| G1 | Strict orthographic 2D side elevation | Zero 3/4 perspective, zero camera angle, zero artistic reinterpretation of proportions, facing right (`+X`) | `PENDING` |
+| G2 | Collinear wheel centers & level baseline | Front and rear wheel centers lie on the **exact same horizontal axis** (`y_f === y_r`), and both tire bottoms touch one level horizontal baseline | `PENDING` |
+| G3 | Complete circular wheels, no opposite-side tires | Both wheels are complete, true circles with identifiable centers and **zero visible opposite-side / far-side wheels** | `PENDING` |
+| G4 | Unclipped framing | Entire nose, tail, roof, and wheels visible with generous white margins | `PENDING` |
+| G5 | Clean background | Pure flat `#FFFFFF` white (no road, scenery, cast shadow, or texture) | `PENDING` |
+| G6 | Zero forbidden elements | No driver, helmet, text, numbers, logos, Porsche badge, livery, flames, gradients, or color | `PENDING` |
+| G7 | Pure outline style | No solid black body fills, shading, cross-hatching, or photorealistic rendering | `PENDING` |
+
+---
+
+## 2. Scored Quality Criteria (Weight 1–5 Each · Target ≥ 26 / 30)
+
+| Criterion | What to Inspect | Weight / Max | Score |
+| --- | --- | :---: | :---: |
+| **Silhouette & 917K-era spirit** | Low stance (`L/H ≈ 4.2–4.4`), sweeping arches, compact Kurzheck tail, unmistakable endurance racer | 5 | `— / 5` |
+| **Proportional balance** | Wheelbase `~55%–58%` of length; front overhang slightly longer/sleeker than compact tail; cabin peak balanced | 5 | `— / 5` |
+| **Line-weight discipline** | Clean consistent vector-like strokes; subtle outer vs interior hierarchy; crisp joins | 5 | `— / 5` |
+| **SVG reconstruction friendliness** | Smooth logical curves; no chaotic tiny scribbles; clear boundaries for all 9 target `<g>` groups | 5 | `— / 5` |
+| **Small-scale readability** | Still unmistakably a classic endurance racer when zoomed down to **`80px` wide** in viewer | 5 | `— / 5` |
+| **Visual restraint & originality** | Feels bespoke, timeless, editorial, and non-derivative (zero trademarked graphic cues) | 5 | `— / 5` |
+
+---
+
+## 3. SVG Reconstruction Readiness Check (Pre-Vectorization)
+
+Before beginning manual SVG reconstruction in Phase 02 execution:
+
+- [ ] Measure pixel coordinates of nose tip, tail tip, roof apex, front/rear axle centers, tire radii, and ground line.
+- [ ] Map measured points proportionally onto `viewBox="0 0 400 140"` with **zero** non-uniform aspect distortion.
+- [ ] Confirm clean separation plan for all 9 groups:
+  `master-car`, `car-body`, `car-nose`, `car-cockpit`, `car-underbody`, `car-exhaust`, `car-wheel-front`, `car-wheel-rear`, `car-brake`.
+- [ ] Confirm wheel pivot coordinates `(x_f, y_f)` and `(x_r, y_r)` are integer/clean decimals for wobble-free GSAP `rotation`.
+- [ ] Record exact generation metadata (prompt version, model/tool name, date, candidate selected) inside `reference-media/provenance.md` (gitignored).
+
+---
+
+## 4. Known Limitations of AI Reference Generation
+
+1. **Aspect-ratio mismatch:** Many image generators default to `16 : 9` (`1.78 : 1`) or `3 : 2` (`1.5 : 1`), whereas `400 × 140` is `2.86 : 1`. Mitigation: prompt generous top/bottom white margins and crop only whitespace — **never** stretch the car horizontally.
+2. **Micro-imperfect wheel circles:** Generated tires are rarely mathematically exact circles. Mitigation: replace wheel artwork with true SVG `<circle>` primitives centered on the measured axles during manual reconstruction.
+3. **Subtle line-weight wobble:** Raster generation introduces minor thickness variance. Mitigation: unify stroke weights strictly via CSS tokens (`--stroke-car-primary`, `--stroke-car-detail`).
+4. **Accidental brand cues:** Models trained on motorsport photography occasionally hallucinate roundels, stripes, or tiny crests. Mitigation: enforce Hard Fail Gate **G6** and reject/regenerate any tainted output.
+5. **No production bundling:** The generated PNG/WEBP stays strictly in gitignored `reference-media/` as a drawing guide; only the clean hand-authored SVG ships to production (`AGENTS.md` §8).
+
+---
+
+## 5. Candidate Log (To Populate After Image Generation Approval)
+
+| Candidate | Date | Tool / Model | Hard Gates | Total Score | Decision | Notes |
+| --- | --- | --- | :---: | :---: | :---: | --- |
+| *Pending authorization* | — | Google Flow | — | — | — | Do not generate until user approves `MASTER_CAR_GENERATION_PROMPT.md` |

@@ -27,10 +27,10 @@ Recommended normalized design grid: **`viewBox="0 0 400 140"`** (car length span
 | Ground baseline (`y_ground`) | Tire bottom tangent | `y = 116` | Exact contact point for road/wheel alignment |
 | Ground clearance (underbody) | `~0.04 × L` | `~14` units (`y = 102`) | Low racing stance without clipping road line |
 | Wheelbase (`WB`) | `~0.57 × L` | `~200` units | Matches GT40 / 330 P4 / 917K zone |
-| Front axle center (`x_f`) | `~0.76` from rear | `x = 296, y = 94` (right-facing) | Short poised nose overhang (`~80` units) |
-| Rear axle center (`x_r`) | `~0.20` from rear | `x = 96, y = 94` | Muscular rear overhang (`~72` units) + tapered tail |
-| Front tire outer radius (`r_f`) | `~22` units (`d = 44`) | Center `(296, 94)`, bottom `y = 116` | Clean circular pivot for rotation |
-| Rear tire outer radius (`r_r`) | `~23` units (`d = 46`) | Center `(96, 93)`, bottom `y = 116` | Subtly larger/wider endurance rear stance |
+| Front axle center (`x_f`) | `~0.76` from rear | `x = 296, y = 94` (right-facing) | Short poised nose overhang (`~80` units); collinear with rear axle |
+| Rear axle center (`x_r`) | `~0.20` from rear | `x = 96, y = 94` | Muscular rear overhang (`~72` units); exact same `y = 94` axis as front axle |
+| Front tire outer radius (`r_f`) | `~22` units (`d = 44`) | Center `(296, 94)`, bottom `y = 116` | Exact circular pivot for wobble-free rotation |
+| Rear tire outer radius (`r_r`) | `~22` units (`d = 44`) | Center `(96, 94)`, bottom `y = 116` | Equal outer diameter so centers stay collinear at `y = 94` and bottoms share `y = 116` |
 | Wheel rim inner radius | `~0.58 × r_outer` | `~13` units | Clean minimal spoked/center-lock hint (4–6 strokes max) |
 | Windshield rake | `~60°–65°` from vertical | Smoothly sweeps from hood to roof peak | Signature mid-century aerodynamic flow |
 | Cabin peak position | Slightly forward of center | `x ≈ 190–215, y ≈ 32` | Teardrop mid-engine endurance balance |
@@ -70,7 +70,7 @@ Recommended normalized design grid: **`viewBox="0 0 400 140"`** (car length span
       <g id="car-brake">        <!-- minimal rear tail tick (optional accent cue) -->
       </g>
     </g>
-    <g id="car-wheel-rear">     <!-- pivot strictly at (96, 93) -->
+    <g id="car-wheel-rear">     <!-- pivot strictly at (96, 94) -->
     </g>
     <g id="car-wheel-front">    <!-- pivot strictly at (296, 94) -->
     </g>
