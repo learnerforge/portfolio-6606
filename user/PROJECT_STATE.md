@@ -3,8 +3,8 @@
 > **Snapshot Verified:** 2027-01-02  
 > **Repository:** <https://github.com/learnerforge/portfolio-6606> (`PUBLIC`)  
 > **Branch:** `main` (tracking `origin/main`, synchronized `0` ahead / `0` behind)  
-> **Verified HEAD Commit:** `b52a0ed2d56692957b9507a7685c385901bd0e2e`  
-> **Authoritative Stage:** **Stages A, B, C & D COMPLETE — Ready for Stage E (Website Foundation)**
+> **Verified HEAD Commit:** `369f9ca998ba2d4aabceb8ba355d3b4f92501747`  
+> **Authoritative Stage:** **Stages A, B, C, D & D.1 COMPLETE — Ready for Stage E (Website Foundation)**
 
 ---
 
@@ -15,7 +15,8 @@
 | Stage A — Documentation & `user/` handbook | **COMPLETE** (`b6e1043`) |
 | Stage B — Visual asset preparation (`master-car-ref-01.jpg`) | **COMPLETE** (`8953eee`) — exact uniform mapping onto `400 × 140`, wheels normalized to `(97, 84.5)` & `(301, 84.5)`, `r = 33.5`, `y_ground = 118.0` |
 | Stage C — Master SVG (`src/assets/master-car.svg`, `public/favicon.svg`) | **COMPLETE** (`b52a0ed`) — XML valid, 9/9 groups, `5,383 B` raw / `1,666 B` gzipped |
-| Stage D — Road architecture (`roadGeometry.ts`, `MasterRoad.astro`) | **COMPLETE** — single `M` C1-continuous path, **8/8** unit tests `PASS`, 5-viewport Edge render verified |
+| Stage D — Road architecture (`roadGeometry.ts`, `MasterRoad.astro`) | **COMPLETE** (`369f9ca`) — single `M` path, 8/8 unit tests `PASS`, 5-viewport Edge render verified |
+| Stage D.1 — Bézier C1 continuity correction | **COMPLETE** — shared per-anchor handle magnitude `min(prevSpan, nextSpan) * curveTension`, exact derivative equality tests `PASS` |
 | Stage E — Website foundation (root Astro 7 + tokens) | Next approved stage (not started) |
 
 ---
@@ -24,7 +25,8 @@
 
 | Short SHA | Full SHA / Note | Commit Message | Content |
 | --- | --- | --- | --- |
-| `b52a0ed` | `b52a0ed2d56692957b9507a7685c385901bd0e2e` (HEAD prior to Stage D) | `feat(assets): add modular master vintage racing car SVG` | `master-car.svg` (9 groups), `favicon.svg`, updated register & tracker |
+| `369f9ca` | `369f9ca998ba2d4aabceb8ba355d3b4f92501747` (HEAD prior to D.1) | `feat(road): implement continuous responsive road geometry` | `roadGeometry.ts`, `MasterRoad.astro`, unit tests, docs |
+| `b52a0ed` | `b52a0ed2d56692957b9507a7685c385901bd0e2e` | `feat(assets): add modular master vintage racing car SVG` | `master-car.svg` (9 groups), `favicon.svg`, updated register & tracker |
 | `8953eee` | `8953eee96910a872bb6b4eee0ba6538d241f9081` | `docs(assets): finalize canonical car geometry and Stage B` | Exact measured car geometry reconciled across all specs |
 | `b6e1043` | `b6e10437113aa7f6f080697235468dbdc54590d6` | `docs(handbook): complete Stage A documentation and user handbook` | Complete `user/` handbook (6 files) + reconciled docs & Stages A–I tracker |
 | `b368ffd` | `b368ffddedf9601c22c4656a07a43dc8332bee76` | `docs(assets): evaluate canonical master car reference` | Evaluation rubric populated for `master-car-ref-01.jpg` + `PHASE_TRACKER.md` |

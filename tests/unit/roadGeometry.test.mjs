@@ -17,6 +17,30 @@ const VIEWPORTS = [
 
 const MOBILE_LANDSCAPE_COMPACT = { name: 'mobile-landscape-667', width: 667, height: 2600, expectedClass: 'mobile-landscape' };
 
+function parseSegments(pathData) {
+  const tokenRe = /([MC])\s*([^MC]+)/g;
+  const segments = [];
+  let current = null;
+  let match;
+  while ((match = tokenRe.exec(pathData)) !== null) {
+    const cmd = match[1];
+    const nums = extractNumbers(match[2]);
+    if (cmd === 'M') {
+      current = { x: nums[0], y: nums[1] };
+    } else if (cmd === 'C') {
+      const seg = {
+        p0: current,
+        c1: { x: nums[0], y: nums[1] },
+        c2: { x: nums[2], y: nums[3] },
+        p1: { x: nums[4], y: nums[5] },
+      };
+      segments.push(seg);
+      current = seg.p1;
+    }
+  }
+  return segments;
+}
+
 function extractNumbers(pathData) {
   const matches = pathData.match(/-?\d+(?:\.\d+)?/g);
   return matches ? matches.map(Number) : [];
@@ -73,7 +97,36 @@ for (const vp of [...VIEWPORTS, MOBILE_LANDSCAPE_COMPACT]) {
     // 6. Road width stays within documented bounds
     assert.ok(geom.roadWidth >= 14 && geom.roadWidth <= 48);
 
-    // 7. Vertical tangents preserve C1 continuity (no abrupt kinks)
+    // 7. True mathematical C1 continuity at every shared interior anchor
+    const segments = parseSegments(geom.centerlinePath);
+    assert.equal(segments.length, STAGE_ORDER.length - 1);
+    const EPS = 1e-6;
+    for (let i = 0; i < segments.length; i++) {
+      const s = segments[i];
+      // Control points strictly stay within [p0.y, p1.y] (no Y overshoot)
+      assert.ok(s.c1.y >= s.p0.y && s.c1.y <= s.p1.y, `c1.y=${s.c1.y} outside [${s.p0.y}, ${s.p1.y}]`);
+      assert.ok(s.c2.y >= s.p0.y && s.c2.y <= s.p1.y, `c2.y=${s.c2.y} outside [${s.p0.y}, ${s.p1.y}]`);
+      assert.ok(s.c1.y < s.c2.y, `Control points crossed: c1.y=${s.c1.y} >= c2.y=${s.c2.y}`);
+
+      if (i > 0) {
+        const prev = segments[i - 1];
+        // Shared anchor coincidence (C0)
+        assert.equal(prev.p1.x, s.p0.x);
+        assert.equal(prev.p1.y, s.p0.y);
+        // Incoming derivative B'_{i-1}(1) = 3 * (p1 - c2)
+        const inDx = 3 * (prev.p1.x - prev.c2.x);
+        const inDy = 3 * (prev.p1.y - prev.c2.y);
+        // Outgoing derivative B'_i(0) = 3 * (c1 - p0)
+        const outDx = 3 * (s.c1.x - s.p0.x);
+        const outDy = 3 * (s.c1.y - s.p0.y);
+        assert.ok(Math.abs(inDx - outDx) <= EPS, `X derivative mismatch at anchor ${i}: ${inDx} vs ${outDx}`);
+        assert.ok(Math.abs(inDy - outDy) <= EPS, `Y derivative mismatch at anchor ${i}: ${inDy} vs ${outDy}`);
+        // Confirm vertical tangent
+        assert.ok(Math.abs(inDx) <= EPS && Math.abs(outDx) <= EPS);
+      }
+    }
+
+    // Also verify curve tension bounded safely
     const profile = getViewportProfile(vp.width);
     assert.ok(profile.curveTension > 0 && profile.curveTension <= 0.5);
 

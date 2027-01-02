@@ -248,15 +248,23 @@ export function buildRoadGeometry(config: RoadConfig): RoadGeometryResult {
     return { id: anchor.id, x, y, progress };
   });
 
+  // Shared handle magnitude per anchor guarantees exact C1 continuity:
+  // incoming B'_{i-1}(1) = 3 * (P_i - C_{i-1,2}) = (0, 3 * h_i)
+  // outgoing B'_i(0)     = 3 * (C_{i,1} - P_i)   = (0, 3 * h_i)
+  const handles: number[] = points.map((pt, i) => {
+    const prevSpan = i > 0 ? pt.y - points[i - 1].y : Number.POSITIVE_INFINITY;
+    const nextSpan = i < points.length - 1 ? points[i + 1].y - pt.y : Number.POSITIVE_INFINITY;
+    const minAdjacentSpan = Math.min(prevSpan, nextSpan);
+    return round1(minAdjacentSpan * profile.curveTension);
+  });
+
   // Single M command followed strictly by C1-continuous cubic Bézier C segments.
   const commands: string[] = [`M ${points[0].x} ${points[0].y}`];
   for (let i = 0; i < points.length - 1; i++) {
     const curr = points[i];
     const next = points[i + 1];
-    const dy = next.y - curr.y;
-    const handle = round1(dy * profile.curveTension);
-    const c1y = round1(curr.y + handle);
-    const c2y = round1(next.y - handle);
+    const c1y = round1(curr.y + handles[i]);
+    const c2y = round1(next.y - handles[i + 1]);
     commands.push(`C ${curr.x} ${c1y}, ${next.x} ${c2y}, ${next.x} ${next.y}`);
   }
 
