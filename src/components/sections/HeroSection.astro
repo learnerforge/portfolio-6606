@@ -1,6 +1,5 @@
 ---
 import { PROFILE } from '../../data/profile';
-import MasterCar from '../visual/MasterCar.astro';
 ---
 
 <section id="hero" class="hero section-band" data-road-anchor="hero">
@@ -26,10 +25,9 @@ import MasterCar from '../visual/MasterCar.astro';
       </div>
     </div>
 
-    <div class="hero-visual">
-      <MasterCar class="hero-car" />
+    <div class="hero-meta">
       <hr class="starting-grid-rule" />
-      <p class="meta-label visual-caption">00 / Orthographic Endurance Silhouette</p>
+      <p class="meta-label visual-caption">00 / Scroll to follow the circuit</p>
     </div>
   </div>
 </section>
@@ -50,7 +48,7 @@ import MasterCar from '../visual/MasterCar.astro';
 
   @media (min-width: 960px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: var(--space-16);
     }
   }
@@ -100,22 +98,16 @@ import MasterCar from '../visual/MasterCar.astro';
     background-color: var(--bg-subtle);
   }
 
-  .hero-visual {
+  .hero-meta {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
   }
 
-  .hero-car {
-    max-width: 28rem;
-    width: 100%;
-    margin-inline: auto 0;
-  }
-
   .starting-grid-rule {
     border: 0;
-    height: 1.5px;
-    background-color: var(--rule-strong);
+    height: 1px;
+    background-color: var(--rule-subtle);
     margin: 0;
   }
 

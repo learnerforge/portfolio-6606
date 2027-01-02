@@ -21,7 +21,8 @@
 | Stage F — Portfolio content & semantic sections | **COMPLETE** (`005f5d2`) — typed verified data layer, 7 sections, `MasterCar` + `MasterRoad` integrated, `11/11` unit tests `PASS` |
 | Stage G — GSAP animation integration | **COMPLETE** (`b8e9c78`) — `gsap@^3.15.1`, 10 states, arc-length wheels, DOM-synced road, `14/14` unit tests `PASS` |
 | Stage H — Responsive & accessibility QA | **COMPLETE** (`1cecc59`) — Playwright + axe-core (`9/9 PASS`), `docs/TESTING.md` |
-| Stage I — Performance, CI & deployment | **COMPLETE** — base path `/portfolio-6606`, `.github/workflows/ci-deploy.yml`, exact gzip/Brotli bundle report (`57.9 KB` Brotli), `npm audit` triaged, Pages enabled |
+| Stage I — Performance, CI & deployment | **COMPLETE** (`1ae4b61`) — live at `https://learnerforge.github.io/portfolio-6606/` (`HTTP 200`), workflow `53246294655` green |
+| Car-on-road integration fix | **COMPLETE** — single `#master-car` drives directly on `#road-centerline`, `#road-pacer` removed, `9/9` E2E tests `PASS` across `1440/1280/768/390/360` |
 
 ---
 

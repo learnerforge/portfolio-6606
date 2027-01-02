@@ -37,6 +37,8 @@ npm run test:e2e   # Playwright 5-viewport, scroll, reduced-motion, axe-core & l
 
 ---
 
+- **Car-on-road fix re-verified (`tests/e2e/portfolio.spec.mjs`):** `9/9 PASS` (`20.0s`) across `1440×900`, `1280×720`, `768×1024`, `390×844`, and `360×800` — verifies 1 `#master-car`, 0 `#road-pacer`, actual car locked onto `#road-centerline` at top/mid/bottom scroll, reversible scroll & wheel spin, stationary car on road under `prefers-reduced-motion: reduce`, `0` critical/serious axe violations, and HTTP 200 favicon under `/portfolio-6606/`.
+
 ## 3. Stage I Production Bundle Measurements (`dist/`)
 
 | File | Raw | Gzip | Brotli |

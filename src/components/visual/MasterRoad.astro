@@ -72,13 +72,6 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
         />
       ))
     }
-    <circle
-      id="road-pacer"
-      class="road-pacer"
-      cx={road.points[0].x}
-      cy={road.points[0].y}
-      r="4.5"
-    />
   </svg>
 </div>
 
@@ -89,7 +82,7 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
-    opacity: 0.45;
+    opacity: 0.72;
   }
 
   .master-road-svg {
@@ -125,10 +118,5 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
   .road-anchor-dot {
     fill: var(--ink-primary, #111111);
     opacity: 0.35;
-  }
-
-  .road-pacer {
-    fill: var(--ink-primary, #111111);
-    opacity: 0.7;
   }
 </style>

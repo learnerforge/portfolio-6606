@@ -2,7 +2,14 @@
 
 All notable milestone commits are documented chronologically.
 
-## Stage I — Performance, Security Audit, CI/CD & GitHub Pages Deployment *(Current — committing)*
+## Car-on-Road Integration Fix *(Current — committing)*
+- Removed duplicate static `<MasterCar />` from `HeroSection.astro` and removed decorative `#road-pacer` dot from `MasterRoad.astro`.
+- Mounted a single canonical `<div id="journey-car"><MasterCar /></div>` directly inside `.journey-wrapper` (`z-index: 12`, `pointer-events: none`).
+- Updated `src/motion/timeline.ts` so the **actual car** travels along `#road-centerline` in its 1:1 SVG coordinate space using `getPointAtLength()` + tangent `rotation` + independent arc-length wheel rotation + all 10 states + forward/reverse native scroll.
+- Fixed SVG geometry flush (`svg.getBoundingClientRect()`) + `requestAnimationFrame` sync so `prefers-reduced-motion: reduce` parks the stationary car accurately on the road start point.
+- Expanded `tests/e2e/portfolio.spec.mjs` to assert exactly 1 `#master-car`, 0 `#road-pacer`, car-to-road proximity at top/mid/bottom scroll across `1440×900`, `1280×720`, `768×1024`, `390×844`, and `360×800`, reversible scroll, and reduced-motion stationary car placement (`9/9 PASS`).
+
+## Stage I — `1ae4b61` (`ci(deploy): configure GitHub Pages CI/CD and base path`)
 - Configured `site: 'https://learnerforge.github.io'` and `base: '/portfolio-6606'` in `astro.config.mjs`.
 - Updated `src/layouts/BaseLayout.astro` with base-path-aware favicon, canonical URL, Open Graph, and Twitter Card meta tags.
 - Added `public/robots.txt`.

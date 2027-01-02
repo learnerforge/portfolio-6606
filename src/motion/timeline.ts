@@ -21,8 +21,10 @@ function measureDomAnchors(wrapper: HTMLElement): readonly RoadAnchorInput[] {
     const el = wrapper.querySelector<HTMLElement>(`[data-road-anchor="${id}"]`);
     if (!el) continue;
     const rect = el.getBoundingClientRect();
-    // Anchor slightly below section top so the curve flows naturally past headings.
-    let y = Math.max(24, rect.top - wrapperRect.top + Math.min(rect.height * 0.28, 120));
+    let y =
+      id === 'hero'
+        ? Math.max(48, rect.top - wrapperRect.top + Math.min(rect.height * 0.16, 130))
+        : Math.max(48, rect.top - wrapperRect.top + Math.min(rect.height * 0.25, 110));
     if (y <= lastY) y = lastY + 12;
     anchors.push({ id: id as RoadAnchorId, y });
     lastY = y;
@@ -31,7 +33,10 @@ function measureDomAnchors(wrapper: HTMLElement): readonly RoadAnchorInput[] {
   return anchors;
 }
 
-function syncRoadSvg(wrapper: HTMLElement): SVGPathElement | null {
+function syncRoadSvg(wrapper: HTMLElement): {
+  centerline: SVGPathElement;
+  roadLength: number;
+} | null {
   const svg = document.getElementById('master-road-svg') as SVGSVGElement | null;
   const surface = document.getElementById('road-edge-surface') as SVGPathElement | null;
   const centerline = document.getElementById('road-centerline') as SVGPathElement | null;
@@ -77,40 +82,93 @@ function syncRoadSvg(wrapper: HTMLElement): SVGPathElement | null {
     }
   }
 
-  return centerline;
+  // Force SVG geometry flush before callers invoke getTotalLength() / getPointAtLength().
+  void svg.getBoundingClientRect();
+  return { centerline, roadLength: centerline.getTotalLength() };
+}
+
+/**
+ * Places #journey-car accurately onto #road-centerline at normalized progress p in [0, 1]
+ * using the road's exact 1:1 coordinate system and tangent direction.
+ */
+function placeCarOnRoad(
+  carWrapper: HTMLElement,
+  centerline: SVGPathElement,
+  roadLength: number,
+  progress: number,
+  extraSlipDeg = 0,
+): void {
+  const p = Math.min(Math.max(Number.isFinite(progress) ? progress : 0, 0), 1);
+  const dist = p * roadLength;
+  const eps = Math.min(6, Math.max(1, roadLength * 0.002));
+  const pt = centerline.getPointAtLength(dist);
+  const prev = centerline.getPointAtLength(Math.max(0, dist - eps));
+  const next = centerline.getPointAtLength(Math.min(roadLength, dist + eps));
+  const tangentDeg = (Math.atan2(next.y - prev.y, next.x - prev.x) * 180) / Math.PI;
+
+  // Align mid-wheelbase (50%) and bottom tire contact line (y=118/140 => 84.3%) onto the road point.
+  gsap.set(carWrapper, {
+    x: pt.x,
+    y: pt.y,
+    xPercent: -50,
+    yPercent: -50,
+    rotation: tangentDeg + extraSlipDeg,
+    transformOrigin: '50% 50%',
+  });
 }
 
 export function initPortfolioMotion(): () => void {
   const wrapper = document.querySelector<HTMLElement>('.journey-wrapper');
-  if (!wrapper) return () => {};
+  const carWrapper = document.getElementById('journey-car');
+  if (!wrapper || !carWrapper) return () => {};
 
   const mm = gsap.matchMedia();
 
-  // Reduced-motion branch: calm complete static state, zero scrubs, zero loops.
+  // Reduced-motion branch: stationary car clearly parked on the road at anchor 0.
   mm.add('(prefers-reduced-motion: reduce)', () => {
-    syncRoadSvg(wrapper);
+    const synced = syncRoadSvg(wrapper);
+    carWrapper.setAttribute('data-road-progress', '0');
+    if (synced) {
+      placeCarOnRoad(carWrapper, synced.centerline, synced.roadLength, 0, 0);
+    }
     applyReducedMotionState();
+
+    let rafId = requestAnimationFrame(() => {
+      const updated = syncRoadSvg(wrapper);
+      if (updated) {
+        placeCarOnRoad(carWrapper, updated.centerline, updated.roadLength, 0, 0);
+      }
+    });
+
+    return () => cancelAnimationFrame(rafId);
   });
 
-  // Active motion branch: native scroll only, bidirectional scrub, arc-length wheel spin.
+  // Active motion branch: actual car drives along #road-centerline via native scroll.
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const centerline = syncRoadSvg(wrapper);
+    let synced = syncRoadSvg(wrapper);
     const carRoot = document.getElementById('master-car');
     const carBody = document.getElementById('car-body');
     const wheelRear = document.getElementById('car-wheel-rear');
     const wheelFront = document.getElementById('car-wheel-front');
     const exhaust = document.getElementById('car-exhaust');
     const brake = document.getElementById('car-brake');
-    const pacer = document.getElementById('road-pacer');
 
-    const roadLength = centerline ? centerline.getTotalLength() : 3200;
-    const allowDrift = window.matchMedia('(min-width: 1024px)').matches;
+    const allowDrift = () => window.matchMedia('(min-width: 1024px)').matches;
 
-    // One-shot damped ignition cue on initial load (never loops).
+    // Initial placement strictly on #road-centerline at progress 0.
+    if (synced) {
+      placeCarOnRoad(carWrapper, synced.centerline, synced.roadLength, 0, 0);
+    }
+
+    // One-shot damped ignition micro-cue on initial load (never loops).
     if (carBody && exhaust && brake) {
       carRoot?.setAttribute('data-car-state', 'ignition');
       const ig = gsap.timeline({
-        onComplete: () => carRoot?.setAttribute('data-car-state', 'idle'),
+        onComplete: () => {
+          if (window.scrollY < 4) {
+            carRoot?.setAttribute('data-car-state', 'idle');
+          }
+        },
       });
       ig.to(carBody, { y: -1.1, duration: 0.14, ease: 'power2.out' })
         .to(carBody, { y: 0.7, duration: 0.14, ease: 'power1.inOut' })
@@ -123,75 +181,63 @@ export function initPortfolioMotion(): () => void {
         );
     }
 
-    // MotionPath pacer tracking exact continuous C1 road curve.
-    let pacerTween: gsap.core.Tween | null = null;
-    if (pacer && centerline) {
-      pacerTween = gsap.to(pacer, {
-        ease: 'none',
-        motionPath: {
-          path: centerline,
-          align: centerline,
-          alignOrigin: [0.5, 0.5],
-          autoRotate: false,
-        },
-        scrollTrigger: {
-          trigger: wrapper,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.4,
-        },
-      });
-    }
+    const applyProgress = (p: number) => {
+      if (!synced) return;
+      const state = getCarStateForProgress(p);
+      carRoot?.setAttribute('data-car-state', state.id);
+      carWrapper.setAttribute('data-road-progress', p.toFixed(4));
 
-    // Master bidirectional ScrollTrigger driving wheels + all 10 car states.
+      const slip = allowDrift() ? state.slipDeg : 0;
+      placeCarOnRoad(carWrapper, synced.centerline, synced.roadLength, p, slip);
+
+      const wheelDeg = computeWheelAngleDeg(p, synced.roadLength, 33.5);
+      if (wheelRear) {
+        gsap.set(wheelRear, { rotation: wheelDeg, svgOrigin: '97 84.5' });
+      }
+      if (wheelFront) {
+        gsap.set(wheelFront, { rotation: wheelDeg, svgOrigin: '301 84.5' });
+      }
+      if (carBody) {
+        gsap.set(carBody, {
+          rotation: state.pitchDeg,
+          svgOrigin: '199 84.5',
+        });
+      }
+      if (exhaust) {
+        gsap.set(exhaust, { opacity: state.exhaustOpacity });
+      }
+      if (brake) {
+        gsap.set(brake, { opacity: state.brakeOpacity });
+      }
+    };
+
+    // Single bidirectional ScrollTrigger driving actual car along #road-centerline.
     const st = ScrollTrigger.create({
       trigger: wrapper,
       start: 'top top',
       end: 'bottom bottom',
       scrub: true,
-      onUpdate: (self) => {
-        const p = self.progress;
-        const state = getCarStateForProgress(p);
-        carRoot?.setAttribute('data-car-state', state.id);
-
-        const wheelDeg = computeWheelAngleDeg(p, roadLength, 33.5);
-        if (wheelRear) {
-          gsap.set(wheelRear, { rotation: wheelDeg, svgOrigin: '97 84.5' });
-        }
-        if (wheelFront) {
-          gsap.set(wheelFront, { rotation: wheelDeg, svgOrigin: '301 84.5' });
-        }
-        if (carBody) {
-          const slip = allowDrift ? state.slipDeg : 0;
-          gsap.set(carBody, {
-            rotation: state.pitchDeg + slip * 0.15,
-            svgOrigin: '199 84.5',
-          });
-        }
-        if (exhaust) {
-          gsap.set(exhaust, { opacity: state.exhaustOpacity });
-        }
-        if (brake) {
-          gsap.set(brake, { opacity: state.brakeOpacity });
-        }
-      },
+      onUpdate: (self) => applyProgress(self.progress),
     });
 
-    // Debounced resize sync keeping DOM anchors and road SVG aligned.
+    // Sync immediately for non-zero initial scroll positions.
+    applyProgress(st.progress);
+
+    // Debounced resize sync keeping DOM anchors, road SVG, and car locked together.
     let resizeTimer: number | undefined;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        syncRoadSvg(wrapper);
+        synced = syncRoadSvg(wrapper);
         ScrollTrigger.refresh();
-      }, 160);
+        applyProgress(st.progress);
+      }, 150);
     };
     window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', onResize);
-      pacerTween?.kill();
       st.kill();
     };
   });
