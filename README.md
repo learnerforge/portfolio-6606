@@ -32,6 +32,7 @@ npm run preview    # preview dist/ locally
 | [`user/ROADMAP_AND_PROMPTS.md`](user/ROADMAP_AND_PROMPTS.md) | Ordered execution prompts (01–13) mapped to Stages A–I |
 | [`user/EXECUTION_AND_ACCEPTANCE.md`](user/EXECUTION_AND_ACCEPTANCE.md) | Entry conditions, tests, failure gates, commit standards & rollback manual |
 | [`docs/developer-profile/CAREER_AND_ACTIVITY_TIMELINE.md`](docs/developer-profile/CAREER_AND_ACTIVITY_TIMELINE.md) | Verified career, program and event timeline with publication boundaries |
+| [`docs/PORTFOLIO_FRONTEND_BACKEND_AUDIT.md`](docs/PORTFOLIO_FRONTEND_BACKEND_AUDIT.md) | Current architecture review and prioritized frontend/backend improvement roadmap |
 
 ## Detailed Specifications (`docs/`)
 
