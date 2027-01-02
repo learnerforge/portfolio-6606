@@ -1,0 +1,115 @@
+---
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const modelUrl = `${baseUrl}/models/shotgun-mustang.glb`;
+const fallbackImg = `${baseUrl}/images/hero-mustang-fallback.webp`;
+---
+
+<div
+  id="hero-3d-stage"
+  class="hero-car-stage"
+  data-model-url={modelUrl}
+>
+  <!-- Still 3/4 car image shown immediately before WebGL loads, and kept
+       permanently when WebGL is missing or prefers-reduced-motion is set -->
+  <div id="hero-car-fallback" class="hero-car-fallback">
+    <img
+      src={fallbackImg}
+      alt="2022 Shotgun '67 Mustang Fastback Weaver Customs — front-left three-quarter view"
+      width="720"
+      height="420"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+  <p class="hero-car-hint meta-label" aria-hidden="true">Drag to rotate 360°</p>
+</div>
+
+<script>
+  const stage = document.getElementById('hero-3d-stage');
+  const fallbackEl = document.getElementById('hero-car-fallback');
+
+  const boot = () => {
+    if (!stage) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const modelUrl = stage.getAttribute('data-model-url');
+    if (!modelUrl) return;
+
+    import('../../scripts/heroCar3d').then(({ initHeroCar3d }) => {
+      initHeroCar3d({ container: stage, modelUrl, fallbackEl });
+    });
+  };
+
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number })
+      .requestIdleCallback(boot, { timeout: 600 });
+  } else {
+    setTimeout(boot, 180);
+  }
+</script>
+
+<style>
+  .hero-car-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(340px, 48vw, 620px);
+    overflow: hidden;
+    cursor: grab;
+  }
+
+  .hero-car-stage:active {
+    cursor: grabbing;
+  }
+
+  .hero-car-stage :global(canvas) {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 320ms var(--motion-ease);
+  }
+
+  .hero-car-stage.is-webgl-ready :global(canvas) {
+    opacity: 1;
+  }
+
+  .hero-car-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transition: opacity 320ms var(--motion-ease);
+  }
+
+  .hero-car-stage.is-webgl-ready .hero-car-fallback {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-car-fallback img {
+    max-width: 92%;
+    max-height: 92%;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-xs);
+    object-fit: contain;
+  }
+
+  .hero-car-hint {
+    position: absolute;
+    right: 0;
+    bottom: var(--space-4px);
+    z-index: 3;
+    margin: 0;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  :global(html.scroll-dark-active) .hero-car-hint {
+    color: var(--bg-canvas);
+  }
+</style>

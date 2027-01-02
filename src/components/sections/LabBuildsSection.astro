@@ -12,7 +12,7 @@ import ProjectCard from '../ui/ProjectCard.astro';
       description="Focused experiments across real-time networking, native C++ systems, UI verification, and mathematical foundations."
     />
 
-    <div class="lab-grid">
+    <div class="site-grid lab-grid">
       {LAB_BUILDS.map((project) => (
         <ProjectCard project={project} compact />
       ))}
@@ -22,14 +22,16 @@ import ProjectCard from '../ui/ProjectCard.astro';
 
 <style>
   .lab-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    row-gap: var(--space-24px);
+  }
+
+  .lab-grid > :global(*) {
+    grid-column: 1 / -1;
   }
 
   @media (min-width: 768px) {
-    .lab-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .lab-grid > :global(*) {
+      grid-column: span 6;
     }
   }
 </style>

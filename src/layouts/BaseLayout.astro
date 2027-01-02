@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
+import GridOverlay from '../components/dev/GridOverlay.astro';
 
 interface Props {
   title: string;
@@ -20,7 +21,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F8F8F6" />
+    <meta name="theme-color" content="#F7F5F4" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <meta property="og:type" content="website" />
@@ -36,5 +37,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <div class="page-shell">
       <slot />
     </div>
+    {import.meta.env.DEV && <GridOverlay />}
   </body>
 </html>

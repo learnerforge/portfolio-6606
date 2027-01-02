@@ -65,15 +65,59 @@ p {
   color: var(--ink-secondary);
 }
 
+li {
+  max-width: var(--measure-reading);
+}
+
 a {
   color: var(--ink-primary);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-press-return) var(--motion-ease);
 }
 
 a:hover {
+  color: var(--accent);
   text-decoration-thickness: 2px;
+}
+
+a:active,
+button:active,
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 0ms;
+}
+
+.link-arrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+a:hover .link-arrow,
+.project-card:hover .link-arrow,
+.cap-card:hover .link-arrow,
+.contact-item:hover .link-arrow {
+  transform: translate(2px, -2px);
+}
+
+.project-card,
+.cap-card,
+.contact-item {
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-press-return) var(--motion-ease);
+}
+
+.project-card:hover,
+.cap-card:hover,
+.contact-item:hover {
+  border-color: var(--ink-secondary);
 }
 
 ::selection {
@@ -84,6 +128,11 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+html.scroll-dark-active :focus-visible {
+  outline-color: var(--bg-canvas);
 }
 
 img,
@@ -99,7 +148,6 @@ svg {
   padding: var(--space-2) var(--space-4);
   background-color: var(--ink-primary);
   color: var(--bg-surface);
-  font-family: var(--font-mono);
   font-size: var(--text-label);
   text-decoration: none;
   border-radius: var(--radius-xs);

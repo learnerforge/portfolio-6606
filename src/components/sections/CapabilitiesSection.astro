@@ -11,7 +11,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
       description="Every capability listed below links directly to public repositories demonstrating real implementation."
     />
 
-    <div class="cap-grid">
+    <div class="site-grid cap-grid">
       {CAPABILITY_GROUPS.map((group) => (
         <article class="cap-card">
           <p class="meta-label">{group.index}</p>
@@ -24,7 +24,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
             <div class="evidence-links">
               {group.evidenceRepos.map((repo) => (
                 <a href={repo.url} target="_blank" rel="noopener noreferrer">
-                  {repo.label} &nearr;
+                  {repo.label}<span class="link-arrow" aria-hidden="true">&nearr;</span>
                 </a>
               ))}
             </div>
@@ -37,51 +37,49 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 <style>
   .cap-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  @media (min-width: 768px) {
-    .cap-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    row-gap: var(--space-24px);
   }
 
   .cap-card {
+    grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    padding: clamp(1.25rem, 3vw, 2rem);
+    gap: var(--space-16px);
+    padding: var(--space-24px);
     background-color: var(--bg-surface);
     border: 1px solid var(--rule-subtle);
     border-radius: var(--radius-xs);
   }
 
+  @media (min-width: 768px) {
+    .cap-card {
+      grid-column: span 6;
+    }
+  }
+
   .cap-list {
     margin: 0;
-    padding-left: 1.15rem;
+    padding-left: var(--space-16px);
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-4px);
     color: var(--ink-secondary);
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
 
   .cap-evidence {
     margin-top: auto;
-    padding-top: var(--space-4);
+    padding-top: var(--space-16px);
     border-top: 1px solid var(--rule-subtle);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-8px);
   }
 
   .evidence-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
+    gap: var(--space-8px) var(--space-16px);
+    font-size: var(--text-label);
   }
 </style>

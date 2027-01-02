@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>portfolio-6606 — Standalone 360° Car GLB Viewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F8F8F6; color: #111; font-family: ui-monospace, monospace; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+    .hud {
+      position: fixed; left: 16px; bottom: 16px; right: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none;
+    }
+    .hud button {
+      pointer-events: auto; background: #fff; color: #111; border: 1px solid #1f1f1f;
+      padding: 6px 12px; font: inherit; text-transform: uppercase; cursor: pointer;
+    }
+    .hud button:hover { background: #111; color: #fff; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <span id="status">Loading public/models/master-car.glb…</span>
+    <div style="display:flex;gap:8px;">
+      <button id="btn-reset" type="button">Reset View</button>
+    </div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const params = new URLSearchParams(location.search);
+    const modelUrl = params.get('model') || '../../../public/models/master-car.glb';
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#F8F8F6');
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.7;
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.05, 100);
+    const DEFAULT_POS = new THREE.Vector3(4.2, 1.55, 3.6);
+    const DEFAULT_TARGET = new THREE.Vector3(0, 0.42, 0);
+    camera.position.copy(DEFAULT_POS);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 12;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.target.copy(DEFAULT_TARGET);
+    controls.update();
+
+    // Studio monochrome lighting rig
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xc8c6c0, 0.95));
+    const key = new THREE.DirectionalLight(0xffffff, 1.8);
+    key.position.set(5, 7, 4);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 20;
+    const d = 3.6;
+    key.shadow.camera.left = -d; key.shadow.camera.right = d;
+    key.shadow.camera.top = d; key.shadow.camera.bottom = -d;
+    key.shadow.bias = -0.0005;
+    scene.add(key);
+
+    const rim = new THREE.DirectionalLight(0xeef2f6, 0.85);
+    rim.position.set(-5, 3.5, -4);
+    scene.add(rim);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 30),
+      new THREE.ShadowMaterial({ opacity: 0.18 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const status = document.getElementById('status');
+    window.__viewerReady = false;
+    let qaLocked = false;
+    window.__setCamera = (x, y, z, tx = 0, ty = 0.42, tz = 0) => {
+      qaLocked = true;
+      const isUnder = y < 0;
+      ground.visible = !isUnder;
+      camera.up.set(0, 1, 0);
+      camera.position.set(x, y, z);
+      camera.lookAt(tx, ty, tz);
+      renderer.render(scene, camera);
+    };
+
+    new GLTFLoader().load(
+      modelUrl,
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((obj) => {
+          if (obj.isMesh) { obj.castShadow = true; obj.receiveShadow = true; }
+        });
+        scene.add(root);
+        status.textContent = 'Drag to orbit 360° · Scroll to zoom · Real GLB loaded';
+        window.__viewerReady = true;
+        renderer.render(scene, camera);
+      },
+      undefined,
+      (err) => { status.textContent = 'Failed to load GLB: ' + err; }
+    );
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      qaLocked = false;
+      ground.visible = true;
+      camera.position.copy(DEFAULT_POS);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.update();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!qaLocked) controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

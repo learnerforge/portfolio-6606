@@ -11,13 +11,12 @@ const { label } = Astro.props;
 <style>
   .badge {
     display: inline-block;
-    padding: 0.2rem 0.45rem;
+    padding: var(--space-4px) var(--space-8px);
     border: 1px solid var(--rule-subtle);
     border-radius: var(--radius-xs);
     background-color: var(--bg-canvas);
     color: var(--ink-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
+    font-size: var(--text-label);
     line-height: 1.2;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;

@@ -13,13 +13,13 @@ import SectionHeading from '../ui/SectionHeading.astro';
       description="Explore public repositories, commit history, and verified profile channels below."
     />
 
-    <ul class="contact-list">
+    <ul class="site-grid contact-list">
       {PROFILE.links.map((link) => (
         <li class="contact-item">
           <div>
             <h3>
               <a href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label} &nearr;
+                {link.label}<span class="link-arrow" aria-hidden="true">&nearr;</span>
               </a>
             </h3>
             <p>{link.note}</p>
@@ -32,45 +32,39 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
 <style>
   .contact-section {
-    padding-bottom: clamp(4rem, 10vw, 7rem);
+    padding-bottom: var(--space-96px);
   }
 
   .finish-bar {
     border: 0;
-    height: 4px;
-    margin: 0 0 var(--space-12);
-    background-image: linear-gradient(
-      to right,
-      var(--ink-primary) 50%,
-      transparent 50%
-    );
-    background-size: 16px 4px;
+    height: 1px;
+    margin: 0 0 var(--space-48px);
+    background-color: var(--rule-subtle);
   }
 
   .contact-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  @media (min-width: 768px) {
-    .contact-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    row-gap: var(--space-24px);
   }
 
   .contact-item {
-    padding: var(--space-6);
+    grid-column: 1 / -1;
+    padding: var(--space-24px);
     background-color: var(--bg-surface);
     border: 1px solid var(--rule-subtle);
     border-radius: var(--radius-xs);
   }
 
+  @media (min-width: 768px) {
+    .contact-item {
+      grid-column: span 4;
+    }
+  }
+
   .contact-item p {
-    margin-top: var(--space-2);
-    font-size: 0.9375rem;
+    margin-top: var(--space-8px);
+    font-size: var(--text-body);
   }
 </style>

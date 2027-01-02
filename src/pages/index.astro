@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import MasterRoad from '../components/visual/MasterRoad.astro';
-import MasterCar from '../components/visual/MasterCar.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import AboutSection from '../components/sections/AboutSection.astro';
 import FeaturedProjectsSection from '../components/sections/FeaturedProjectsSection.astro';
@@ -20,11 +18,11 @@ import { PROFILE } from '../data/profile';
 >
   <Header />
 
+  <div id="scroll-dark-bg" class="scroll-dark-bg" aria-hidden="true"></div>
+
   <div class="journey-wrapper">
-    <MasterRoad />
-    <div id="journey-car" class="journey-car" aria-hidden="true">
-      <MasterCar />
-    </div>
+    <!-- Continuous road and car movement paused while updated requirements are designed.
+         Source files remain intact in src/components/visual/ and src/motion/. -->
     <main id="main-content" class="journey-content">
       <HeroSection />
       <AboutSection />
@@ -40,20 +38,80 @@ import { PROFILE } from '../data/profile';
 </BaseLayout>
 
 <script>
-  import { initPortfolioMotion } from '../motion/timeline';
+  import { initScrollExperience } from '../motion/scrollExperience';
+
+  const boot = () => {
+    initScrollExperience();
+  };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initPortfolioMotion(), { once: true });
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
-    initPortfolioMotion();
+    boot();
   }
 </script>
 
 <style>
+  .scroll-dark-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--ink-primary);
+    pointer-events: none;
+    opacity: 0;
+    will-change: opacity;
+  }
+
   .journey-wrapper {
     position: relative;
+    z-index: 1;
     flex: 1;
     overflow-x: clip;
+  }
+
+  /* High-contrast light text while the scroll backdrop is dark */
+  :global(html.scroll-dark-active) :global(.site-header) {
+    background-color: transparent;
+    border-bottom-color: rgba(247, 245, 244, 0.16);
+  }
+
+  :global(html.scroll-dark-active) :global(.site-header a),
+  :global(html.scroll-dark-active) :global(.nav-list a),
+  :global(html.scroll-dark-active) :global(.hero-headline),
+  :global(html.scroll-dark-active) :global(.hero-tagline),
+  :global(html.scroll-dark-active) :global(.hero-text-link),
+  :global(html.scroll-dark-active) :global(.hero-meta .meta-label) {
+    color: var(--bg-canvas);
+  }
+
+  :global(html.scroll-dark-active) :global(.hero-meta .meta-label) {
+    opacity: 0.88;
+  }
+
+  :global(html.scroll-dark-active) :global(.hero-meta) {
+    border-top-color: rgba(247, 245, 244, 0.22);
+  }
+
+  :global(html.scroll-dark-active) :global(.brand-id) {
+    color: #F2B5B5;
+  }
+
+  :global(html.scroll-dark-active) :global(.road-surface) {
+    stroke: rgba(247, 245, 244, 0.08);
+  }
+
+  :global(html.scroll-dark-active) :global(.road-centerline) {
+    stroke: rgba(247, 245, 244, 0.42);
+  }
+
+  :global(html.scroll-dark-active) :global(#master-car) {
+    filter: invert(1) brightness(1.05);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-dark-bg {
+      display: none;
+    }
   }
 
   .journey-content {
@@ -76,11 +134,6 @@ import { PROFILE } from '../data/profile';
   @media (max-width: 767px) {
     .journey-car {
       width: 58px;
-    }
-
-    /* Keep text safely clear of the left-margin vertical rail & car on mobile */
-    .journey-content :global(.container) {
-      padding-left: clamp(3.15rem, 11vw, 4rem);
     }
   }
 </style>

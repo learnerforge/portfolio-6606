@@ -3,11 +3,11 @@ import { PROFILE } from '../../data/profile';
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="footer-note">
+  <div class="container site-grid footer-inner">
+    <p class="footer-note footer-note--left">
       &copy; 2027 {PROFILE.name} ({PROFILE.handle}) &middot; MIT License
     </p>
-    <p class="footer-note">
+    <p class="footer-note footer-note--right">
       Built with Astro static rendering &middot;{' '}
       <a
         href="https://github.com/learnerforge/portfolio-6606"
@@ -16,6 +16,29 @@ import { PROFILE } from '../../data/profile';
       >
         Source on GitHub
       </a>
+    </p>
+    <p class="footer-note footer-credit">
+      3D model:{' '}
+      <a
+        href="https://sketchfab.com/3d-models/2022-shotgun-67-mustang-fastback-weaver-customs-ee5465ab99074eaeb3e1fa9930e93ebe"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        &ldquo;2022 Shotgun &rsquo;67 Mustang Fastback Weaver Customs&rdquo;
+      </a>{' '}
+      by{' '}
+      <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener noreferrer">
+        Ddiaz Design
+      </a>{' '}
+      (
+      <a
+        href="http://creativecommons.org/licenses/by-nc-sa/4.0/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CC-BY-NC-SA-4.0
+      </a>
+      )
     </p>
   </div>
 </footer>
@@ -26,20 +49,34 @@ import { PROFILE } from '../../data/profile';
     z-index: 10;
     border-top: 1px solid var(--rule-subtle);
     background-color: var(--bg-canvas);
-    padding-block: var(--space-8);
+    padding-block: var(--space-48px);
   }
 
   .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-3) var(--space-6);
+    row-gap: var(--space-16px);
+  }
+
+  .footer-note--left,
+  .footer-note--right,
+  .footer-credit {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .footer-note--left {
+      grid-column: 1 / 7;
+    }
+
+    .footer-note--right {
+      grid-column: 7 / -1;
+      justify-self: end;
+      text-align: right;
+    }
   }
 
   .footer-note {
-    max-width: none;
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
+    max-width: var(--measure-reading);
+    font-size: var(--text-label);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--ink-muted);

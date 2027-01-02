@@ -8,9 +8,14 @@
 
 .container {
   width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter-x);
+  margin-inline: 0;
+  padding-inline: var(--grid-margin);
+}
+
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
 }
 
 .reading-measure {
@@ -20,13 +25,13 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-24px);
 }
 
 .stack-sm {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-8px);
 }
 
 .section-band {
@@ -48,7 +53,6 @@
 }
 
 .meta-label {
-  font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
   line-height: var(--leading-meta);
@@ -69,8 +73,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-8);
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
+  font-size: var(--text-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ink-muted);

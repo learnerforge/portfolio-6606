@@ -12,7 +12,7 @@ import ProjectCard from '../ui/ProjectCard.astro';
       description="Original repositories documenting architecture, safety gates, provenance, and practical problem-solving."
     />
 
-    <div class="featured-grid">
+    <div class="site-grid featured-grid">
       {FEATURED_PROJECTS.map((project) => (
         <ProjectCard project={project} />
       ))}
@@ -22,14 +22,16 @@ import ProjectCard from '../ui/ProjectCard.astro';
 
 <style>
   .featured-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    row-gap: var(--space-24px);
   }
 
-  @media (min-width: 900px) {
-    .featured-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .featured-grid > :global(*) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .featured-grid > :global(*) {
+      grid-column: span 6;
     }
 
     .featured-grid > :global(:first-child) {

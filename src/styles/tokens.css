@@ -13,47 +13,48 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces & grounds */
-  --bg-canvas: #F8F8F6;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F0F0EC;
+  /* One accent color — deep vintage racing crimson */
+  --accent: #9E1B1B;
+  --accent-contrast: #F7F5F4;
 
-  /* Text inks (verified WCAG AA >= 4.5:1 against #F8F8F6 & #FFFFFF) */
-  --ink-primary: #111111;
-  --ink-secondary: #3F3F3F;
-  --ink-muted: #5C5C58;
+  /* Four accent-tinted neutrals (one bg, one text, one softer text, one line) */
+  --bg-canvas: #F7F5F4;
+  --bg-surface: var(--bg-canvas);
+  --bg-subtle: var(--bg-canvas);
 
-  /* Rules, borders & focus */
-  --rule-strong: #1F1F1F;
-  --rule-subtle: #D8D8D4;
-  --focus-ring: #111111;
+  --ink-primary: #1C1919;
+  --ink-secondary: #595050;
+  --ink-muted: var(--ink-secondary);
+
+  --rule-subtle: #D8D1D0;
+  --rule-strong: var(--rule-subtle);
+  --focus-ring: var(--accent);
 
   /* Selection */
-  --selection-bg: #111111;
-  --selection-fg: #F8F8F6;
+  --selection-bg: var(--accent);
+  --selection-fg: var(--accent-contrast);
 
   /* Master car & continuous road tokens */
-  --car-stroke: #111111;
-  --car-wheel-fill: #FFFFFF;
-  --road-surface: rgba(17, 17, 17, 0.045);
-  --road-edge: #2B2B2B;
-  --road-center: #6E6E6A;
+  --car-stroke: var(--ink-primary);
+  --car-wheel-fill: var(--bg-canvas);
+  --road-surface: rgba(28, 25, 25, 0.045);
+  --road-edge: var(--ink-secondary);
+  --road-center: var(--ink-secondary);
   --stroke-car-primary: 1.9px;
   --stroke-car-detail: 1.15px;
   --stroke-road-center: 1px;
   --stroke-hairline: 1px;
 
-  /* Typography — system stacks (zero external font downloads) */
+  /* Typography — single main family (sans); mono reserved for one accent word */
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
-  /* Font sizes */
-  --text-hero: clamp(2.25rem, 5.2vw, 4.5rem);
+  /* Font sizes — first screen uses strictly 3: --text-hero, --text-body, --text-label */
+  --text-hero: clamp(2.75rem, 7vw, 5.75rem);
   --text-h2: clamp(1.625rem, 3vw, 2.5rem);
   --text-h3: clamp(1.2rem, 1.8vw, 1.45rem);
   --text-body: 1rem;
   --text-label: 0.75rem;
-  --text-meta: 0.6875rem;
 
   /* Font weights */
   --weight-regular: 400;
@@ -61,35 +62,62 @@
   --weight-semibold: 600;
 
   /* Line heights */
-  --leading-tight: 1.06;
-  --leading-heading: 1.18;
-  --leading-body: 1.65;
+  --leading-tight: 1.02;
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
   --leading-meta: 1.4;
 
   /* Tracking */
-  --tracking-display: -0.03em;
-  --tracking-heading: -0.015em;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
   --tracking-label: 0.08em;
 
-  /* Spacing scale (8px grid with 4px micro-step) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-24: 6rem;
-  --space-32: 8rem;
+  /* Canonical 12-column desktop / 4-column phone grid */
+  --grid-cols: 12;
+  --grid-gutter: 24px;
+  --grid-margin: 72px;
 
-  /* Containers & reading measure */
-  --container-max: 82rem;
-  --measure-reading: 65ch;
-  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
-  --section-py: clamp(4rem, 9vw, 8rem);
+  /* Spacing scale — single canonical scale: 4, 8, 16, 24, 48, 96 px */
+  --space-4px: 4px;
+  --space-8px: 8px;
+  --space-16px: 16px;
+  --space-24px: 24px;
+  --space-48px: 48px;
+  --space-96px: 96px;
+
+  /* Aliases locked to the canonical scale */
+  --space-1: var(--space-4px);
+  --space-2: var(--space-8px);
+  --space-3: var(--space-16px);
+  --space-4: var(--space-16px);
+  --space-6: var(--space-24px);
+  --space-8: var(--space-48px);
+  --space-12: var(--space-48px);
+  --space-16: var(--space-48px);
+  --space-24: var(--space-96px);
+  --space-32: var(--space-96px);
+
+  /* Containers & reading measure (< 65 characters) */
+  --container-max: none;
+  --measure-reading: 64ch;
+  --gutter-x: var(--grid-margin);
+  --section-py: var(--space-96px);
+
+  /* Unified micro-interaction timing & curve */
+  --motion-fast: 150ms;
+  --motion-press-return: 220ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Radii (crisp technical restraint) */
   --radius-none: 0px;
   --radius-xs: 2px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-cols: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 20px;
+    --section-py: var(--space-48px);
+  }
 }

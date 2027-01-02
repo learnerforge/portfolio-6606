@@ -16,7 +16,12 @@ const { sector, title, description } = Astro.props;
 
 <style>
   .section-heading {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-48px);
+  }
+
+  /* One small accent detail per section screen */
+  .section-heading :global(.meta-label) {
+    color: var(--accent);
   }
 
   .section-desc {

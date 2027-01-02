@@ -92,20 +92,20 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
   }
 
   .road-surface {
-    stroke: var(--road-surface, rgba(17, 17, 17, 0.045));
+    stroke: var(--road-surface);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .road-centerline {
-    stroke: var(--road-center, #9a9a96);
+    stroke: var(--road-center);
     stroke-dasharray: 6 10;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   .road-marker-bar {
-    stroke: var(--rule-subtle, #d8d8d4);
+    stroke: var(--rule-subtle);
     stroke-width: 1.5;
     stroke-linecap: square;
   }
@@ -116,7 +116,7 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
   }
 
   .road-anchor-dot {
-    fill: var(--ink-primary, #111111);
+    fill: var(--ink-primary);
     opacity: 0.35;
   }
 </style>

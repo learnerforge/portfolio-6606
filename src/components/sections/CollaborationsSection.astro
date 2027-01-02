@@ -13,7 +13,7 @@ import ProjectCard from '../ui/ProjectCard.astro';
     />
 
     <div class="collab-lane">
-      <div class="collab-grid">
+      <div class="site-grid collab-grid">
         {COLLABORATIVE_FORKS.map((project) => (
           <ProjectCard project={project} compact />
         ))}
@@ -24,19 +24,21 @@ import ProjectCard from '../ui/ProjectCard.astro';
 
 <style>
   .collab-lane {
-    border-left: 2px solid var(--rule-strong);
-    padding-left: clamp(1rem, 3vw, 2rem);
+    border-top: 2px solid var(--rule-strong);
+    padding-top: var(--space-24px);
   }
 
   .collab-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    row-gap: var(--space-24px);
+  }
+
+  .collab-grid > :global(*) {
+    grid-column: 1 / -1;
   }
 
   @media (min-width: 768px) {
-    .collab-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .collab-grid > :global(*) {
+      grid-column: span 6;
     }
   }
 </style>

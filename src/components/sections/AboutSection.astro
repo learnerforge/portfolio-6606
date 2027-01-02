@@ -3,68 +3,126 @@ import { PROFILE } from '../../data/profile';
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
-<section id="about" class="section-band" data-road-anchor="about">
-  <div class="container">
-    <SectionHeading sector="01" title="Approach & Principles" />
+<section id="about" class="about-section" data-road-anchor="about">
+  <div id="about-pin-runway" class="about-pin-runway">
+    <div class="about-pin-stage section-band">
+      <div class="container">
+        <SectionHeading sector="01" title="Approach & Principles" />
 
-    <div class="about-grid">
-      <div class="stack">
-        <p class="lead">{PROFILE.approach}</p>
-        <p>{PROFILE.education}</p>
+        <div class="pin-progress-track" aria-hidden="true">
+          <div id="about-pin-progress" class="pin-progress-bar"></div>
+        </div>
 
-        <div class="focus-block stack-sm">
-          <p class="meta-label">Current Focus</p>
-          <ul class="focus-list">
-            {PROFILE.focus.map((item) => <li>{item}</li>)}
-          </ul>
+        <div class="site-grid about-grid">
+          <div class="about-copy stack">
+            <p class="lead">{PROFILE.approach}</p>
+            <p>{PROFILE.education}</p>
+
+            <div class="focus-block stack-sm">
+              <p class="meta-label">Current Focus</p>
+              <ul class="focus-list">
+                {PROFILE.focus.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <ol class="principles-list">
+            {PROFILE.principles.map((p) => (
+              <li class="principle-item">
+                <span class="meta-label">{p.index}</span>
+                <div class="stack-sm">
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-
-      <ol class="principles-list">
-        {PROFILE.principles.map((p) => (
-          <li class="principle-item">
-            <span class="meta-label">{p.index}</span>
-            <div class="stack-sm">
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
     </div>
   </div>
 </section>
 
 <style>
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-12);
+  .about-pin-runway {
+    min-height: 200svh;
+    position: relative;
   }
 
-  @media (min-width: 900px) {
-    .about-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-16);
+  .about-pin-stage {
+    position: sticky;
+    top: 56px;
+    min-height: calc(100svh - 56px);
+    display: flex;
+    align-items: center;
+  }
+
+  .pin-progress-track {
+    width: 100%;
+    height: 2px;
+    background-color: var(--rule-subtle);
+    margin-bottom: var(--space-24px);
+    overflow: hidden;
+  }
+
+  .pin-progress-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0.08);
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-pin-runway {
+      min-height: auto;
+    }
+
+    .about-pin-stage {
+      position: static;
+      min-height: auto;
+    }
+
+    .pin-progress-bar {
+      transform: scaleX(1);
+    }
+  }
+  .about-grid {
+    row-gap: var(--space-48px);
+  }
+
+  .about-copy,
+  .principles-list {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .about-copy {
+      grid-column: 1 / 7;
+    }
+
+    .principles-list {
+      grid-column: 7 / -1;
     }
   }
 
   .lead {
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     color: var(--ink-primary);
   }
 
   .focus-block {
-    padding-top: var(--space-4);
+    padding-top: var(--space-16px);
     border-top: 1px solid var(--rule-subtle);
   }
 
   .focus-list {
     margin: 0;
-    padding-left: 1.15rem;
+    padding-left: var(--space-16px);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-8px);
     color: var(--ink-secondary);
   }
 
@@ -77,9 +135,9 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
   .principle-item {
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: var(--space-4);
-    padding-block: var(--space-6);
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-16px);
+    padding-block: var(--space-24px);
     border-bottom: 1px solid var(--rule-subtle);
     align-items: start;
   }

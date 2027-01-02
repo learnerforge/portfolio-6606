@@ -1,117 +1,331 @@
 ---
 import { PROFILE } from '../../data/profile';
+import HeroGlassFan from '../visual/HeroGlassFan.astro';
+
+const headlineWords = PROFILE.name.split(' ');
+let charOffset = 0;
+const headlineTokens = headlineWords.map((word) => {
+  const letters = Array.from(word).map((ch) => ({ ch, idx: charOffset++ }));
+  charOffset++; // account for space stagger
+  return letters;
+});
 ---
 
 <section id="hero" class="hero section-band" data-road-anchor="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy stack">
-      <p class="meta-label">
-        Starting Grid &middot; {PROFILE.handle} &middot; {PROFILE.location}
-      </p>
-      <h1>{PROFILE.name}</h1>
+  <div class="container site-grid hero-layout">
+    <div class="hero-copy">
+      <h1 class="hero-headline" aria-label={PROFILE.name}>
+        {headlineTokens.map((letters, wi) => (
+          <>
+            <span class="hero-word" aria-hidden="true">
+              {letters.map(({ ch, idx }) => (
+                <span class="hero-letter" style={`--char-index: ${idx}`}>{ch}</span>
+              ))}
+            </span>
+            {wi < headlineTokens.length - 1 ? ' ' : ''}
+          </>
+        ))}
+      </h1>
       <p class="hero-tagline">{PROFILE.tagline}</p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#featured-work">Selected Work</a>
         <a
-          class="btn btn-secondary"
-          href="https://github.com/learnerforge"
-          target="_blank"
-          rel="noopener noreferrer"
+          id="hero-primary-cta"
+          class="btn btn-primary"
+          href="#featured-work"
+          data-btn-state="idle"
+          data-label-idle="Selected Work"
+          data-label-loading="Loading…"
+          data-label-success="Selected Work ✓"
+          data-label-error="Try Again"
         >
-          GitHub &nearr;
+          Selected Work
         </a>
-        <a class="btn btn-secondary" href="#contact">Contact</a>
+        <div class="hero-links">
+          <a
+            class="hero-text-link"
+            href="https://github.com/learnerforge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub<span class="link-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a class="hero-text-link" href="#contact">Contact</a>
+        </div>
       </div>
     </div>
 
+    <div class="hero-visual">
+      <HeroGlassFan />
+    </div>
+
     <div class="hero-meta">
-      <hr class="starting-grid-rule" />
-      <p class="meta-label visual-caption">00 / Scroll to follow the circuit</p>
+      <p class="meta-label">
+        Starting Grid &middot; {PROFILE.handle} &middot; {PROFILE.location}
+      </p>
+      <p class="meta-label">00 / Scroll to follow the circuit</p>
     </div>
   </div>
 </section>
 
+<script>
+  const cta = document.getElementById('hero-primary-cta');
+  if (cta) {
+    let timer = 0;
+    const setState = (state: 'idle' | 'loading' | 'success' | 'error') => {
+      cta.setAttribute('data-btn-state', state);
+      const label = cta.getAttribute(`data-label-${state}`);
+      if (label) cta.textContent = label;
+    };
+    cta.addEventListener('click', () => {
+      clearTimeout(timer);
+      const targetExists = !!document.querySelector(cta.getAttribute('href') || '');
+      setState('loading');
+      timer = window.setTimeout(() => {
+        setState(targetExists ? 'success' : 'error');
+        timer = window.setTimeout(() => setState('idle'), 1400);
+      }, 220);
+    });
+  }
+</script>
+
 <style>
   .hero {
-    min-height: calc(100svh - 3.5rem);
+    min-height: calc(100svh - 56px);
     display: flex;
+    flex-direction: column;
+    padding-block: 0;
+  }
+
+  .hero-layout {
+    flex: 1;
+    grid-template-rows: 1fr auto;
     align-items: center;
+    padding-top: var(--space-96px);
+    padding-bottom: var(--space-24px);
+    row-gap: var(--space-48px);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-12);
-    align-items: end;
+  .hero-copy {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  @media (min-width: 960px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: var(--space-16);
+  .hero-visual {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero-copy {
+      grid-column: 1 / 6;
+    }
+
+    .hero-visual {
+      grid-column: 6 / -1;
     }
   }
 
+  .hero-headline {
+    font-size: var(--text-hero);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: var(--weight-semibold);
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  .hero-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .hero-letter {
+    display: inline-block;
+    opacity: 1;
+    animation: hero-letter-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--char-index) * 30ms);
+  }
+
   .hero-tagline {
-    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    margin: var(--space-24px) 0 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
     color: var(--ink-secondary);
-    max-width: 44ch;
+    max-width: var(--measure-reading);
+    animation: hero-block-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
+    align-items: center;
+    gap: var(--space-16px) var(--space-24px);
+    margin-top: var(--space-48px);
+    animation: hero-block-in 460ms cubic-bezier(0.22, 1, 0.36, 1) 680ms both;
+  }
+
+  @keyframes hero-letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes hero-block-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-letter,
+    .hero-tagline,
+    .hero-actions {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
-    padding: 0.7rem 1.25rem;
-    font-family: var(--font-mono);
+    justify-content: center;
+    min-width: 11.5rem;
+    padding: var(--space-16px) var(--space-24px);
     font-size: var(--text-label);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     text-decoration: none;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--accent);
     border-radius: var(--radius-xs);
+    transition:
+      background-color var(--motion-fast) var(--motion-ease),
+      border-color var(--motion-fast) var(--motion-ease),
+      color var(--motion-fast) var(--motion-ease),
+      transform var(--motion-press-return) var(--motion-ease);
   }
 
   .btn-primary {
-    background-color: var(--ink-primary);
-    color: var(--bg-surface);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
   }
 
   .btn-primary:hover {
-    background-color: var(--ink-secondary);
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--bg-canvas);
   }
 
-  .btn-secondary {
-    background-color: var(--bg-surface);
+  :global(html.scroll-dark-active) .btn-primary:hover,
+  :global(html.scroll-dark-active) .btn-primary[data-btn-state='success'] {
+    background-color: var(--bg-canvas);
+    border-color: var(--bg-canvas);
     color: var(--ink-primary);
   }
 
-  .btn-secondary:hover {
-    background-color: var(--bg-subtle);
+  .btn-primary[data-btn-state='loading'] {
+    opacity: 0.78;
+    cursor: progress;
+  }
+
+  .btn-primary[data-btn-state='success'] {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--bg-canvas);
+  }
+
+  .btn-primary[data-btn-state='error'] {
+    background-color: var(--bg-canvas);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+    transition-duration: 0ms;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-24px);
+  }
+
+  .hero-text-link {
+    font-size: var(--text-label);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-muted);
+    padding-block: var(--space-4px);
+  }
+
+  .hero-text-link:hover,
+  .hero-text-link:active {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 
   .hero-meta {
+    grid-column: 1 / -1;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-8px) var(--space-24px);
+    padding-top: var(--space-16px);
+    border-top: 1px solid var(--rule-subtle);
   }
 
-  .starting-grid-rule {
-    border: 0;
-    height: 1px;
-    background-color: var(--rule-subtle);
+  :global(html.scroll-dark-active) .hero-meta .meta-label {
+    color: var(--bg-canvas);
+    opacity: 0.85;
+  }
+
+  .hero-meta .meta-label {
     margin: 0;
+    font-size: var(--text-label);
+    color: var(--ink-muted);
+    opacity: 0.72;
   }
 
-  .visual-caption {
-    text-align: right;
+  @media (max-width: 767px) {
+    .hero-layout {
+      padding-top: var(--space-48px);
+      padding-bottom: var(--space-24px);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-16px);
+    }
+
+    .hero-meta {
+      flex-direction: column;
+      gap: var(--space-4px);
+    }
   }
 </style>
