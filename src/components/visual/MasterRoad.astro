@@ -1,0 +1,121 @@
+---
+import { buildRoadGeometry, type RoadAnchorInput } from '../../motion/roadGeometry';
+
+interface Props {
+  viewportWidth?: number;
+  totalHeight?: number;
+  anchors?: readonly RoadAnchorInput[];
+  class?: string;
+}
+
+const {
+  viewportWidth = 1440,
+  totalHeight = 4200,
+  anchors,
+  class: className = '',
+} = Astro.props;
+
+const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
+---
+
+<div
+  class={`master-road-layer ${className}`.trim()}
+  data-road-root
+  data-viewport-class={road.viewportClass}
+  aria-hidden="true"
+>
+  <svg
+    id="master-road-svg"
+    class="master-road-svg"
+    viewBox={road.viewBox}
+    width={road.width}
+    height={road.height}
+    preserveAspectRatio="none"
+    fill="none"
+    focusable="false"
+  >
+    <path
+      id="road-edge-surface"
+      class="road-surface"
+      d={road.centerlinePath}
+      stroke-width={road.roadWidth}
+    />
+    <path
+      id="road-centerline"
+      class="road-centerline"
+      d={road.centerlinePath}
+      stroke-width="1"
+    />
+    <line
+      class="road-marker-bar road-start-bar"
+      x1={road.startBar.x1}
+      y1={road.startBar.y1}
+      x2={road.startBar.x2}
+      y2={road.startBar.y2}
+    />
+    <line
+      class="road-marker-bar road-finish-bar"
+      x1={road.finishBar.x1}
+      y1={road.finishBar.y1}
+      x2={road.finishBar.x2}
+      y2={road.finishBar.y2}
+    />
+    {
+      road.points.map((pt) => (
+        <circle
+          class="road-anchor-dot"
+          cx={pt.x}
+          cy={pt.y}
+          r="2.5"
+          data-road-anchor={pt.id}
+          data-road-progress={pt.progress}
+        />
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .master-road-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .master-road-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .road-surface {
+    stroke: var(--road-surface, rgba(17, 17, 17, 0.045));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .road-centerline {
+    stroke: var(--road-center, #9a9a96);
+    stroke-dasharray: 6 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .road-marker-bar {
+    stroke: var(--rule-strong, #1f1f1f);
+    stroke-width: 1.75;
+    stroke-linecap: square;
+  }
+
+  .road-finish-bar {
+    stroke-dasharray: 4 4;
+    stroke-width: 3;
+  }
+
+  .road-anchor-dot {
+    fill: var(--ink-primary, #111111);
+    opacity: 0.35;
+  }
+</style>

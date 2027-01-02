@@ -9,6 +9,7 @@
 
 | Asset ID | Path | Category | Format | Dimensions / Size | Tracked in Git? | Classification | Provenance & License | Intended Use |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `SVG-ROAD-01` | `src/motion/roadGeometry.ts` + `src/components/visual/MasterRoad.astro` | Continuous transforming road | Pure TS + Astro inline SVG | Dynamic `viewBox`, single `M` command | **Yes** (Stage D) | **Production** | Original repository code; **8/8** unit tests `PASS` | Continuous responsive spine linking Stages 0–7 |
 | `SVG-CAR-01` | `src/assets/master-car.svg` | Master production car rig (9 `<g>` groups) | Hand-authored inline SVG | `viewBox="0 0 400 140"`, `5,383` B raw / `1,666` B gzipped | **Yes** (Stage C) | **Production** | Original manual vector derived from `REF-CAR-01` (`s=0.325023`, collinear equal `<circle r="33.5">` wheels at `(97, 84.5)` & `(301, 84.5)`) | Hero, continuous road travel, all 10 GSAP states |
 | `ICON-FAV-01` | `public/favicon.svg` | Browser tab monochrome wheel mark | Hand-authored SVG | `viewBox="0 0 32 32"`, `483` B raw / `254` B gzipped | **Yes** (Stage C) | **Production** | Original vector motif derived from master wheel | Browser tab favicon |
 | `REF-CAR-01` | `reference-media/master-car-ref-01.jpg` | Generated reference image | JPEG (`image/jpeg`) | `1344 × 756` (`16:9`), `249,998` B | **No** (gitignored) | **Reference-only** (never bundled) | Generated 2027-01-01 via built-in `image-generator` (Nano Banana) using [`MASTER_CAR_GENERATION_PROMPT.md`](../docs/design/MASTER_CAR_GENERATION_PROMPT.md); scored `28.5/30` in [`CAR_REFERENCE_EVALUATION.md`](../docs/design/CAR_REFERENCE_EVALUATION.md) | Proportional guide (immutable) |
@@ -29,7 +30,6 @@
 
 | Planned ID | Target Path | Category | Format | Target Budget | Stage | License / Origin |
 | --- | --- | --- | --- | --- | --- | --- |
-| `SVG-ROAD-01` | `src/components/visual/MasterRoad.astro` + `src/motion/roadGeometry.ts` | Continuous transforming road | Code-generated SVG `<path>` | Minimal runtime DOM | Stage D | Original repository code |
 | `FONT-01` | System stack (default) OR self-hosted WOFF2 subset | Typography | WOFF2 / System | `0 KB` (system) or `≤ 60 KB` subset | Stage E (`PENDING DECISION`) | SIL OFL if self-hosted |
 | `ICON-UI-01` | Inline minimal stroke glyphs (external link arrow, menu, close) | UI icons | Inline SVG | `≤ 0.5 KB` each | Stage F | Hand-authored minimal strokes (avoid icon-pack bloat) |
 

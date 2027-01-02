@@ -58,9 +58,16 @@ Rather than hardcoding fragile pixel Y-values (which break whenever fonts load o
 
 ---
 
-## 5. Continuity Invariants (Automated Unit Test Targets in Phase 03+)
+## 6. Actual Implementation (Stage D Complete)
 
-1. Single `<path>` command chain starting with exactly one `M` command (no disconnected sub-paths in `road-centerline`).
-2. Strictly monotonic Y progression across anchor nodes (`y[i+1] > y[i]`) ensuring downward scroll always advances forward and upward scroll always reverses backward.
-3. All coordinates finite (`Number.isFinite`), within `[0, width] × [0, height]` (zero horizontal overflow).
-4. Start anchor connects to top of hero; end anchor terminates precisely at the Contact finish bay.
+- **Geometry engine:** [`src/motion/roadGeometry.ts`](../../src/motion/roadGeometry.ts) (pure TypeScript, zero external dependencies, deterministic output).
+  - Exports: `classifyViewport`, `getViewportProfile`, `buildRoadGeometry`, `STAGE_ORDER`, and typed interfaces (`RoadViewportClass`, `RoadAnchorId`, `RoadAnchorInput`, `RoadConfig`, `RoadViewportProfile`, `RoadPoint`, `RoadGeometryResult`).
+  - Viewport profiles: `desktop` (`≥1366px`, `w=44`), `laptop` (`1024–1365px`, `w=40`), `tablet` (`768–1023px`, `w=32`), `mobile-landscape` (`600–767px`, `w=22`), `mobile-portrait` (`<600px`, `w=16`).
+  - Tangent continuity: Every cubic Bézier `C` segment uses vertical entry/exit handles (`c1x = curr.x`, `c2x = next.x`, `handle = dy * curveTension`), guaranteeing `C1`-continuous curves with strictly **one `M` command**.
+- **Visual component:** [`src/components/visual/MasterRoad.astro`](../../src/components/visual/MasterRoad.astro) (zero React, zero GSAP, zero filters/effects, `aria-hidden="true"`, `pointer-events: none`, `data-road-anchor` + `data-road-progress` markers).
+- **Unit tests:** [`tests/unit/roadGeometry.test.mjs`](../../tests/unit/roadGeometry.test.mjs) (`node:test`, zero dependencies) — **8 / 8 PASS** across `1440`, `1280`, `768`, `844`, `667`, `390` viewports plus invalid/non-monotonic error rejection.
+- **Visual inspection:** Rendered via headless Edge at `1440`, `1280`, `768`, `844`, and `390` widths (temporary preview outside repo). All five curves render smoothly with zero kinks or clipping.
+- **Known Stage D limitations:**
+  1. `MasterRoad.astro` uses default static anchor ratios until Stage F sections supply live DOM `[data-road-anchor]` heights and Stage G adds debounced `ResizeObserver` recalculation.
+  2. Visual rendering of `MasterRoad.astro` inside Astro itself is pending Stage E root Astro scaffolding (`astro check` / `astro build` not yet executable at root).
+  3. Parallel pit-lane visual branch for `#collaborations` will be layered cleanly in Stage F/G without breaking the single-`M` `#road-centerline` invariant.
