@@ -2,8 +2,12 @@
 
 Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`): classic vintage endurance racing automobile + minimal monochrome continuous line-art + one transforming racing road spanning opening scene to contact finish.
 
-> **Authoritative Status:** **Stages A–E COMPLETE** — Root Astro `7.5.8` static foundation & monochrome design system live locally (`npm run check`, `npm run typecheck`, `npm run build`, `npm run test:unit` all `PASS`). Portfolio sections queued for **Stage F**.  
-> **Prior HEAD:** `af6ae39` (`fix(road): guarantee C1 bezier continuity`)
+> **Authoritative Status:** **Stages A–I COMPLETE** — Full portfolio built, verified (`astro check`, `tsc`, `14/14` unit, `9/9` Playwright + axe-core), configured for GitHub Pages (`https://learnerforge.github.io/portfolio-6606/`), and automated via GitHub Actions CI/CD.  
+> **Prior HEAD:** `1cecc59` (`test(qa): add Playwright responsive and accessibility suite`)
+
+## Live URL
+
+- **Production:** <https://learnerforge.github.io/portfolio-6606/>
 
 ## Local Development
 

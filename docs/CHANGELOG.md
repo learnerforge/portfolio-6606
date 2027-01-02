@@ -2,7 +2,16 @@
 
 All notable milestone commits are documented chronologically.
 
-## Stage H — Responsive & Accessibility QA *(Current — pending push)*
+## Stage I — Performance, Security Audit, CI/CD & GitHub Pages Deployment *(Current — committing)*
+- Configured `site: 'https://learnerforge.github.io'` and `base: '/portfolio-6606'` in `astro.config.mjs`.
+- Updated `src/layouts/BaseLayout.astro` with base-path-aware favicon, canonical URL, Open Graph, and Twitter Card meta tags.
+- Added `public/robots.txt`.
+- Updated `playwright.config.mjs` and `tests/e2e/portfolio.spec.mjs` to test under `/portfolio-6606/` (local Edge channel / Linux CI Chromium) with explicit favicon HTTP 200 assertion.
+- Added `.github/workflows/ci-deploy.yml` running `npm ci`, `check`, `typecheck`, `test:unit`, `build`, Playwright Chromium E2E, and automated GitHub Pages deployment.
+- Measured exact `dist/` payload: `196,536 B` raw / **`67,170 B` gzip** / **`59,249 B` Brotli** (zero unnecessary deps; no demonstrated bottleneck requiring code churn).
+- Completed `npm audit` investigation: 5 build-time-only transitive advisories (`astro` → `svgo` → `css-select` → `css-what`, `domutils`); zero runtime exposure in static `dist/`; avoided breaking downgrade `astro@5.15.9`.
+
+## Stage H — `1cecc59` (`test(qa): add Playwright responsive and accessibility suite`)
 - Added `@playwright/test` and `@axe-core/playwright` devDependencies (running against installed Microsoft Edge channel).
 - Added `playwright.config.mjs`, `tests/e2e/portfolio.spec.mjs`, and `docs/TESTING.md`.
 - Verified **9/9 PASS** (`15.9s`): zero overflow on 5 viewports (`1440×900`, `1280×720`, `768×1024`, `390×844`, `844×390`), live single-`M` road, 9/9 car groups, zero console/page errors, bidirectional scroll & wheel rotation, `prefers-reduced-motion: reduce`, zero critical/serious axe violations, and safe anchor/external links.

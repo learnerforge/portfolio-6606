@@ -20,7 +20,7 @@ for (const vp of VIEWPORTS) {
     page.on('pageerror', (err) => errors.push(String(err)));
 
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('./', { waitUntil: 'networkidle' });
 
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -55,7 +55,7 @@ for (const vp of VIEWPORTS) {
 
 test('bidirectional scroll updates car state and wheel transforms reversibly', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('./', { waitUntil: 'networkidle' });
   await page.waitForTimeout(900); // allow one-shot ignition settle
 
   const initial = await page.evaluate(() => ({
@@ -88,7 +88,7 @@ test('bidirectional scroll updates car state and wheel transforms reversibly', a
 test('respects prefers-reduced-motion: reduce', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('./', { waitUntil: 'networkidle' });
 
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(250);
@@ -103,7 +103,7 @@ test('passes axe-core accessibility audit with zero critical or serious violatio
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('./', { waitUntil: 'networkidle' });
 
   const results = await new AxeBuilder({ page }).analyze();
   const severe = results.violations.filter(
@@ -116,7 +116,7 @@ test('passes axe-core accessibility audit with zero critical or serious violatio
 });
 
 test('validates internal anchor targets and safe external links', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('./', { waitUntil: 'networkidle' });
 
   const linkReport = await page.evaluate(() => {
     const anchors = Array.from(document.querySelectorAll('a[href]'));
@@ -142,4 +142,10 @@ test('validates internal anchor targets and safe external links', async ({ page 
   expect(linkReport.total).toBeGreaterThan(10);
   expect(linkReport.brokenInternal).toEqual([]);
   expect(linkReport.unsafeExternal).toEqual([]);
+
+  // Verify base-path favicon loads with HTTP 200
+  const iconHref = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect(iconHref).toBeTruthy();
+  const iconRes = await page.request.get(iconHref);
+  expect(iconRes.status()).toBe(200);
 });

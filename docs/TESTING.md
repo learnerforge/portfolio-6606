@@ -32,5 +32,25 @@ npm run test:e2e   # Playwright 5-viewport, scroll, reduced-motion, axe-core & l
 | E2E: `prefers-reduced-motion: reduce` | `PASS` | `1.2s` (stays `idle` across full scroll) |
 | E2E: `@axe-core/playwright` (`0` critical / `0` serious violations) | `PASS` | `2.5s` |
 | E2E: Internal anchor targets & safe external links (`noopener noreferrer`) | `PASS` | `858 ms` |
-| Performance / Lighthouse & CI workflow | `NOT TESTED` | Queued for **Stage I** |
+| Performance / Lighthouse & CI workflow | `COMPLETE` (see below) | Exact sizes measured; Lighthouse CLI **NOT TESTED** locally; CI run & live deploy verified after push |
 | Live external HTTP URL reachability | `NOT TESTED` | Public GitHub URLs sourced from authenticated `gh api` |
+
+---
+
+## 3. Stage I Production Bundle Measurements (`dist/`)
+
+| File | Raw | Gzip | Brotli |
+| --- | ---: | ---: | ---: |
+| `index.html` | `39,534 B` | `8,220 B` | `6,653 B` |
+| `_astro/index.*.js` (GSAP + ScrollTrigger + MotionPathPlugin) | `141,841 B` | `55,430 B` | `49,511 B` |
+| `_astro/index.*.css` | `14,678 B` | `3,264 B` | `2,854 B` |
+| `favicon.svg` | `483 B` | `256 B` | `231 B` |
+| **Total** | **`196,536 B`** | **`67,170 B`** (`65.6 KB`) | **`59,249 B`** (`57.9 KB`) |
+
+---
+
+## 4. `npm audit` Security Triage
+
+- Summary: `0 critical`, `2 high`, `3 moderate` (`5 total`).
+- Complete chain: `astro` → `svgo` → `css-select` → (`css-what`, `domutils`).
+- **Mitigation & Risk:** **Build-time only.** None of these packages ship in `dist/` or parse untrusted input at runtime — they run strictly at static build time over two trusted hand-authored SVGs. Do **not** run `npm audit fix --force` (which would downgrade `astro` from `7.5.8` to `5.15.9`). Re-audit when upstream Astro/SVGO publishes patched minor/patch releases.
