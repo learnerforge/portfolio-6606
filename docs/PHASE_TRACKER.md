@@ -2,8 +2,8 @@
 
 > **Governance:** Every stage requires explicit owner approval before committing and advancing ([`AGENTS.md`](../AGENTS.md) §14; [`../user/EXECUTION_AND_ACCEPTANCE.md`](../user/EXECUTION_AND_ACCEPTANCE.md)).  
 > **Branch:** `main` (tracking `origin/main`)  
-> **Verified HEAD:** `b6e10437113aa7f6f080697235468dbdc54590d6`  
-> **Current Stage:** **Stage A COMPLETE · Stage B COMPLETE (committing) → Stage C next**
+> **Verified HEAD:** `8953eee96910a872bb6b4eee0ba6538d241f9081`  
+> **Current Stage:** **Stages A, B & C COMPLETE (Stage C committing) → Stage D next**
 
 ---
 
@@ -28,8 +28,8 @@ flowchart LR
 | Stage | Name | Dependencies | Deliverables | Acceptance Criteria | Required Tests | Approval Status | Commit Reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **A** | **Documentation completion** | Repo verified | Complete `user/` handbook (6 files), reconciled `README.md`, `docs/PHASE_TRACKER.md`, updated `ARCHITECTURE.md`, reconciled `CAR_REFERENCE_EVALUATION.md` & `MASTER_CAR_GENERATION_PROMPT.md` | Single consistent status across all docs; zero broken links; zero secret hits; all unknowns marked `PENDING DECISION`; zero code/SVGs added | File existence, link validation, secret scan, `git diff` review | **COMPLETE** | `b6e1043` (on `origin/main`) |
-| **B** | **Visual asset preparation** | Stage A complete | Locked `reference-media/master-car-ref-01.jpg` (`7/7 PASS`, `28.5/30`), exact uniform pixel-to-SVG mapping (`s=0.325023`, wheels `(97, 84.5)` & `(301, 84.5)`, `r=33.5`, `y_ground=118.0`), reconciled geometry docs | `7/7` hard fail gates `PASS`, `≥ 26/30` score, collinear wheel centers & `0 px` baseline delta, gitignored isolation | Visual inspection, PIL dimension/baseline check, `git status` isolation | **COMPLETE** | Stage B commit (pending push) |
-| **C** | **Master SVG** | Stage B sign-off | Hand-authored modular `MasterCar.astro` (`viewBox="0 0 400 140"`, 9 `<g>` IDs), `public/favicon.svg`, updated `user/ASSET_REGISTER.md` | Exact `<circle r="22">` wheels on `y = 94`; zero auto-trace noise; `≤ 8 KB` raw SVG; crisp at `80px–180px` | Group-ID check, file-size check, visual scale inspection | `NOT STARTED` | — |
+| **B** | **Visual asset preparation** | Stage A complete | Locked `reference-media/master-car-ref-01.jpg` (`7/7 PASS`, `28.5/30`), exact uniform pixel-to-SVG mapping (`s=0.325023`, wheels `(97, 84.5)` & `(301, 84.5)`, `r=33.5`, `y_ground=118.0`), reconciled geometry docs | `7/7` hard fail gates `PASS`, `≥ 26/30` score, collinear wheel centers & `0 px` baseline delta, gitignored isolation | Visual inspection, PIL dimension/baseline check, `git status` isolation | **COMPLETE** | `8953eee` (on `origin/main`) |
+| **C** | **Master SVG** | Stage B complete | Hand-authored `src/assets/master-car.svg` (`viewBox="0 0 400 140"`, 9 `<g>` IDs, `5,383 B` raw / `1,666 B` gzip), `public/favicon.svg` (`483 B`), updated `user/ASSET_REGISTER.md` | Exact `<circle r="33.5">` wheels on `y = 84.5`; zero auto-trace noise; `≤ 8 KB` raw SVG; crisp at `80px–400px` | XML valid, 9/9 group IDs, byte-budget check, Edge headless PNG render inspection | **COMPLETE** | Stage C commit (pending push) |
 | **D** | **Road architecture** | Stage C complete | `src/motion/roadGeometry.ts`, `src/components/visual/MasterRoad.astro`, geometry unit tests | Single `<path>` (`1` `M` command), strictly monotonic Y, finite coords, desktop/tablet/mobile rules | Unit tests (`roadGeometry`) across 3 viewport classes | `NOT STARTED` | — |
 | **E** | **Website foundation** | Stage D + `PD-02`, `PD-03`, `PD-09`, `PD-11` | Root Astro 7 + `astro/tsconfigs/strict`, forward removal of `stale-spectrum/`, `src/styles/tokens.css`, `base.css`, `layout.css`, `LICENSE`, `docs/CHANGELOG.md` | Zero React runtime in base shell; clean strict build; WCAG contrast `≥ 4.5:1` tokens | `astro check`, `tsc --noEmit`, `astro build`, contrast audit | `NOT STARTED` | — |
 | **F** | **Portfolio content and sections** | Stage E + `PD-04`–`PD-08` | Typed `src/data/*.ts`, `BaseLayout`, `Header`, `Footer`, all 7 semantic sections & UI primitives | Zero `UNKNOWN` claims; honest fork attribution; full readability without JS | Data schema tests, HTML landmark check, link verification | `NOT STARTED` | — |
