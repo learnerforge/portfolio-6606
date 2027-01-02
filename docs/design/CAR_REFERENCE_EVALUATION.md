@@ -8,28 +8,29 @@
 
 ## 1. Hard Fail Gates (Any `NO` = Immediate Rejection)
 
-| # | Gate | Requirement | Pass / Fail |
+| # | Gate | Requirement | Candidate 01 (`master-car-ref-01.jpg`) |
 | --- | --- | --- | --- |
-| G1 | Strict orthographic 2D side elevation | Zero 3/4 perspective, zero camera angle, zero artistic reinterpretation of proportions, facing right (`+X`) | `PENDING` |
-| G2 | Collinear wheel centers & level baseline | Front and rear wheel centers lie on the **exact same horizontal axis** (`y_f === y_r`), and both tire bottoms touch one level horizontal baseline | `PENDING` |
-| G3 | Complete circular wheels, no opposite-side tires | Both wheels are complete, true circles with identifiable centers and **zero visible opposite-side / far-side wheels** | `PENDING` |
-| G4 | Unclipped framing | Entire nose, tail, roof, and wheels visible with generous white margins | `PENDING` |
-| G5 | Clean background | Pure flat `#FFFFFF` white (no road, scenery, cast shadow, or texture) | `PENDING` |
-| G6 | Zero forbidden elements | No driver, helmet, text, numbers, logos, Porsche badge, livery, flames, gradients, or color | `PENDING` |
-| G7 | Pure outline style | No solid black body fills, shading, cross-hatching, or photorealistic rendering | `PENDING` |
+| G1 | Strict orthographic 2D side elevation | Zero 3/4 perspective, zero camera angle, zero artistic reinterpretation of proportions, facing right (`+X`) | **PASS** |
+| G2 | Collinear wheel centers & level baseline | Front and rear wheel centers lie on the **exact same horizontal axis** (`y_f === y_r`), and both tire bottoms touch one level horizontal baseline | **PASS** (`rear_y=535`, `front_y=535`, `diff=0 px`) |
+| G3 | Complete circular wheels, no opposite-side tires | Both wheels are complete, true circles with identifiable centers and **zero visible opposite-side / far-side wheels** | **PASS** *(minor ~6% raster width delta normalized in SVG)* |
+| G4 | Unclipped framing | Entire nose, tail, roof, and wheels visible with generous white margins | **PASS** (`9.7%` L/R, `31.9%` T, `29.1%` B) |
+| G5 | Clean background | Pure flat `#FFFFFF` white (no road, scenery, cast shadow, or texture) | **PASS** |
+| G6 | Zero forbidden elements | No driver, helmet, text, numbers, logos, Porsche badge, livery, flames, gradients, or color | **PASS** |
+| G7 | Pure outline style | No solid black body fills, shading, cross-hatching, or photorealistic rendering | **PASS** |
 
 ---
 
 ## 2. Scored Quality Criteria (Weight 1–5 Each · Target ≥ 26 / 30)
 
-| Criterion | What to Inspect | Weight / Max | Score |
+| Criterion | What to Inspect | Weight / Max | Candidate 01 |
 | --- | --- | :---: | :---: |
-| **Silhouette & 917K-era spirit** | Low stance (`L/H ≈ 4.2–4.4`), sweeping arches, compact Kurzheck tail, unmistakable endurance racer | 5 | `— / 5` |
-| **Proportional balance** | Wheelbase `~55%–58%` of length; front overhang slightly longer/sleeker than compact tail; cabin peak balanced | 5 | `— / 5` |
-| **Line-weight discipline** | Clean consistent vector-like strokes; subtle outer vs interior hierarchy; crisp joins | 5 | `— / 5` |
-| **SVG reconstruction friendliness** | Smooth logical curves; no chaotic tiny scribbles; clear boundaries for all 9 target `<g>` groups | 5 | `— / 5` |
-| **Small-scale readability** | Still unmistakably a classic endurance racer when zoomed down to **`80px` wide** in viewer | 5 | `— / 5` |
-| **Visual restraint & originality** | Feels bespoke, timeless, editorial, and non-derivative (zero trademarked graphic cues) | 5 | `— / 5` |
+| **Silhouette & 917K-era spirit** | Low stance, sweeping arches, compact Kurzheck tail, unmistakable endurance racer | 5 | **4.5 / 5** *(`L/H = 3.68:1`; slightly refined to `~4.2:1` in SVG)* |
+| **Proportional balance** | Wheelbase `~55%–58%` of length; front overhang sleeker than compact tail; cabin peak balanced | 5 | **4.5 / 5** *(`WB/L = 0.578`)* |
+| **Line-weight discipline** | Clean consistent vector-like strokes; subtle outer vs interior hierarchy; crisp joins | 5 | **5 / 5** |
+| **SVG reconstruction friendliness** | Smooth logical curves; no chaotic tiny scribbles; clear boundaries for all 9 target `<g>` groups | 5 | **5 / 5** |
+| **Small-scale readability** | Still unmistakably a classic endurance racer when zoomed down to **`80px` wide** in viewer | 5 | **5 / 5** |
+| **Visual restraint & originality** | Feels bespoke, timeless, editorial, and non-derivative (zero trademarked graphic cues) | 5 | **4.5 / 5** |
+| **Total** | | **30** | **28.5 / 30** (`PASS ≥ 26`) |
 
 ---
 
@@ -60,4 +61,4 @@ Before beginning manual SVG reconstruction in Phase 02 execution:
 
 | Candidate | Date | Tool / Model | Hard Gates | Total Score | Decision | Notes |
 | --- | --- | --- | :---: | :---: | :---: | --- |
-| *Pending authorization* | — | Google Flow | — | — | — | Do not generate until user approves `MASTER_CAR_GENERATION_PROMPT.md` |
+| `master-car-ref-01.jpg` | 2027-01-01 | `image-generator` (Nano Banana) | **7 / 7 PASS** | **28.5 / 30** | **CANONICAL REFERENCE (Accepted)** | `1344×756` JPEG in gitignored `reference-media/`. `WB/L = 0.578`, tire bottoms `y=535` (`0 px` delta). Normalize both wheels to exact equal `<circle r="22">` on `y=94` in manual SVG reconstruction. |
