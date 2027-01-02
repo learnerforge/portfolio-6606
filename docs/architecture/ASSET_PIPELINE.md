@@ -60,8 +60,8 @@ Single `<svg viewBox="0 0 400 140">` / `<g id="master-car">` with consistent int
 | `#car-body` | Main central hull, roofline, rear haunch, sill line | `transform` (pitch, suspension bounce, micro-tremor) |
 | `#car-nose` | Rounded plunging front overhang & front fender crest | Isolated path control co-moving with `#car-body` |
 | `#car-cockpit` | Raked windshield line, teardrop side glass, door seam | Inherits `#car-body` transform |
-| `#car-wheel-front` | Exact `<circle cx="296" cy="94" r="22">` + rim + 5 ticks | `rotation` around exact center `(296, 94)` |
-| `#car-wheel-rear` | Exact `<circle cx="96" cy="94" r="22">` + rim + 5 ticks | `rotation` around exact center `(96, 94)` |
+| `#car-wheel-front` | Exact `<circle cx="301" cy="84.5" r="33.5">` + rim + 5 ticks | `rotation` around exact center `(301, 84.5)` |
+| `#car-wheel-rear` | Exact `<circle cx="97" cy="84.5" r="33.5">` + rim + 5 ticks | `rotation` around exact center `(97, 84.5)` |
 | `#car-underbody` | Minimal flat ground/contact hairline | `scaleX` / `opacity` subtly tied to braking/pitch |
 | `#car-exhaust` | 1–3 minimalist speed/ignition exhaust pulse strokes | `stroke-dashoffset`, `opacity` |
 | `#car-brake` | Optional minimal tail/brake indicator | `opacity` during `braking` / `pit-stop` |

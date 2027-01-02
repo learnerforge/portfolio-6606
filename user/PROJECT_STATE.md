@@ -3,21 +3,18 @@
 > **Snapshot Verified:** 2027-01-02  
 > **Repository:** <https://github.com/learnerforge/portfolio-6606> (`PUBLIC`)  
 > **Branch:** `main` (tracking `origin/main`, synchronized `0` ahead / `0` behind)  
-> **Verified HEAD Commit:** `b368ffddedf9601c22c4656a07a43dc8332bee76`  
-> **Authoritative Stage:** **Stage A — Documentation Completion (`IN REVIEW — Uncommitted`)**
+> **Verified HEAD Commit:** `b6e10437113aa7f6f080697235468dbdc54590d6`  
+> **Authoritative Stage:** **Stage A & Stage B COMPLETE — Stage C (Master SVG) In Progress**
 
 ---
 
 ## 1. Current Stage Summary
 
-We are strictly in the **documentation and planning stage**. **Website implementation is NOT approved.**
-
 | Status Flag | Meaning |
 | --- | --- |
-| Research & planning | Completed and committed through `b368ffd` |
-| Reference image (`master-car-ref-01.jpg`) | Exists locally inside gitignored `reference-media/` (not tracked on GitHub); passed `7/7` hard gates and scored `28.5/30` in [`CAR_REFERENCE_EVALUATION.md`](../docs/design/CAR_REFERENCE_EVALUATION.md) |
-| `user/` operational handbook | Created in this Stage A working tree (uncommitted, awaiting owner review) |
-| Production website / Astro app / SVG / GSAP | **NOT STARTED** — explicitly restricted |
+| Stage A — Documentation & `user/` handbook | **COMPLETE** (committed & pushed at `b6e1043`) |
+| Stage B — Visual asset preparation (`master-car-ref-01.jpg`) | **COMPLETE** (measured uniformly onto `400 × 140`; wheels normalized to `(97, 84.5)` & `(301, 84.5)`, `r = 33.5`, `y_ground = 118.0`) |
+| Stage C — Master SVG reconstruction | Next step immediately following Stage B commit |
 
 ---
 
@@ -25,7 +22,8 @@ We are strictly in the **documentation and planning stage**. **Website implement
 
 | Short SHA | Full SHA / Note | Commit Message | Content |
 | --- | --- | --- | --- |
-| `b368ffd` | `b368ffddedf9601c22c4656a07a43dc8332bee76` (HEAD) | `docs(assets): evaluate canonical master car reference` | Evaluation rubric populated for `master-car-ref-01.jpg` + `PHASE_TRACKER.md` |
+| `b6e1043` | `b6e10437113aa7f6f080697235468dbdc54590d6` (HEAD) | `docs(handbook): complete Stage A documentation and user handbook` | Complete `user/` handbook (6 files) + reconciled docs & Stages A–I tracker |
+| `b368ffd` | `b368ffddedf9601c22c4656a07a43dc8332bee76` | `docs(assets): evaluate canonical master car reference` | Evaluation rubric populated for `master-car-ref-01.jpg` + `PHASE_TRACKER.md` |
 | `1e1f068` | `1e1f068599629203dea07f9b39e0e9103be305a9` | `committed at 2027-01-02 08:31:36` *(auto-commit)* | Phase 02 concept directions, Google Flow prompt, updated spec |
 | `905f45e` | `905f45e5b6eb8219e23d8f3fb1155674c6b8e2e2` | `docs(research): complete starter and visual research` | `STARTER_AUDIT.md`, `VISUAL_REFERENCE_RESEARCH.md`, `MASTER_CAR_SPECIFICATION.md` |
 | `cf17586` | `cf175867866bff1371c51d461230f71fea228493` | `committed at 2027-01-01 23:11:08` *(auto-commit)* | Structured `docs/` specs, 11-tech evaluation, profile research |

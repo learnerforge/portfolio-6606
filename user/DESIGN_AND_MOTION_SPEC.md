@@ -9,12 +9,12 @@
 
 - **Inspiration:** 1970–1971 Porsche 917K (*Kurzheck* / short-tail) era endurance prototype — **original & unbranded** (no Porsche badge, livery, number, driver, text, or road baked into the artwork).
 - **View:** Strict orthographic **2D side elevation facing right (`+X`)**, zero perspective, zero opposite-side wheels.
-- **Canonical SVG Grid:** `viewBox="0 0 400 140"` (`L = 352` units `x: 24 → 376`).
-  - **Wheelbase:** `200` units (`WB/L = 0.568`), front axle `(296, 94)`, rear axle `(96, 94)`.
-  - **Collinear axle invariant:** `y_front === y_rear === 94` (exact horizontal axis).
-  - **Equal circular wheels:** `r_front = r_rear = 22` (`d = 44`), bottom tangent on `y_ground = 116`.
-  - **Height envelope:** `y_roof ≈ 32–36` (`L/H ≈ 4.19–4.40 : 1`).
-  - **Reference normalization note:** `REF-CAR-01` (`master-car-ref-01.jpg`) has `L/H = 3.684`, `WB/L = 0.578`, exact `0 px` tire-bottom delta, and a slight `~6%` raster width difference between drawn rear and front wheels. Stage C manual SVG reconstruction normalizes both wheels to exact `<circle r="22">` on `y = 94` and gently trims height only if approved for closer `917K` sleekness.
+- **Canonical SVG Grid:** `viewBox="0 0 400 140"` (`L = 352.0` units `x: 24.0 → 376.0`, derived via uniform scale `s = 352 / 1083 = 0.325023` from `reference-media/master-car-ref-01.jpg`).
+  - **Wheelbase:** `204.0` units (`WB/L = 0.580`), rear axle **`(97, 84.5)`**, front axle **`(301, 84.5)`**.
+  - **Collinear axle invariant:** `y_front === y_rear === 84.5` (exact horizontal axis).
+  - **Equal circular wheels:** `r_front = r_rear = 33.5` (`d = 67.0`), bottom tangent on exact **`y_ground = 118.0`**.
+  - **Height envelope:** `y_roof = 22.4` → `H = 95.6` (`L/H = 3.68 : 1`, faithfully matching `master-car-ref-01.jpg`).
+  - **Reference normalization note:** `REF-CAR-01` (`master-car-ref-01.jpg`) measured `WB/L = 0.578`, exact `0 px` tire-bottom delta, and a minor `~6%` raster width delta between drawn rear (`107.5 px` radius) and front (`101.0 px` radius) wheels. Manual SVG reconstruction normalizes both wheels to exact equal `<circle r="33.5">` on `y = 84.5`.
 
 ## 2. Mandatory 9-Group SVG Hierarchy
 
@@ -22,19 +22,19 @@
 <svg viewBox="0 0 400 140" fill="none" aria-hidden="true" focusable="false">
   <g id="master-car">         <!-- MotionPath position, autoRotate, drift slip -->
     <g id="car-exhaust" />    <!-- 1–3 dashed trail strokes behind rear tail -->
-    <g id="car-underbody" />  <!-- flat minimal floor/contact hairline -->
+    <g id="car-underbody" />  <!-- flat minimal floor/contact hairline at y=118 -->
     <g id="car-body">         <!-- central hull, roof arch, rear haunch, sill -->
-      <g id="car-nose" />     <!-- rounded plunging nose & front fender crest -->
-      <g id="car-cockpit" />  <!-- raked windshield, teardrop side window, door seam -->
+      <g id="car-nose" />     <!-- rounded plunging nose, front fender crest, headlight -->
+      <g id="car-cockpit" />  <!-- raked windshield, side window, door seam, air scoop -->
       <g id="car-brake" />    <!-- minimal tail edge indicator stroke -->
     </g>
-    <g id="car-wheel-rear" /> <!-- exact <circle cx="96" cy="94" r="22"> + rim + 5 ticks -->
-    <g id="car-wheel-front" /><!-- exact <circle cx="296" cy="94" r="22"> + rim + 5 ticks -->
+    <g id="car-wheel-rear" /> <!-- exact <circle cx="97" cy="84.5" r="33.5"> + rim + 5 ticks -->
+    <g id="car-wheel-front" /><!-- exact <circle cx="301" cy="84.5" r="33.5"> + rim + 5 ticks -->
   </g>
 </svg>
 ```
 
-- **Wheel pivot rule:** Rotation strictly uses geometric centers `(96, 94)` and `(296, 94)` via GSAP `svgOrigin` — zero wobble.
+- **Wheel pivot rule:** Rotation strictly uses geometric centers **`(97, 84.5)`** and **`(301, 84.5)`** via GSAP `svgOrigin` — zero wobble.
 - **Line weights:** Primary silhouette & tires `1.75px` (`--stroke-car-primary`); interior details `1.1px` (`--stroke-car-detail`); `stroke-linecap: round`, `stroke-linejoin: round`.
 
 ---

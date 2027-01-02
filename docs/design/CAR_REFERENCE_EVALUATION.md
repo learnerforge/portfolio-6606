@@ -2,7 +2,7 @@
 
 > **Stage:** **B — Visual Asset Preparation**  
 > **Usage:** Score every generated reference candidate image against this rubric before approving it as the canonical reference for manual SVG reconstruction (Stage C).  
-> **Current Status:** Candidate 01 (`master-car-ref-01.jpg`, stored locally in gitignored `reference-media/` — **not tracked on GitHub**) passed **7/7** hard fail gates and scored **28.5/30**. Final owner sign-off (`PD-01`) pending.
+> **Current Status:** Candidate 01 (`master-car-ref-01.jpg`, stored locally in gitignored `reference-media/` — **not tracked on GitHub**) **APPROVED & LOCKED** as canonical Stage B reference (`7/7` hard gates `PASS`, `28.5/30`). Uniform pixel-to-SVG mapping locked: `s = 352/1083 = 0.325023`, `viewBox="0 0 400 140"`, wheels normalized to exact `<circle r="33.5">` at `(97, 84.5)` and `(301, 84.5)` on `y_ground = 118.0`.
 
 ---
 
@@ -61,4 +61,4 @@ Before beginning manual SVG reconstruction in Phase 02 execution:
 
 | Candidate | Date | Tool / Model | Hard Gates | Total Score | Decision | Notes |
 | --- | --- | --- | :---: | :---: | :---: | --- |
-| `master-car-ref-01.jpg` | 2027-01-01 | `image-generator` (Nano Banana) | **7 / 7 PASS** | **28.5 / 30** | **CANONICAL REFERENCE (Accepted)** | `1344×756` JPEG in gitignored `reference-media/`. `WB/L = 0.578`, tire bottoms `y=535` (`0 px` delta). Normalize both wheels to exact equal `<circle r="22">` on `y=94` in manual SVG reconstruction. |
+| `master-car-ref-01.jpg` | 2027-01-01 | `image-generator` (Nano Banana) | **7 / 7 PASS** | **28.5 / 30** | **CANONICAL REFERENCE (Locked — Stage B Complete)** | `1344×756` JPEG in gitignored `reference-media/`. `WB/L = 0.578`, tire bottoms `y=535` (`0 px` delta). Normalized uniformly (`s=0.325023`) to equal `<circle r="33.5">` at `(97, 84.5)` & `(301, 84.5)`, `y_ground = 118.0`. |

@@ -2,9 +2,8 @@
 
 Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`): classic vintage endurance racing automobile + minimal monochrome continuous line-art + one transforming racing road spanning opening scene to contact finish.
 
-> **Authoritative Status:** **Stage A — Documentation Completion (`IN REVIEW — Uncommitted`)**  
-> **Website Implementation:** **NOT approved yet.** Zero production website code, Astro app at root, production SVGs, or GSAP animations exist.  
-> **Latest Committed HEAD:** `b368ffd` (`docs(assets): evaluate canonical master car reference`)
+> **Authoritative Status:** **Stage A & Stage B COMPLETE — Advancing to Stage C (Master SVG)**  
+> **Latest Committed HEAD:** `b6e1043` (`docs(handbook): complete Stage A documentation and user handbook`)
 
 ## Start Here — Operational Handbook (`user/`)
 
