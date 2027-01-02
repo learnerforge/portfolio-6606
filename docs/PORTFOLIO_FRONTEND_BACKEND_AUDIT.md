@@ -157,6 +157,7 @@ Add a compact education entry for the B.Tech CSE (AI & ML) programme at MGIT, wi
 - The repository also contains public/models/master-car.glb at 578,008 bytes. Inspect its visual fidelity and licensing before deciding whether it is the preferred production asset.
 - The 3d-model/ directory contains additional source exports and binary assets. Avoid shipping duplicate source assets in the production bundle.
 - The current hero boot path uses requestIdleCallback with a 600 ms timeout (or a short timer fallback), so the large GLB may begin loading soon after page idle. The static fallback helps first paint but does not remove transfer cost.
+- The model source is licensed CC-BY-NC-SA-4.0. The footer currently credits Ddiaz Design and links the license, satisfying the visible attribution requirement. The license prohibits commercial use and requires share-alike treatment for adaptations; reassess rights before any commercial use or replacement / modification of the asset.
 
 Recommendations:
 
@@ -168,7 +169,7 @@ Recommendations:
 6. Do not load Three.js or the GLB for reduced-motion users or devices that cannot support WebGL.
 7. Measure LCP, INP, CLS, total transfer size and GPU memory on desktop and mid-range mobile hardware.
 
-The currently stored 12.75 MB GLB and 578 KB alternate GLB should be compared visually and technically before changing the hero asset.
+The currently stored 12.75 MB GLB and 578 KB alternate GLB should be compared visually and technically before changing the hero asset. Confirm that any replacement has explicit portfolio/commercial-use rights and retain visible attribution where required.
 
 ## 7. Visual identity consistency
 
@@ -236,6 +237,8 @@ Do not expose private email, phone number, institutional IDs or private certific
 | P2 | Content operations | One documented update workflow, automated schema checks and an evidence review date. |
 
 ## 11. Verification required before declaring the portfolio production-ready
+
+**Workflow observation:** The code-changing commit 856802e (2 Jan 2027) passed Astro/TypeScript checks, standalone typecheck, unit tests and production build, but its Playwright E2E / axe-core step failed (8 failed, 1 passed). The primary failures were the absent #master-car element across five viewport checks, failed car-scroll / reduced-motion checks, and serious About-section contrast violations. Documentation-only runs 9 and 10 were cancelled by subsequent pushes; run 11 was pending at the time of this audit. Verify the latest run before treating this status as current.
 
 - [ ] Confirm the latest workflow run after the documentation commits.
 - [ ] Fix the missing master car / road integration and rerun all E2E tests.
