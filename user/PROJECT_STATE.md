@@ -3,8 +3,8 @@
 > **Snapshot Verified:** 2027-01-02  
 > **Repository:** <https://github.com/learnerforge/portfolio-6606> (`PUBLIC`)  
 > **Branch:** `main` (tracking `origin/main`, synchronized `0` ahead / `0` behind)  
-> **Verified HEAD Commit:** `cb5bedbc8ed69e10ffca1f3a6b885b199e6373fe`  
-> **Authoritative Stage:** **Stages A–F COMPLETE — Ready for Stage G (GSAP Animation Integration)**
+> **Verified HEAD Commit:** `005f5d20f87a00dcad387df74b729c82741e98f5`  
+> **Authoritative Stage:** **Stages A–G COMPLETE — Ready for Stage H (Responsive & A11y QA)**
 
 ---
 
@@ -18,8 +18,9 @@
 | Stage D — Road architecture (`roadGeometry.ts`, `MasterRoad.astro`) | **COMPLETE** (`369f9ca`) — single `M` path, 8/8 unit tests `PASS`, 5-viewport Edge render verified |
 | Stage D.1 — Bézier C1 continuity correction | **COMPLETE** (`af6ae39`) — shared per-anchor handle magnitude `min(prevSpan, nextSpan) * curveTension`, exact derivative equality tests `PASS` |
 | Stage E — Website foundation (root Astro `7.5.8` + monochrome tokens) | **COMPLETE** (`cb5bedb`) — `stale-spectrum/` removed cleanly, `astro check` (`0/0/0`), `build` (`6.27 KB`, `0` JS), contrast `PASS` |
-| Stage F — Portfolio content & semantic sections | **COMPLETE** — typed verified data layer, 7 sections, `MasterCar` + `MasterRoad` integrated, `11/11` unit tests `PASS`, `0` B client JS |
-| Stage G — GSAP animation integration | Next approved stage (not started) |
+| Stage F — Portfolio content & semantic sections | **COMPLETE** (`005f5d2`) — typed verified data layer, 7 sections, `MasterCar` + `MasterRoad` integrated, `11/11` unit tests `PASS` |
+| Stage G — GSAP animation integration | **COMPLETE** — `gsap@^3.15.1` (`ScrollTrigger`, `MotionPathPlugin`), 10 states, arc-length wheels, DOM-synced road, `prefers-reduced-motion`, `14/14` unit tests `PASS` |
+| Stage H — Responsive & accessibility QA | Next approved stage (not started) |
 
 ---
 
@@ -27,6 +28,7 @@
 
 | Short SHA | Full SHA / Note | Commit Message | Content |
 | --- | --- | --- | --- |
+| `005f5d2` | `005f5d20f87a00dcad387df74b729c82741e98f5` (HEAD prior to Stage G) | `feat(site): implement portfolio content and semantic sections` | Verified data modules, 7 sections, `MasterCar` + `MasterRoad` |
 | `cb5bedb` | `cb5bedbc8ed69e10ffca1f3a6b885b199e6373fe` (HEAD prior to Stage F) | `feat(site): establish Astro foundation and design system` | Root Astro 7, monochrome CSS, MIT `LICENSE`, `stale-spectrum/` removed |
 | `af6ae39` | `af6ae393fad56b06eb3c6dd90323fda00ff36dd9` (HEAD prior to Stage E) | `fix(road): guarantee C1 bezier continuity` | Shared handles + exact C1 derivative equality tests |
 | `369f9ca` | `369f9ca998ba2d4aabceb8ba355d3b4f92501747` (HEAD prior to D.1) | `feat(road): implement continuous responsive road geometry` | `roadGeometry.ts`, `MasterRoad.astro`, unit tests, docs |

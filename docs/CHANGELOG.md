@@ -2,7 +2,13 @@
 
 All notable milestone commits are documented chronologically.
 
-## Stage F — Portfolio Content & Semantic Sections *(Current — pending push)*
+## Stage G — GSAP Animation Integration *(Current — pending push)*
+- Installed `gsap@^3.15.1` (standard no-charge license; includes `ScrollTrigger` and `MotionPathPlugin`).
+- Added `src/motion/carStates.ts` (all 10 car states + arc-length wheel angle formula), `src/motion/reducedMotion.ts`, and `src/motion/timeline.ts` (DOM-anchored C1 road sync, bidirectional scrub, one-shot ignition, `MotionPathPlugin` `#road-pacer` marker, `gsap.matchMedia()`).
+- Wired `initPortfolioMotion()` into `src/pages/index.astro`.
+- Added `tests/unit/carStates.test.mjs` (`14/14` total unit tests `PASS`).
+
+## Stage F — `005f5d2` (`feat(site): implement portfolio content and semantic sections`)
 - Added typed verified data modules (`src/data/profile.ts`, `src/data/projects.ts`, `src/data/capabilities.ts`) with strict exclusion of unconfirmed/institutional emails and zero fabricated metrics.
 - Implemented UI primitives (`Badge`, `SectionHeading`, `ProjectCard`), layout (`Header`, `Footer`), `MasterCar.astro` wrapper (importing `src/assets/master-car.svg?raw` with zero duplication), and all 7 semantic portfolio sections with `data-road-anchor` attributes.
 - Assembled full static portfolio in `src/pages/index.astro` (`dist/index.html` `39,330 B`, `CSS` `14,590 B`, `0 B` client JS).

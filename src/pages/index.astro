@@ -35,6 +35,16 @@ import { PROFILE } from '../data/profile';
   <Footer />
 </BaseLayout>
 
+<script>
+  import { initPortfolioMotion } from '../motion/timeline';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initPortfolioMotion(), { once: true });
+  } else {
+    initPortfolioMotion();
+  }
+</script>
+
 <style>
   .journey-wrapper {
     position: relative;

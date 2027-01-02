@@ -13,10 +13,11 @@
     "astro": "astro",
     "typecheck": "tsc --noEmit",
     "check": "astro check && tsc --noEmit",
-    "test:unit": "node --test tests/unit/roadGeometry.test.mjs tests/unit/dataSchema.test.mjs"
+    "test:unit": "node --test tests/unit/roadGeometry.test.mjs tests/unit/dataSchema.test.mjs tests/unit/carStates.test.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.8"
+    "astro": "^7.5.8",
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
