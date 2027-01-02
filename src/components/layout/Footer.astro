@@ -1,0 +1,47 @@
+---
+import { PROFILE } from '../../data/profile';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note">
+      &copy; 2027 {PROFILE.name} ({PROFILE.handle}) &middot; MIT License
+    </p>
+    <p class="footer-note">
+      Built with Astro static rendering &middot;{' '}
+      <a
+        href="https://github.com/learnerforge/portfolio-6606"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Source on GitHub
+      </a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid var(--rule-subtle);
+    background-color: var(--bg-canvas);
+    padding-block: var(--space-8);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .footer-note {
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+</style>

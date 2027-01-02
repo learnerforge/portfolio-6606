@@ -1,0 +1,94 @@
+---
+import { PROFILE } from '../../data/profile';
+
+const navItems = [
+  { href: '#about', label: 'About' },
+  { href: '#featured-work', label: 'Work' },
+  { href: '#lab-builds', label: 'Lab' },
+  { href: '#collaborations', label: 'Collabs' },
+  { href: '#capabilities', label: 'Stack' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#hero">
+      <span class="brand-handle">{PROFILE.handle}</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-id">6606</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(248, 248, 246, 0.94);
+    border-bottom: 1px solid var(--rule-subtle);
+  }
+
+  .header-inner {
+    min-height: 3.5rem;
+    padding-block: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .brand-sep,
+  .brand-id {
+    color: var(--ink-muted);
+    font-weight: var(--weight-regular);
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .nav-list a {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-secondary);
+  }
+
+  .nav-list a:hover {
+    color: var(--ink-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

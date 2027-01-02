@@ -1,0 +1,125 @@
+---
+import { PROFILE } from '../../data/profile';
+import MasterCar from '../visual/MasterCar.astro';
+---
+
+<section id="hero" class="hero section-band" data-road-anchor="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy stack">
+      <p class="meta-label">
+        Starting Grid &middot; {PROFILE.handle} &middot; {PROFILE.location}
+      </p>
+      <h1>{PROFILE.name}</h1>
+      <p class="hero-tagline">{PROFILE.tagline}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#featured-work">Selected Work</a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/learnerforge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub &nearr;
+        </a>
+        <a class="btn btn-secondary" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <MasterCar class="hero-car" />
+      <hr class="starting-grid-rule" />
+      <p class="meta-label visual-caption">00 / Orthographic Endurance Silhouette</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100svh - 3.5rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: end;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-16);
+    }
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    color: var(--ink-secondary);
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-xs);
+  }
+
+  .btn-primary {
+    background-color: var(--ink-primary);
+    color: var(--bg-surface);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--ink-secondary);
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .hero-car {
+    max-width: 28rem;
+    width: 100%;
+    margin-inline: auto 0;
+  }
+
+  .starting-grid-rule {
+    border: 0;
+    height: 1.5px;
+    background-color: var(--rule-strong);
+    margin: 0;
+  }
+
+  .visual-caption {
+    text-align: right;
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import type { ProjectRecord } from '../../data/projects';
+import Badge from './Badge.astro';
+
+interface Props {
+  project: ProjectRecord;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+---
+
+<article class={`project-card ${compact ? 'project-card--compact' : ''}`}>
+  <div class="card-top">
+    <span class="card-index">{project.index} / {project.repoName}</span>
+    <Badge
+      label={project.ownership === 'collaborative-fork' ? 'Collaborative Fork' : project.license}
+    />
+  </div>
+
+  <div class="stack-sm">
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+  </div>
+
+  {project.upstreamRepo && (
+    <p class="attribution">
+      Upstream:{' '}
+      <a
+        href={`https://github.com/${project.upstreamRepo}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {project.upstreamRepo}
+      </a>
+      {project.contributorNote ? ` · ${project.contributorNote}` : ''}
+    </p>
+  )}
+
+  {project.highlights.length > 0 && !compact && (
+    <ul class="highlights">
+      {project.highlights.map((item) => <li>{item}</li>)}
+    </ul>
+  )}
+
+  <div class="card-footer">
+    <ul class="stack-list" aria-label="Technologies used">
+      {project.stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+
+    <div class="card-links">
+      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+        Repository &nearr;
+      </a>
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+          Live &nearr;
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-xs);
+  }
+
+  .project-card--compact {
+    gap: var(--space-3);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .card-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .attribution {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .highlights {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--rule-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .stack-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--ink-muted);
+  }
+
+  .card-links {
+    display: flex;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    white-space: nowrap;
+  }
+
+  .card-links a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 1px;
+  }
+
+  .card-links a:hover {
+    border-bottom-width: 2px;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { FEATURED_PROJECTS } from '../../data/projects';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+---
+
+<section id="featured-work" class="section-band" data-road-anchor="featured-work">
+  <div class="container">
+    <SectionHeading
+      sector="02"
+      title="Selected Engineering Work"
+      description="Original repositories documenting architecture, safety gates, provenance, and practical problem-solving."
+    />
+
+    <div class="featured-grid">
+      {FEATURED_PROJECTS.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .featured-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-grid > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

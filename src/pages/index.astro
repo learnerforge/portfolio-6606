@@ -1,33 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import MasterRoad from '../components/visual/MasterRoad.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import FeaturedProjectsSection from '../components/sections/FeaturedProjectsSection.astro';
+import LabBuildsSection from '../components/sections/LabBuildsSection.astro';
+import CollaborationsSection from '../components/sections/CollaborationsSection.astro';
+import CapabilitiesSection from '../components/sections/CapabilitiesSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { PROFILE } from '../data/profile';
 ---
 
 <BaseLayout
-  title="portfolio-6606 — Foundation"
-  description="Static Astro foundation for portfolio-6606. Portfolio sections and scroll choreography are queued for subsequent development stages."
+  title={`${PROFILE.name} (${PROFILE.handle}) — Developer Portfolio`}
+  description="Developer portfolio of Ganesh Bakkera (learnerforge): AI/ML pipelines, developer tooling, data engineering, and practical software systems."
 >
-  <main id="main-content" class="foundation-main section-band">
-    <div class="container">
-      <article class="foundation-card stack">
-        <div class="stack-sm">
-          <p class="meta-label">portfolio-6606 · Stage E Foundation</p>
-          <h1>Website foundation online.</h1>
-        </div>
+  <Header />
 
-        <p>
-          This repository is under active, stage-gated construction. The verified portfolio
-          content, continuous road composition, and scroll-linked motion system are scheduled for
-          upcoming stages.
-        </p>
+  <div class="journey-wrapper">
+    <MasterRoad />
+    <main id="main-content" class="journey-content">
+      <HeroSection />
+      <AboutSection />
+      <FeaturedProjectsSection />
+      <LabBuildsSection />
+      <CollaborationsSection />
+      <CapabilitiesSection />
+      <ContactSection />
+    </main>
+  </div>
 
-        <hr class="meta-rule" />
-
-        <div class="meta-row" aria-label="Build status metadata">
-          <span>Renderer: Astro Static</span>
-          <span>Palette: Monochrome Light Editorial</span>
-          <span>Status: Sections Pending Stage F</span>
-        </div>
-      </article>
-    </div>
-  </main>
+  <Footer />
 </BaseLayout>
+
+<style>
+  .journey-wrapper {
+    position: relative;
+    flex: 1;
+    overflow-x: clip;
+  }
+
+  .journey-content {
+    position: relative;
+    z-index: 10;
+  }
+</style>

@@ -2,7 +2,13 @@
 
 All notable milestone commits are documented chronologically.
 
-## Stage E — Astro Foundation & Design System *(Current — pending push)*
+## Stage F — Portfolio Content & Semantic Sections *(Current — pending push)*
+- Added typed verified data modules (`src/data/profile.ts`, `src/data/projects.ts`, `src/data/capabilities.ts`) with strict exclusion of unconfirmed/institutional emails and zero fabricated metrics.
+- Implemented UI primitives (`Badge`, `SectionHeading`, `ProjectCard`), layout (`Header`, `Footer`), `MasterCar.astro` wrapper (importing `src/assets/master-car.svg?raw` with zero duplication), and all 7 semantic portfolio sections with `data-road-anchor` attributes.
+- Assembled full static portfolio in `src/pages/index.astro` (`dist/index.html` `39,330 B`, `CSS` `14,590 B`, `0 B` client JS).
+- Added `tests/unit/dataSchema.test.mjs` (`11/11` total unit tests `PASS`).
+
+## Stage E — `cb5bedb` (`feat(site): establish Astro foundation and design system`)
 - Established root Astro `7.5.8` static application with strict TypeScript (`astro/tsconfigs/strict`).
 - Added minimal dependencies only (`astro`, `@astrojs/check`, `typescript`).
 - Implemented pure monochrome Light Editorial design tokens (`#F8F8F6` ground, `#FFFFFF` surface, `#111111` ink) in `src/styles/tokens.css`, `src/styles/base.css`, and `src/styles/layout.css`.

@@ -1,0 +1,26 @@
+---
+interface Props {
+  sector: string;
+  title: string;
+  description?: string;
+}
+
+const { sector, title, description } = Astro.props;
+---
+
+<div class="section-heading stack-sm">
+  <p class="meta-label">Sector {sector}</p>
+  <h2>{title}</h2>
+  {description && <p class="section-desc">{description}</p>}
+</div>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--space-8);
+  }
+
+  .section-desc {
+    max-width: var(--measure-reading);
+    color: var(--ink-secondary);
+  }
+</style>

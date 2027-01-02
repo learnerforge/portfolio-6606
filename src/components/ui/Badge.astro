@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span class="badge">{label}</span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-canvas);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

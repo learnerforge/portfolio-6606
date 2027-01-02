@@ -3,8 +3,8 @@
 > **Snapshot Verified:** 2027-01-02  
 > **Repository:** <https://github.com/learnerforge/portfolio-6606> (`PUBLIC`)  
 > **Branch:** `main` (tracking `origin/main`, synchronized `0` ahead / `0` behind)  
-> **Verified HEAD Commit:** `af6ae393fad56b06eb3c6dd90323fda00ff36dd9`  
-> **Authoritative Stage:** **Stages A, B, C, D, D.1 & E COMPLETE — Ready for Stage F (Portfolio Content)**
+> **Verified HEAD Commit:** `cb5bedbc8ed69e10ffca1f3a6b885b199e6373fe`  
+> **Authoritative Stage:** **Stages A–F COMPLETE — Ready for Stage G (GSAP Animation Integration)**
 
 ---
 
@@ -17,8 +17,9 @@
 | Stage C — Master SVG (`src/assets/master-car.svg`, `public/favicon.svg`) | **COMPLETE** (`b52a0ed`) — XML valid, 9/9 groups, `5,383 B` raw / `1,666 B` gzipped |
 | Stage D — Road architecture (`roadGeometry.ts`, `MasterRoad.astro`) | **COMPLETE** (`369f9ca`) — single `M` path, 8/8 unit tests `PASS`, 5-viewport Edge render verified |
 | Stage D.1 — Bézier C1 continuity correction | **COMPLETE** (`af6ae39`) — shared per-anchor handle magnitude `min(prevSpan, nextSpan) * curveTension`, exact derivative equality tests `PASS` |
-| Stage E — Website foundation (root Astro `7.5.8` + monochrome tokens) | **COMPLETE** — `stale-spectrum/` removed cleanly, `astro check` (`0/0/0`), `typecheck`, `build` (`6.27 KB`, `0` JS), `test:unit` (`8/8 PASS`), WCAG contrast audit `PASS` |
-| Stage F — Portfolio content and sections | Next approved stage (not started) |
+| Stage E — Website foundation (root Astro `7.5.8` + monochrome tokens) | **COMPLETE** (`cb5bedb`) — `stale-spectrum/` removed cleanly, `astro check` (`0/0/0`), `build` (`6.27 KB`, `0` JS), contrast `PASS` |
+| Stage F — Portfolio content & semantic sections | **COMPLETE** — typed verified data layer, 7 sections, `MasterCar` + `MasterRoad` integrated, `11/11` unit tests `PASS`, `0` B client JS |
+| Stage G — GSAP animation integration | Next approved stage (not started) |
 
 ---
 
@@ -26,6 +27,7 @@
 
 | Short SHA | Full SHA / Note | Commit Message | Content |
 | --- | --- | --- | --- |
+| `cb5bedb` | `cb5bedbc8ed69e10ffca1f3a6b885b199e6373fe` (HEAD prior to Stage F) | `feat(site): establish Astro foundation and design system` | Root Astro 7, monochrome CSS, MIT `LICENSE`, `stale-spectrum/` removed |
 | `af6ae39` | `af6ae393fad56b06eb3c6dd90323fda00ff36dd9` (HEAD prior to Stage E) | `fix(road): guarantee C1 bezier continuity` | Shared handles + exact C1 derivative equality tests |
 | `369f9ca` | `369f9ca998ba2d4aabceb8ba355d3b4f92501747` (HEAD prior to D.1) | `feat(road): implement continuous responsive road geometry` | `roadGeometry.ts`, `MasterRoad.astro`, unit tests, docs |
 | `b52a0ed` | `b52a0ed2d56692957b9507a7685c385901bd0e2e` | `feat(assets): add modular master vintage racing car SVG` | `master-car.svg` (9 groups), `favicon.svg`, updated register & tracker |

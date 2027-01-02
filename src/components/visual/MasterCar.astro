@@ -1,0 +1,24 @@
+---
+import masterCarRaw from '../../assets/master-car.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`master-car-frame ${className}`.trim()} aria-hidden="true" set:html={masterCarRaw} />
+
+<style>
+  .master-car-frame {
+    pointer-events: none;
+    line-height: 0;
+  }
+
+  .master-car-frame :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

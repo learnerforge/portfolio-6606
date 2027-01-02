@@ -1,0 +1,35 @@
+---
+import { LAB_BUILDS } from '../../data/projects';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+---
+
+<section id="lab-builds" class="section-band" data-road-anchor="lab-builds">
+  <div class="container">
+    <SectionHeading
+      sector="03"
+      title="Lab Builds & Foundations"
+      description="Focused experiments across real-time networking, native C++ systems, UI verification, and mathematical foundations."
+    />
+
+    <div class="lab-grid">
+      {LAB_BUILDS.map((project) => (
+        <ProjectCard project={project} compact />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .lab-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

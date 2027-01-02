@@ -1,0 +1,86 @@
+---
+import { PROFILE } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="about" class="section-band" data-road-anchor="about">
+  <div class="container">
+    <SectionHeading sector="01" title="Approach & Principles" />
+
+    <div class="about-grid">
+      <div class="stack">
+        <p class="lead">{PROFILE.approach}</p>
+        <p>{PROFILE.education}</p>
+
+        <div class="focus-block stack-sm">
+          <p class="meta-label">Current Focus</p>
+          <ul class="focus-list">
+            {PROFILE.focus.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <ol class="principles-list">
+        {PROFILE.principles.map((p) => (
+          <li class="principle-item">
+            <span class="meta-label">{p.index}</span>
+            <div class="stack-sm">
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 900px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    color: var(--ink-primary);
+  }
+
+  .focus-block {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--rule-subtle);
+  }
+
+  .focus-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--ink-secondary);
+  }
+
+  .principles-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-subtle);
+  }
+
+  .principle-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--rule-subtle);
+    align-items: start;
+  }
+</style>

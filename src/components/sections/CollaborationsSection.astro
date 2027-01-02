@@ -1,0 +1,42 @@
+---
+import { COLLABORATIVE_FORKS } from '../../data/projects';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+---
+
+<section id="collaborations" class="section-band" data-road-anchor="collaborations">
+  <div class="container">
+    <SectionHeading
+      sector="04"
+      title="Collaborative & Forked Repositories"
+      description="Upstream projects containing verified contributions from learnerforge. Upstream authors are credited directly and commit counts reflect the public GitHub API snapshot."
+    />
+
+    <div class="collab-lane">
+      <div class="collab-grid">
+        {COLLABORATIVE_FORKS.map((project) => (
+          <ProjectCard project={project} compact />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .collab-lane {
+    border-left: 2px solid var(--rule-strong);
+    padding-left: clamp(1rem, 3vw, 2rem);
+  }
+
+  .collab-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .collab-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

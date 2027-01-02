@@ -1,0 +1,76 @@
+---
+import { PROFILE } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="contact" class="section-band contact-section" data-road-anchor="contact">
+  <div class="container">
+    <hr class="finish-bar" aria-hidden="true" />
+
+    <SectionHeading
+      sector="06"
+      title="Finish Line & Links"
+      description="Explore public repositories, commit history, and verified profile channels below."
+    />
+
+    <ul class="contact-list">
+      {PROFILE.links.map((link) => (
+        <li class="contact-item">
+          <div>
+            <h3>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label} &nearr;
+              </a>
+            </h3>
+            <p>{link.note}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+  }
+
+  .finish-bar {
+    border: 0;
+    height: 4px;
+    margin: 0 0 var(--space-12);
+    background-image: linear-gradient(
+      to right,
+      var(--ink-primary) 50%,
+      transparent 50%
+    );
+    background-size: 16px 4px;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .contact-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .contact-item {
+    padding: var(--space-6);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-xs);
+  }
+
+  .contact-item p {
+    margin-top: var(--space-2);
+    font-size: 0.9375rem;
+  }
+</style>

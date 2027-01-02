@@ -82,6 +82,7 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
+    opacity: 0.45;
   }
 
   .master-road-svg {
@@ -104,8 +105,8 @@ const road = buildRoadGeometry({ viewportWidth, totalHeight, anchors });
   }
 
   .road-marker-bar {
-    stroke: var(--rule-strong, #1f1f1f);
-    stroke-width: 1.75;
+    stroke: var(--rule-subtle, #d8d8d4);
+    stroke-width: 1.5;
     stroke-linecap: square;
   }
 
