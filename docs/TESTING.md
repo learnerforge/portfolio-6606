@@ -4,6 +4,8 @@
 
 ---
 
+> **Current regression status (2027-01-02):** The latest observed code-changing CI run for commit `856802e` passed Astro/TypeScript checks, standalone typecheck, unit tests and production build, but **failed Playwright E2E / axe-core**: 8 tests failed and 1 passed. Five viewport tests failed because `#master-car` was absent; car-scroll and reduced-motion checks also failed; axe-core reported serious contrast violations in the About principles section. The prior Stage H pass is historical and does not describe the current source state. Documentation-only runs 9 and 10 were cancelled by later pushes; run 11 was pending when this note was added. Re-check the latest run before release.
+
 ## 1. Automated Test Commands
 
 ```bash
