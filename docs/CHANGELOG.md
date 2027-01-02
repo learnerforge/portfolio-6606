@@ -1,0 +1,36 @@
+# Changelog — `portfolio-6606`
+
+All notable milestone commits are documented chronologically.
+
+## Stage E — Astro Foundation & Design System *(Current — pending push)*
+- Established root Astro `7.5.8` static application with strict TypeScript (`astro/tsconfigs/strict`).
+- Added minimal dependencies only (`astro`, `@astrojs/check`, `typescript`).
+- Implemented pure monochrome Light Editorial design tokens (`#F8F8F6` ground, `#FFFFFF` surface, `#111111` ink) in `src/styles/tokens.css`, `src/styles/base.css`, and `src/styles/layout.css`.
+- Created `src/layouts/BaseLayout.astro` and minimal temporary foundation `src/pages/index.astro` (zero fabricated content, zero GSAP/React).
+- Performed clean forward removal of legacy `stale-spectrum/` starter directory (`git rm -r stale-spectrum/`).
+- Added standard MIT `LICENSE`.
+- Preserved `src/assets/master-car.svg`, `public/favicon.svg`, `src/motion/roadGeometry.ts`, `src/components/visual/MasterRoad.astro`, and `tests/unit/roadGeometry.test.mjs`.
+
+## Stage D.1 — `af6ae39` (`fix(road): guarantee C1 bezier continuity`)
+- Updated `src/motion/roadGeometry.ts` to compute shared per-anchor vertical Bézier handles ensuring exact mathematical C1 continuity (`B'_{i-1}(1) = B'_i(0)`).
+- Added derivative equality (`ε = 1e-6`) and zero-overshoot assertions to `tests/unit/roadGeometry.test.mjs`.
+
+## Stage D — `369f9ca` (`feat(road): implement continuous responsive road geometry`)
+- Implemented pure TypeScript `src/motion/roadGeometry.ts`, `src/components/visual/MasterRoad.astro`, and `tests/unit/roadGeometry.test.mjs`.
+
+## Stage C — `b52a0ed` (`feat(assets): add modular master vintage racing car SVG`)
+- Hand-authored 9-group `src/assets/master-car.svg` (`viewBox="0 0 400 140"`, `5,383 B` raw / `1,666 B` gzip) and `public/favicon.svg` (`483 B`).
+
+## Stage B — `8953eee` (`docs(assets): finalize canonical car geometry and Stage B`)
+- Reconciled exact uniform pixel-to-SVG geometry from `reference-media/master-car-ref-01.jpg` across all design specs.
+
+## Stage A — `b6e1043` (`docs(handbook): complete Stage A documentation and user handbook`)
+- Created the 6-file `user/` operational handbook, reconciled all docs, and established Stages A–I in `docs/PHASE_TRACKER.md`.
+
+## Earlier Commits
+- `b368ffd` — `docs(assets): evaluate canonical master car reference`
+- `1e1f068` — Phase 02 concept directions & Google Flow prompt
+- `905f45e` — `docs(research): complete starter and visual research`
+- `cf17586` — Structured `docs/` specs, tech evaluation, profile research
+- `69c963f` — Initial docs + legacy `stale-spectrum/` starter
+- `4c4818c` — Initial commit

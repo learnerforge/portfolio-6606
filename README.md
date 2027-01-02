@@ -2,8 +2,20 @@
 
 Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`): classic vintage endurance racing automobile + minimal monochrome continuous line-art + one transforming racing road spanning opening scene to contact finish.
 
-> **Authoritative Status:** **Stage A & Stage B COMPLETE — Advancing to Stage C (Master SVG)**  
-> **Latest Committed HEAD:** `b6e1043` (`docs(handbook): complete Stage A documentation and user handbook`)
+> **Authoritative Status:** **Stages A–E COMPLETE** — Root Astro `7.5.8` static foundation & monochrome design system live locally (`npm run check`, `npm run typecheck`, `npm run build`, `npm run test:unit` all `PASS`). Portfolio sections queued for **Stage F**.  
+> **Prior HEAD:** `af6ae39` (`fix(road): guarantee C1 bezier continuity`)
+
+## Local Development
+
+```bash
+npm install
+npm run dev        # local dev server
+npm run check      # astro check + tsc --noEmit
+npm run typecheck  # tsc --noEmit
+npm run test:unit  # node:test road geometry suite
+npm run build      # static production build into dist/
+npm run preview    # preview dist/ locally
+```
 
 ## Start Here — Operational Handbook (`user/`)
 
@@ -32,8 +44,8 @@ Premium developer portfolio for **Ganesh Bakkera** (`learnerforge`): classic vin
 
 ## Repository Notice
 
-- Pre-existing `stale-spectrum/` (Astro `^7.5.8` starter committed in `69c963f`) remains untouched pending Stage E forward removal (`PD-11`).
-- Local `reference-media/master-car-ref-01.jpg` is gitignored and **not** tracked on GitHub (never bundled into production).
+- Legacy `stale-spectrum/` starter directory removed cleanly in Stage E (`git rm -r stale-spectrum/`).
+- Local `reference-media/master-car-ref-01.jpg` is gitignored and **not** tracked on GitHub (never bundled into `dist/`).
 
 ## Links
 

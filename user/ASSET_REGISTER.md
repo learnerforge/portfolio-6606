@@ -14,10 +14,7 @@
 | `ICON-FAV-01` | `public/favicon.svg` | Browser tab monochrome wheel mark | Hand-authored SVG | `viewBox="0 0 32 32"`, `483` B raw / `254` B gzipped | **Yes** (Stage C) | **Production** | Original vector motif derived from master wheel | Browser tab favicon |
 | `REF-CAR-01` | `reference-media/master-car-ref-01.jpg` | Generated reference image | JPEG (`image/jpeg`) | `1344 × 756` (`16:9`), `249,998` B | **No** (gitignored) | **Reference-only** (never bundled) | Generated 2027-01-01 via built-in `image-generator` (Nano Banana) using [`MASTER_CAR_GENERATION_PROMPT.md`](../docs/design/MASTER_CAR_GENERATION_PROMPT.md); scored `28.5/30` in [`CAR_REFERENCE_EVALUATION.md`](../docs/design/CAR_REFERENCE_EVALUATION.md) | Proportional guide (immutable) |
 | `REF-LOG-01` | `reference-media/provenance.md` | Local provenance note | Markdown | Local file | **No** (gitignored) | **Reference-only** | Local session log | Records `REF-CAR-01` source & PIL measurements |
-| `LEGACY-01` | `stale-spectrum/public/favicon.svg` | Starter icon | SVG | `749` B | Yes (`69c963f`) | **Legacy / Discard** | Stock Astro starter | Do not reuse; remove with `stale-spectrum/` in Stage E |
-| `LEGACY-02` | `stale-spectrum/public/favicon.ico` | Starter icon | ICO | `655` B | Yes (`69c963f`) | **Legacy / Discard** | Stock Astro starter | Do not reuse; remove with `stale-spectrum/` in Stage E |
-| `LEGACY-03` | `stale-spectrum/src/assets/astro.svg` | Starter graphic | SVG | `2,914` B | Yes (`69c963f`) | **Legacy / Discard** | Stock Astro starter | Do not reuse; remove with `stale-spectrum/` in Stage E |
-| `LEGACY-04` | `stale-spectrum/src/assets/background.svg` | Starter graphic | SVG | `1,454` B | Yes (`69c963f`) | **Legacy / Discard** | Stock Astro starter | Do not reuse; remove with `stale-spectrum/` in Stage E |
+| `LEGACY-01`–`04` | `stale-spectrum/` starter assets (`favicon.svg`, `favicon.ico`, `astro.svg`, `background.svg`) | Starter assets | SVG / ICO | Removed | **No** (removed in Stage E) | **Removed** | Legacy Astro starter | Forward-removed via `git rm -r stale-spectrum/` |
 
 ### Assets Confirmed NOT Present
 - **Videos (`.mp4`, `.mov`, `.webm`):** None on disk or tracked.
