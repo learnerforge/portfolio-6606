@@ -13,7 +13,8 @@
     "astro": "astro",
     "typecheck": "tsc --noEmit",
     "check": "astro check && tsc --noEmit",
-    "test:unit": "node --test tests/unit/roadGeometry.test.mjs tests/unit/dataSchema.test.mjs tests/unit/carStates.test.mjs"
+    "test:unit": "node --test tests/unit/roadGeometry.test.mjs tests/unit/dataSchema.test.mjs tests/unit/carStates.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "astro": "^7.5.8",
@@ -21,6 +22,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "typescript": "^6.0.3"
   }
 }

@@ -2,7 +2,12 @@
 
 All notable milestone commits are documented chronologically.
 
-## Stage G — GSAP Animation Integration *(Current — pending push)*
+## Stage H — Responsive & Accessibility QA *(Current — pending push)*
+- Added `@playwright/test` and `@axe-core/playwright` devDependencies (running against installed Microsoft Edge channel).
+- Added `playwright.config.mjs`, `tests/e2e/portfolio.spec.mjs`, and `docs/TESTING.md`.
+- Verified **9/9 PASS** (`15.9s`): zero overflow on 5 viewports (`1440×900`, `1280×720`, `768×1024`, `390×844`, `844×390`), live single-`M` road, 9/9 car groups, zero console/page errors, bidirectional scroll & wheel rotation, `prefers-reduced-motion: reduce`, zero critical/serious axe violations, and safe anchor/external links.
+
+## Stage G — `b8e9c78` (`feat(animation): integrate GSAP scroll and car state machine`)
 - Installed `gsap@^3.15.1` (standard no-charge license; includes `ScrollTrigger` and `MotionPathPlugin`).
 - Added `src/motion/carStates.ts` (all 10 car states + arc-length wheel angle formula), `src/motion/reducedMotion.ts`, and `src/motion/timeline.ts` (DOM-anchored C1 road sync, bidirectional scrub, one-shot ignition, `MotionPathPlugin` `#road-pacer` marker, `gsap.matchMedia()`).
 - Wired `initPortfolioMotion()` into `src/pages/index.astro`.
