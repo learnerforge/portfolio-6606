@@ -17,16 +17,21 @@ export function initScrollExperience(): () => void {
   const root = document.documentElement;
 
   const darkBackdrop = document.getElementById('scroll-dark-bg');
+  const topProgressBar = document.getElementById('scroll-progress-bar');
   const hero = document.getElementById('hero');
   const bgLayer = document.querySelector<HTMLElement>('.master-road-layer');
   const fgLayer = document.querySelector<HTMLElement>('.hero-visual');
   const pinRunway = document.getElementById('about-pin-runway');
   const pinProgressBar = document.getElementById('about-pin-progress');
   const principleItems = Array.from(document.querySelectorAll<HTMLElement>('.principle-item'));
+  const revealTargets = Array.from(
+    document.querySelectorAll<HTMLElement>('.reveal-on-scroll, .project-card, .cap-card, .contact-item')
+  );
 
   if (prefersReduced) {
     root.classList.remove('scroll-dark-active');
     if (darkBackdrop) darkBackdrop.style.opacity = '0';
+    if (topProgressBar) topProgressBar.style.transform = 'scaleX(0)';
     if (bgLayer) bgLayer.style.transform = '';
     if (fgLayer) fgLayer.style.transform = '';
     if (pinProgressBar) pinProgressBar.style.transform = 'scaleX(1)';
@@ -34,8 +39,23 @@ export function initScrollExperience(): () => void {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
+    revealTargets.forEach((el) => el.classList.add('is-revealed'));
     return () => {};
   }
+
+  // Reveal cards/rows gracefully as they enter the viewport
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+  );
+  revealTargets.forEach((el) => revealObserver.observe(el));
 
   let rafId = 0;
   let dirty = true;
@@ -51,6 +71,10 @@ export function initScrollExperience(): () => void {
     dirty = false;
 
     const vh = Math.max(window.innerHeight || 900, 1);
+    const maxDocScroll = Math.max(document.documentElement.scrollHeight - vh, 1);
+    if (topProgressBar) {
+      topProgressBar.style.transform = `scaleX(${clamp(y / maxDocScroll).toFixed(4)})`;
+    }
 
     // 1. Dark -> Light transition driven strictly by hero exit scroll progress.
     // Smooth dark fade (1.0 -> 0.65) and smooth light settle (0.35 -> 0.0) with a
@@ -125,6 +149,7 @@ export function initScrollExperience(): () => void {
 
   return () => {
     cancelAnimationFrame(rafId);
+    revealObserver.disconnect();
     window.removeEventListener('scroll', onScrollOrResize);
     window.removeEventListener('resize', onScrollOrResize);
     root.classList.remove('scroll-dark-active');

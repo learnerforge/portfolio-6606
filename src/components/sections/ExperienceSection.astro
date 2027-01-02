@@ -1,0 +1,151 @@
+---
+import { EXPERIENCE, ACTIVITIES } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Badge from '../ui/Badge.astro';
+---
+
+<section id="experience" class="section-band" data-road-anchor="experience">
+  <div class="container">
+    <SectionHeading
+      sector="01B"
+      title="Experience & Verified Activity"
+      description="Internships, completed programs, hackathons, and upcoming technical training supported by primary-source documentation."
+    />
+
+    <div class="site-grid exp-grid">
+      <div class="exp-primary">
+        {EXPERIENCE.map((item) => (
+          <article class="experience-item reveal-on-scroll">
+            <div class="exp-top">
+              <p class="meta-label">{item.period}</p>
+              <Badge label={item.status} />
+            </div>
+            <h3>{item.role}</h3>
+            <p class="exp-org">
+              {item.organization} &middot; {item.mode}
+            </p>
+            <p>{item.summary}</p>
+          </article>
+        ))}
+      </div>
+
+      <ol class="activity-list" aria-label="Verified programs and events">
+        {ACTIVITIES.map((act) => (
+          <li class="activity-row reveal-on-scroll">
+            <span class="meta-label activity-date">{act.date}</span>
+            <div class="activity-body">
+              <div class="activity-head">
+                <h4>{act.title}</h4>
+                <Badge label={act.status} />
+              </div>
+              <p>{act.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-grid {
+    row-gap: var(--space-48px);
+  }
+
+  .exp-primary,
+  .activity-list {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .exp-primary {
+      grid-column: 1 / 5;
+    }
+
+    .activity-list {
+      grid-column: 5 / -1;
+    }
+  }
+
+  .experience-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16px);
+    padding: var(--space-24px);
+    border: 1px solid var(--rule-subtle);
+    border-radius: var(--radius-xs);
+    transition: border-color var(--motion-fast) var(--motion-ease);
+  }
+
+  .experience-item:hover {
+    border-color: var(--ink-secondary);
+  }
+
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8px);
+  }
+
+  .exp-org {
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+
+  .activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-subtle);
+  }
+
+  .activity-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8px) var(--space-24px);
+    padding-block: var(--space-24px);
+    border-bottom: 1px solid var(--rule-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .activity-row {
+      grid-template-columns: 140px 1fr;
+      align-items: start;
+    }
+  }
+
+  .activity-date {
+    padding-top: 2px;
+  }
+
+  .activity-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4px);
+  }
+
+  .activity-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-8px);
+  }
+
+  .activity-head h4 {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    color: var(--ink-primary);
+    max-width: var(--measure-reading);
+  }
+
+  .activity-body p {
+    font-size: var(--text-body);
+  }
+</style>

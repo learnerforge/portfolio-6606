@@ -114,8 +114,22 @@ export function initHeroCar3d({ container, modelUrl, fallbackEl }: HeroCarOption
 
   const loader = new GLTFLoader();
   let modelRoot: THREE.Object3D | null = null;
+  const caliperMaterials: THREE.MeshStandardMaterial[] = [];
   let running = true;
   let rafId = 0;
+
+  const getActiveAccentHex = (): string => {
+    const val = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    return val || '#9E1B1B';
+  };
+
+  const onPaletteChange = (event: Event) => {
+    const detail = (event as CustomEvent<{ hex?: string }>).detail;
+    const hex = detail?.hex || getActiveAccentHex();
+    caliperMaterials.forEach((mat) => mat.color.set(hex));
+    if (!running) renderer.render(scene, camera);
+  };
+  window.addEventListener('palette-change', onPaletteChange);
 
   loader.load(
     modelUrl,
@@ -157,12 +171,13 @@ export function initHeroCar3d({ container, modelUrl, fallbackEl }: HeroCarOption
               });
             }
 
-            // 2. Brake calipers -> Signature Anodized Racing Crimson (#9E1B1B)
+            // 2. Brake calipers -> Live-synced anodized accent color
             if (name === 'Caliper_Color') {
-              m.color.set('#9E1B1B');
+              m.color.set(getActiveAccentHex());
               m.metalness = 0.56;
               m.roughness = 0.26;
               m.envMapIntensity = 1.15;
+              caliperMaterials.push(m);
               return m;
             }
 
@@ -334,6 +349,7 @@ export function initHeroCar3d({ container, modelUrl, fallbackEl }: HeroCarOption
     io.disconnect();
     controls.removeEventListener('start', onUserStart);
     controls.dispose();
+    window.removeEventListener('palette-change', onPaletteChange);
     window.removeEventListener('resize', onResize);
     if (modelRoot) scene.remove(modelRoot);
     ground.geometry.dispose();

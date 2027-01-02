@@ -13,8 +13,9 @@
 :root {
   color-scheme: light;
 
-  /* One accent color — deep vintage racing crimson */
+  /* One accent color — deep vintage racing crimson (default palette) */
   --accent: #9E1B1B;
+  --accent-on-dark: #F2B5B5;
   --accent-contrast: #F7F5F4;
 
   /* Four accent-tinted neutrals (one bg, one text, one softer text, one line) */
@@ -120,4 +121,35 @@
     --grid-margin: 20px;
     --section-py: var(--space-48px);
   }
+}
+
+/* Selectable motorsport palettes (all verified WCAG AA/AAA >= 6.3:1) */
+:root[data-palette='brg'] {
+  --accent: #14533C;
+  --accent-on-dark: #9FD9BE;
+  --accent-contrast: #F4F7F5;
+  --bg-canvas: #F4F7F5;
+  --ink-primary: #171C19;
+  --ink-secondary: #47544D;
+  --rule-subtle: #CDD6D0;
+}
+
+:root[data-palette='cobalt'] {
+  --accent: #1D4E89;
+  --accent-on-dark: #A9CCF5;
+  --accent-contrast: #F4F6F9;
+  --bg-canvas: #F4F6F9;
+  --ink-primary: #16191F;
+  --ink-secondary: #495261;
+  --rule-subtle: #CED4DC;
+}
+
+:root[data-palette='amber'] {
+  --accent: #8A4B08;
+  --accent-on-dark: #F4CE9F;
+  --accent-contrast: #F8F6F2;
+  --bg-canvas: #F8F6F2;
+  --ink-primary: #1E1A16;
+  --ink-secondary: #5A5044;
+  --rule-subtle: #D9D2C8;
 }

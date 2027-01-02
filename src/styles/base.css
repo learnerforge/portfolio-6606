@@ -26,6 +26,43 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-body);
   overflow-x: clip;
+  transition:
+    background-color var(--motion-press-return) var(--motion-ease),
+    color var(--motion-press-return) var(--motion-ease);
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 120;
+  pointer-events: none;
+}
+
+/* Subtle WCAG-safe scroll reveal (never invisible at rest) */
+.reveal-on-scroll,
+.project-card,
+.cap-card,
+.contact-item {
+  opacity: 0.88;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 420ms var(--motion-ease),
+    transform 420ms var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+
+.reveal-on-scroll.is-revealed,
+.project-card.is-revealed,
+.cap-card.is-revealed,
+.contact-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 h1,

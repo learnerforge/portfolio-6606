@@ -31,8 +31,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="twitter:card" content="summary" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('portfolio-palette');
+        if (saved && ['crimson', 'brg', 'cobalt', 'amber'].includes(saved)) {
+          document.documentElement.dataset.palette = saved;
+        }
+      } catch {}
+    </script>
   </head>
   <body>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="page-shell">
       <slot />

@@ -1,0 +1,80 @@
+---
+const palettes = [
+  { id: 'crimson', label: 'Vintage Crimson', swatch: '#9E1B1B' },
+  { id: 'brg', label: 'British Racing Green', swatch: '#14533C' },
+  { id: 'cobalt', label: 'Cobalt Blue', swatch: '#1D4E89' },
+  { id: 'amber', label: 'Amber Brass', swatch: '#8A4B08' },
+];
+---
+
+<div class="palette-picker" role="group" aria-label="Color palette">
+  {palettes.map((p) => (
+    <button
+      type="button"
+      class="palette-swatch"
+      data-palette-btn={p.id}
+      data-swatch-hex={p.swatch}
+      aria-label={`Use ${p.label} palette`}
+      title={p.label}
+      aria-pressed={p.id === 'crimson' ? 'true' : 'false'}
+      style={`--swatch: ${p.swatch}`}
+    />
+  ))}
+</div>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-palette-btn]'));
+  const applyPalette = (id: string, hex: string) => {
+    document.documentElement.dataset.palette = id;
+    try {
+      localStorage.setItem('portfolio-palette', id);
+    } catch {}
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.paletteBtn === id));
+    });
+    window.dispatchEvent(new CustomEvent('palette-change', { detail: { id, hex } }));
+  };
+
+  // Sync pressed state with any palette restored in <head>
+  const initial = document.documentElement.dataset.palette || 'crimson';
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.paletteBtn === initial));
+    btn.addEventListener('click', () => {
+      applyPalette(btn.dataset.paletteBtn || 'crimson', btn.dataset.swatchHex || '#9E1B1B');
+    });
+  });
+</script>
+
+<style>
+  .palette-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8px);
+  }
+
+  .palette-swatch {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--rule-subtle);
+    background-color: var(--swatch);
+    cursor: pointer;
+    transition:
+      transform var(--motion-fast) var(--motion-ease),
+      box-shadow var(--motion-fast) var(--motion-ease);
+  }
+
+  .palette-swatch:hover {
+    transform: scale(1.2);
+  }
+
+  .palette-swatch[aria-pressed='true'] {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+
+  :global(html.scroll-dark-active) .palette-swatch[aria-pressed='true'] {
+    outline-color: var(--bg-canvas);
+  }
+</style>

@@ -1,11 +1,12 @@
 ---
 import { PROFILE } from '../../data/profile';
+import PalettePicker from '../ui/PalettePicker.astro';
 
 const navItems = [
   { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
   { href: '#featured-work', label: 'Work' },
   { href: '#lab-builds', label: 'Lab' },
-  { href: '#collaborations', label: 'Collabs' },
   { href: '#capabilities', label: 'Stack' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -27,6 +28,7 @@ const navItems = [
           </li>
         ))}
       </ul>
+      <PalettePicker />
     </nav>
   </div>
 </header>
@@ -62,16 +64,21 @@ const navItems = [
 
   .header-nav {
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8px) var(--space-24px);
   }
 
   @media (min-width: 768px) {
     .brand {
-      grid-column: 1 / 5;
+      grid-column: 1 / 4;
     }
 
     .header-nav {
-      grid-column: 5 / -1;
-      justify-self: end;
+      grid-column: 4 / -1;
+      justify-content: flex-end;
     }
   }
 
