@@ -1,72 +1,56 @@
-# Phase Tracker — portfolio-6606
+# Phase Tracker — `portfolio-6606`
 
-> **Governance:** Every phase requires explicit user approval before committing and before starting the next phase ([`AGENTS.md`](../AGENTS.md) §14).  
-> **Current Branch:** `main` (`origin/main`)  
-> **Observed HEAD:** `1e1f068599629203dea07f9b39e0e9103be305a9` (Phase 02 prep docs synced on `origin/main`; `905f45e` holds Phase 01A)
-
----
-
-## 1. Master Phase Schedule
-
-| Phase | Title | Dependencies | Key Deliverables | Acceptance Criteria | Approval Status | Commit / CI |
-| --- | --- | --- | --- | --- | --- | --- |
-| **00** | Project Initialization, Research & Blueprint | Repository verification | `AGENTS.md`, `README.md`, `.gitignore`, `docs/developer-profile/*`, `docs/TECH_STACK.md`, `docs/architecture/*`, `docs/design/*`, `docs/animation/*`, `docs/PHASE_TRACKER.md` | All factual claims have source URLs; no fabricated details; 11 technologies evaluated; complete visual/road/motion specs documented; zero website code built; all relative links & secret checks pass | **COMPLETE** | `cf17586` (on `origin/main`); CI: N/A |
-| **01A** | Existing Starter Audit & Visual Foundation Research | Phase 00 | `docs/research/STARTER_AUDIT.md`, `docs/research/VISUAL_REFERENCE_RESEARCH.md`, `docs/design/MASTER_CAR_SPECIFICATION.md` | `stale-spectrum/` audited read-only; Options A/B/C compared; visual references linked; master car side-profile & SVG rig spec locked; zero assets generated or files moved | **COMPLETE** | `905f45e` (on `origin/main`) |
-| **01B** | Toolchain Scaffold & Design Tokens | Confirmation on missing `user/` folder | Root Astro 7 + strict TS config, forward removal of `stale-spectrum/`, `src/styles/tokens.css`, `base.css`, `layout.css`, `LICENSE`, `docs/CHANGELOG.md` | Clean root `astro check` + `tsc --noEmit` + `astro build`; zero unused deps; verified token contrast ratios | `READY FOR APPROVAL` | — |
-| **02** | Master Vintage Racing Car Design & Reference Prep | Phase 01A complete | `docs/design/CAR_CONCEPT_DIRECTIONS.md`, `docs/design/MASTER_CAR_GENERATION_PROMPT.md`, `docs/design/CAR_REFERENCE_EVALUATION.md`, gitignored `reference-media/master-car-ref-01.jpg` | Reference evaluated (`7/7` Hard Gates `PASS`, `28.5/30`); exact geometry normalized for 9-group manual SVG reconstruction | **REFERENCE ACCEPTED — SVG RECONSTRUCTION READY** | `1e1f068` (prep docs); evaluation update uncommitted |
-| **03** | Continuous Road System Geometry & Prototype | Phase 02 approval | `roadGeometry.ts` DOM-anchored path generator, `MasterRoad.astro`, unit tests for continuity invariants | Single continuous `<path>` (one `M` command); strictly monotonic Y anchors; finite bounds; adapts cleanly across desktop/tablet/mobile | `NOT STARTED` | — |
-| **04** | Editorial Portfolio Sections & Verified Content Wiring | Phase 03 approval + owner confirmation on open profile items | Typed `src/data/*.ts`, `BaseLayout`, `Header`, `Footer`, all 7 semantic sections & UI primitives | Zero `UNKNOWN` claims; every project links to verified GitHub URL; forks honestly attributed; full keyboard readability without JS | `NOT STARTED` | — |
-| **05** | GSAP ScrollTrigger & Car State Machine Integration | Phase 04 approval | `carStates.ts`, `timeline.ts`, `reducedMotion.ts`, bidirectional scrub + wheel arc-length coupling + 10 car states | All 10 states implemented per `MOTION_SPECIFICATIONS.md`; smooth forward & reverse scroll; zero scroll hijacking; calm static `prefers-reduced-motion`; zero idle loops | `NOT STARTED` | — |
-| **06** | Responsive, Accessibility, Link & Visual QA | Phase 05 approval | `docs/TESTING.md`, Playwright E2E suite, `@axe-core/playwright`, link checker | PASS across 5 viewports (Desktop, Laptop, Tablet, Mobile Portrait, Mobile Landscape); zero horizontal overflow; zero text behind SVG; zero critical a11y violations; all links validated | `NOT STARTED` | — |
-| **07** | Performance Audit, CI Workflow & Static Deployment | Phase 06 approval + hosting choice (GitHub Pages vs Vercel) | `.github/workflows/ci.yml`, Lighthouse audit results, final `CHANGELOG.md`, deployment verification | Production build green in CI; measured LCP/CLS/INP & JS transfer size recorded; live deployed URL verified; docs synced with implementation | `NOT STARTED` | — |
+> **Governance:** Every stage requires explicit owner approval before committing and advancing ([`AGENTS.md`](../AGENTS.md) §14; [`../user/EXECUTION_AND_ACCEPTANCE.md`](../user/EXECUTION_AND_ACCEPTANCE.md)).  
+> **Branch:** `main` (tracking `origin/main`)  
+> **Verified HEAD:** `b368ffddedf9601c22c4656a07a43dc8332bee76`  
+> **Current Stage:** **Stage A — Documentation Completion (`IN REVIEW — Uncommitted`)** · Website implementation is **NOT** approved.
 
 ---
 
-## 2. Phase 00 — Detailed Checklist
+## 1. Stage Dependency Diagram
 
-### Completed Work (Current Working Tree)
-- [x] `AGENTS.md` read completely and verified intact.
-- [x] Git remote, current branch, ownership, GitHub connectivity, `ADMIN` permission, and Git status verified (including detection of external commit `69c963f`).
-- [x] Developer profile research created with source URLs:
-  - [`docs/developer-profile/PROFILE.md`](developer-profile/PROFILE.md)
-  - [`docs/developer-profile/PROJECT_INVENTORY.md`](developer-profile/PROJECT_INVENTORY.md)
-  - [`docs/developer-profile/TECHNICAL_EVIDENCE.md`](developer-profile/TECHNICAL_EVIDENCE.md)
-- [x] Technology evaluation updated for all 11 requested technologies:
-  - [`docs/TECH_STACK.md`](TECH_STACK.md)
-- [x] Architecture blueprints created:
-  - [`docs/architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md)
-  - [`docs/architecture/ASSET_PIPELINE.md`](architecture/ASSET_PIPELINE.md)
-  - [`docs/architecture/ANIMATION_ENGINE.md`](architecture/ANIMATION_ENGINE.md)
-  - [`docs/architecture/ROAD_SYSTEM.md`](architecture/ROAD_SYSTEM.md)
-- [x] Visual & motion blueprints created:
-  - [`docs/design/VISUAL_IDENTITY.md`](design/VISUAL_IDENTITY.md)
-  - [`docs/design/DESIGN_SYSTEM.md`](design/DESIGN_SYSTEM.md)
-  - [`docs/animation/STORYBOARD.md`](animation/STORYBOARD.md)
-  - [`docs/animation/MOTION_SPECIFICATIONS.md`](animation/MOTION_SPECIFICATIONS.md)
-- [x] Index files synchronized (`README.md`, `docs/ARCHITECTURE.md`, `docs/USER_PROFILE.md`).
-- [x] Zero website code, car illustrations, animation components, or commits created.
-
-### Open Decisions Blocking Phase 01
-1. **Commit approval:** Approve committing these Phase 00 documentation updates (`docs(foundation): complete Phase 00 specs and research`).
-2. **`stale-spectrum/` disposition:** Already committed inside external commit `69c963f` — decide whether to adopt/promote it to repo root, leave archived, or remove in a clean forward commit (never rewrite history).
-3. **Ground polarity:** Confirm Light Editorial (recommended default) vs Dark Matte Ground for `DESIGN_SYSTEM.md`.
-4. **Optional accent:** Confirm pure monochrome vs one restrained signal accent (e.g., `#B8292F` for brake/ignition indicator).
-5. **Profile confirmations:** Confirm whether to publish `bakkeraganesh@gmail.com`, exclude `bganesh_csm246606@mgit.ac.in`, confirm current "Open to" status, clarify fork contributor roles, and choose whether to link/supersede `https://learnerforge.github.io/learnerforge/`.
-6. **License & hosting:** Choose repository license (e.g., MIT) and deployment host (GitHub Pages vs Vercel).
+```mermaid
+flowchart LR
+  A["Stage A: Documentation"] --> B["Stage B: Visual Assets"]
+  B --> C["Stage C: Master SVG"]
+  C --> D["Stage D: Road System"]
+  D --> E["Stage E: Astro Foundation"]
+  E --> F["Stage F: Portfolio Content"]
+  F --> G["Stage G: GSAP Animation"]
+  G --> H["Stage H: Responsive & A11y QA"]
+  H --> I["Stage I: Perf, CI & Deploy"]
+```
 
 ---
 
-## 3. `AGENTS.md` §13 Documentation Mapping
+## 2. Authoritative Stage Sequence (Stages A–I)
 
-| `AGENTS.md` Path | Current Location / Status |
-| --- | --- |
-| `docs/PROJECT_BRIEF.md` | [`docs/PROJECT_BRIEF.md`](PROJECT_BRIEF.md) |
-| `docs/ARCHITECTURE.md` | Index pointer → [`docs/architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md) |
-| `docs/USER_PROFILE.md` | Index pointer → [`docs/developer-profile/PROFILE.md`](developer-profile/PROFILE.md) |
-| `docs/DESIGN_SYSTEM.md` | Planned location consolidated at [`docs/design/DESIGN_SYSTEM.md`](design/DESIGN_SYSTEM.md) |
-| `docs/ANIMATION_SYSTEM.md` | Consolidated at [`docs/architecture/ANIMATION_ENGINE.md`](architecture/ANIMATION_ENGINE.md) & [`docs/animation/MOTION_SPECIFICATIONS.md`](animation/MOTION_SPECIFICATIONS.md) |
-| `docs/ASSET_PIPELINE.md` | Consolidated at [`docs/architecture/ASSET_PIPELINE.md`](architecture/ASSET_PIPELINE.md) |
-| `docs/STORYBOARD.md` | Consolidated at [`docs/animation/STORYBOARD.md`](animation/STORYBOARD.md) |
-| `docs/TESTING.md` | Planned for Phase 06 |
-| `docs/CHANGELOG.md` | Planned for Phase 01+ |
-| `docs/PHASE_TRACKER.md` | This file |
+| Stage | Name | Dependencies | Deliverables | Acceptance Criteria | Required Tests | Approval Status | Commit Reference |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **A** | **Documentation completion** | Repo verified | Complete `user/` handbook (6 files), reconciled `README.md`, `docs/PHASE_TRACKER.md`, updated `ARCHITECTURE.md`, reconciled `CAR_REFERENCE_EVALUATION.md` & `MASTER_CAR_GENERATION_PROMPT.md` | Single consistent status across all docs; zero broken links; zero secret hits; all unknowns marked `PENDING DECISION`; zero code/SVGs added | File existence, link validation, secret scan, `git diff` review | **IN REVIEW (Uncommitted)** | Prior baselines: `cf17586`, `905f45e`, `1e1f068`, `b368ffd` |
+| **B** | **Visual asset preparation** | Stage A approval + `PD-01` | Final owner sign-off on `reference-media/master-car-ref-01.jpg` (or replacement Google Flow candidate) + locked measurement sheet | `7/7` hard fail gates `PASS`, `≥ 26/30` score, collinear wheel centers & `0 px` baseline delta, gitignored isolation | Visual inspection, PIL dimension/baseline check, `git status` isolation | **CANDIDATE EVALUATED — AWAITING `PD-01` SIGN-OFF** | `b368ffd` (evaluation logged) |
+| **C** | **Master SVG** | Stage B sign-off | Hand-authored modular `MasterCar.astro` (`viewBox="0 0 400 140"`, 9 `<g>` IDs), `public/favicon.svg`, updated `user/ASSET_REGISTER.md` | Exact `<circle r="22">` wheels on `y = 94`; zero auto-trace noise; `≤ 8 KB` raw SVG; crisp at `80px–180px` | Group-ID check, file-size check, visual scale inspection | `NOT STARTED` | — |
+| **D** | **Road architecture** | Stage C complete | `src/motion/roadGeometry.ts`, `src/components/visual/MasterRoad.astro`, geometry unit tests | Single `<path>` (`1` `M` command), strictly monotonic Y, finite coords, desktop/tablet/mobile rules | Unit tests (`roadGeometry`) across 3 viewport classes | `NOT STARTED` | — |
+| **E** | **Website foundation** | Stage D + `PD-02`, `PD-03`, `PD-09`, `PD-11` | Root Astro 7 + `astro/tsconfigs/strict`, forward removal of `stale-spectrum/`, `src/styles/tokens.css`, `base.css`, `layout.css`, `LICENSE`, `docs/CHANGELOG.md` | Zero React runtime in base shell; clean strict build; WCAG contrast `≥ 4.5:1` tokens | `astro check`, `tsc --noEmit`, `astro build`, contrast audit | `NOT STARTED` | — |
+| **F** | **Portfolio content and sections** | Stage E + `PD-04`–`PD-08` | Typed `src/data/*.ts`, `BaseLayout`, `Header`, `Footer`, all 7 semantic sections & UI primitives | Zero `UNKNOWN` claims; honest fork attribution; full readability without JS | Data schema tests, HTML landmark check, link verification | `NOT STARTED` | — |
+| **G** | **Animation integration** | Stage F complete | `src/motion/carStates.ts`, `timeline.ts`, `reducedMotion.ts` (GSAP + ScrollTrigger + MotionPathPlugin) | All 10 states working; smooth forward & reverse scroll; zero scroll hijacking; calm static reduced-motion | Bidirectional scroll verification, reduced-motion check, GSAP license check | `NOT STARTED` | — |
+| **H** | **Responsive and accessibility QA** | Stage G complete | `docs/TESTING.md`, Playwright E2E suite, `@axe-core/playwright`, link validation | `0` overflow on 5 viewports, `0` text behind SVG, `0` critical/serious axe bugs, `0` console errors | Playwright 5-viewport matrix + axe-core + keyboard nav + link check | `NOT STARTED` | — |
+| **I** | **Performance, CI and deployment** | Stage H + `PD-10` | `.github/workflows/ci.yml`, Lighthouse baseline, live deployment verification, final `CHANGELOG.md` | Measured LCP/CLS/INP & JS size recorded; green CI run; live HTTP 200 verified | Lighthouse CLI, bundle size report, live CI & deployed URL checks | `NOT STARTED` | — |
+
+---
+
+## 3. Reconciliation Note (Historical Phase Labels → Stages A–I)
+
+Earlier commits used numbered phase labels (`Phase 00`, `Phase 01A`, `Phase 01B`, `Phase 02`). They map cleanly into the canonical **Stages A–I** above:
+
+- `Phase 00` (`cf17586`) + `Phase 01A` (`905f45e`) + current `user/` handbook & reconciliation → **Stage A**
+- `Phase 02` prompt prep (`1e1f068`) & reference evaluation (`b368ffd`) → **Stage B**
+- `Phase 02` manual SVG reconstruction → **Stage C**
+- `Phase 01B` root Astro scaffold & tokens → **Stage E** *(intentionally sequenced after Stages C–D so assets and road spec are locked first)*
+
+---
+
+## 4. Planned Future Documents (Not Yet Due)
+
+- `docs/TESTING.md` → **Stage H**
+- `docs/CHANGELOG.md` → **Stage E+**

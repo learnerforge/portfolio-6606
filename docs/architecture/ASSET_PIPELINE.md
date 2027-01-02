@@ -50,19 +50,21 @@ public/                          # Minimal static files (favicon.svg, robots.txt
 
 ---
 
-## 3. Canonical Car Rig Specification (Target Structure for Phase 02)
+## 3. Canonical Car Rig Specification (Target Structure for Stage C)
 
-Single `<svg>` / `<g id="master-car">` with consistent internal coordinate space (exact final `viewBox` locked in Phase 02):
+Single `<svg viewBox="0 0 400 140">` / `<g id="master-car">` with consistent internal coordinate space (see [`../../user/DESIGN_AND_MOTION_SPEC.md`](../../user/DESIGN_AND_MOTION_SPEC.md)):
 
 | Group ID | Contents | Animatable Properties |
 | --- | --- | --- |
-| `#car-chassis` | Continuous outer silhouette (long bonnet, low sweeping fenders, tail) | `transform` (pitch, subtle body roll, suspension bounce) |
-| `#car-cockpit` | Minimal windshield line, driverless teardrop headrest / seat hint | Inherits chassis transform |
-| `#car-wheel-front` | Outer tire ellipse/circle + minimalist rim/spoke lines | `transform: rotate()` around exact geometric wheel center |
-| `#car-wheel-rear` | Matching tire + rim/spoke geometry | `transform: rotate()` synchronized with road progress |
-| `#car-underbody` | Minimal ground/contact shadow stroke line (flat monochrome) | `scaleX` / `opacity` subtly tied to braking/hop |
+| `#master-car` | Root wrapper for complete rig | `MotionPathPlugin` position, `autoRotate`, drift slip |
+| `#car-body` | Main central hull, roofline, rear haunch, sill line | `transform` (pitch, suspension bounce, micro-tremor) |
+| `#car-nose` | Rounded plunging front overhang & front fender crest | Isolated path control co-moving with `#car-body` |
+| `#car-cockpit` | Raked windshield line, teardrop side glass, door seam | Inherits `#car-body` transform |
+| `#car-wheel-front` | Exact `<circle cx="296" cy="94" r="22">` + rim + 5 ticks | `rotation` around exact center `(296, 94)` |
+| `#car-wheel-rear` | Exact `<circle cx="96" cy="94" r="22">` + rim + 5 ticks | `rotation` around exact center `(96, 94)` |
+| `#car-underbody` | Minimal flat ground/contact hairline | `scaleX` / `opacity` subtly tied to braking/pitch |
 | `#car-exhaust` | 1–3 minimalist speed/ignition exhaust pulse strokes | `stroke-dashoffset`, `opacity` |
-| `#car-brake` | Optional minimal tail/brake indicator (monochrome or single approved accent) | `opacity` during `braking` / `pit-stop` |
+| `#car-brake` | Optional minimal tail/brake indicator | `opacity` during `braking` / `pit-stop` |
 
 ---
 

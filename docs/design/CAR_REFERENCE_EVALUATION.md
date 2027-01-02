@@ -1,8 +1,8 @@
 # Master Car Reference Evaluation Rubric — portfolio-6606
 
-> **Phase:** 02 — Quality Gate & Acceptance Checklist  
-> **Usage:** Score every generated Google Flow candidate image against this rubric before approving it as the canonical reference for manual SVG reconstruction.  
-> **Status:** Rubric ready — **awaiting prompt approval and candidate image generation.**
+> **Stage:** **B — Visual Asset Preparation**  
+> **Usage:** Score every generated reference candidate image against this rubric before approving it as the canonical reference for manual SVG reconstruction (Stage C).  
+> **Current Status:** Candidate 01 (`master-car-ref-01.jpg`, stored locally in gitignored `reference-media/` — **not tracked on GitHub**) passed **7/7** hard fail gates and scored **28.5/30**. Final owner sign-off (`PD-01`) pending.
 
 ---
 

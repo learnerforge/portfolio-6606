@@ -1,0 +1,121 @@
+# Project State — `portfolio-6606`
+
+> **Snapshot Verified:** 2027-01-02  
+> **Repository:** <https://github.com/learnerforge/portfolio-6606> (`PUBLIC`)  
+> **Branch:** `main` (tracking `origin/main`, synchronized `0` ahead / `0` behind)  
+> **Verified HEAD Commit:** `b368ffddedf9601c22c4656a07a43dc8332bee76`  
+> **Authoritative Stage:** **Stage A — Documentation Completion (`IN REVIEW — Uncommitted`)**
+
+---
+
+## 1. Current Stage Summary
+
+We are strictly in the **documentation and planning stage**. **Website implementation is NOT approved.**
+
+| Status Flag | Meaning |
+| --- | --- |
+| Research & planning | Completed and committed through `b368ffd` |
+| Reference image (`master-car-ref-01.jpg`) | Exists locally inside gitignored `reference-media/` (not tracked on GitHub); passed `7/7` hard gates and scored `28.5/30` in [`CAR_REFERENCE_EVALUATION.md`](../docs/design/CAR_REFERENCE_EVALUATION.md) |
+| `user/` operational handbook | Created in this Stage A working tree (uncommitted, awaiting owner review) |
+| Production website / Astro app / SVG / GSAP | **NOT STARTED** — explicitly restricted |
+
+---
+
+## 2. Verified Commit History (`origin/main`)
+
+| Short SHA | Full SHA / Note | Commit Message | Content |
+| --- | --- | --- | --- |
+| `b368ffd` | `b368ffddedf9601c22c4656a07a43dc8332bee76` (HEAD) | `docs(assets): evaluate canonical master car reference` | Evaluation rubric populated for `master-car-ref-01.jpg` + `PHASE_TRACKER.md` |
+| `1e1f068` | `1e1f068599629203dea07f9b39e0e9103be305a9` | `committed at 2027-01-02 08:31:36` *(auto-commit)* | Phase 02 concept directions, Google Flow prompt, updated spec |
+| `905f45e` | `905f45e5b6eb8219e23d8f3fb1155674c6b8e2e2` | `docs(research): complete starter and visual research` | `STARTER_AUDIT.md`, `VISUAL_REFERENCE_RESEARCH.md`, `MASTER_CAR_SPECIFICATION.md` |
+| `cf17586` | `cf175867866bff1371c51d461230f71fea228493` | `committed at 2027-01-01 23:11:08` *(auto-commit)* | Structured `docs/` specs, 11-tech evaluation, profile research |
+| `69c963f` | `69c963f623fad463733bfb8a7d0cdf268cccd953` | `committed at 2027-01-01 22:56:20` *(auto-commit)* | Initial docs + pre-existing `stale-spectrum/` Astro starter |
+| `4c4818c` | `4c4818cdfd665eaf3e332ff193edef5f0e70f4f8` | `Initial commit` | Initial 16-byte `README.md` |
+
+*(Note: Never rewrite history or force-push to alter auto-commit messages `69c963f`, `cf17586`, or `1e1f068`.)*
+
+---
+
+## 3. Existing Repository Structure
+
+```text
+portfolio-6606/
+├── AGENTS.md                        # Master project constitution (tracked)
+├── README.md                        # Repository overview & doc map (tracked)
+├── .gitignore                       # Ignores node_modules, dist, .env, reference-media/, videos (tracked)
+├── user/                            # Operational handbook (NEW — uncommitted Stage A)
+│   ├── README.md
+│   ├── PROJECT_STATE.md
+│   ├── ASSET_REGISTER.md
+│   ├── DESIGN_AND_MOTION_SPEC.md
+│   ├── ROADMAP_AND_PROMPTS.md
+│   └── EXECUTION_AND_ACCEPTANCE.md
+├── docs/                            # Detailed specifications & research (tracked)
+│   ├── PHASE_TRACKER.md             # Authoritative Stages A–I tracker
+│   ├── PROJECT_BRIEF.md
+│   ├── TECH_STACK.md
+│   ├── ARCHITECTURE.md              # Index pointer → docs/architecture/*
+│   ├── USER_PROFILE.md              # Index pointer → docs/developer-profile/*
+│   ├── developer-profile/           # PROFILE.md, PROJECT_INVENTORY.md, TECHNICAL_EVIDENCE.md
+│   ├── research/                    # STARTER_AUDIT.md, VISUAL_REFERENCE_RESEARCH.md
+│   ├── architecture/                # ARCHITECTURE.md, ASSET_PIPELINE.md, ANIMATION_ENGINE.md, ROAD_SYSTEM.md
+│   ├── design/                      # VISUAL_IDENTITY.md, DESIGN_SYSTEM.md, MASTER_CAR_SPECIFICATION.md,
+│   │                                # CAR_CONCEPT_DIRECTIONS.md, MASTER_CAR_GENERATION_PROMPT.md,
+│   │                                # CAR_REFERENCE_EVALUATION.md
+│   └── animation/                   # STORYBOARD.md, MOTION_SPECIFICATIONS.md
+├── reference-media/                 # GITIGNORED local-only raw reference storage
+│   ├── master-car-ref-01.jpg        # 1344×756 JPEG (249,998 B) — reference only, never bundled
+│   └── provenance.md                # Local provenance notes
+└── stale-spectrum/                  # Tracked Astro ^7.5.8 starter (from 69c963f; untouched, scheduled for forward removal in Stage E)
+```
+
+---
+
+## 4. Work Completed vs Not Yet Started
+
+### Completed (Documentation & Research)
+- Repository verification, remote/ownership checks (`learnerforge`, `ADMIN`).
+- Public GitHub research across all 19 public repos (13 non-fork incl. `portfolio-6606`, 6 forks) with source URLs.
+- 11-technology evaluation (`Astro`, `React`, `TypeScript`, `SVG`, `GSAP`, `ScrollTrigger`, `MotionPathPlugin`, `FFmpeg`, `OpenCV`, `Inkscape`, `Playwright`).
+- Read-only audit of `stale-spectrum/` recommending Option B (fresh root Astro 7 app; forward removal of `stale-spectrum/`).
+- Historical endurance car research, Direction A approval, strict orthographic prompt & negative prompt, and Candidate 01 evaluation (`master-car-ref-01.jpg`, `7/7` hard gates `PASS`, `28.5/30`).
+- Reconciled `user/` handbook + unified **Stages A–I** tracker.
+
+### Not Yet Started (Blocked Pending Stage Approvals)
+- Canonical SVG reconstruction (`MasterCar.astro`).
+- Continuous road implementation (`roadGeometry.ts`, `MasterRoad.astro`).
+- Root Astro 7 + strict TypeScript scaffold & forward removal of `stale-spectrum/`.
+- CSS design token implementation (`tokens.css`, `base.css`, `layout.css`).
+- Portfolio section markup & typed `src/data/*.ts` content modules.
+- GSAP `ScrollTrigger` + `MotionPathPlugin` + 10-state car machine integration.
+- Playwright E2E, `@axe-core/playwright`, link validation, Lighthouse audit, CI workflow, and deployment.
+
+---
+
+## 5. Pending Decisions (`PENDING DECISION`)
+
+| ID | Decision Required | Current Default / Recommendation | Needed By |
+| --- | --- | --- | --- |
+| `PD-01` | Confirm `master-car-ref-01.jpg` as final reference vs generate additional candidates in Google Flow | Accept `master-car-ref-01.jpg` (normalize `r=22` equal wheels on `y=94` in SVG) | Stage B → Stage C |
+| `PD-02` | Ground color polarity (Light Editorial `#F8F8F6` vs Dark Matte `#0D0D0D`) | Light Editorial (Option A) | Stage E |
+| `PD-03` | Optional single functional accent (`#B8292F` brake/ignition cue) vs pure monochrome | Pure monochrome default | Stage E |
+| `PD-04` | Public email display (`bakkeraganesh@gmail.com`) & confirm exclusion of `bganesh_csm246606@mgit.ac.in` | Exclude institutional email; confirm Gmail | Stage F |
+| `PD-05` | Current "Open to" status (internships, research, hackathons, open source) | Confirm active list before publishing | Stage F |
+| `PD-06` | Exact contributor roles on forked repos (`SkillGapAI_Project`, `resume-screening-ml`, `smart-mobility-insights`, `research-regain-windows`) | Show verified commit counts + upstream credit until roles confirmed | Stage F |
+| `PD-07` | Whether to link to or supersede `https://learnerforge.github.io/learnerforge/` | Link as existing showcase until launch | Stage F |
+| `PD-08` | Whether to quote numeric README benchmarks (`Anime-AI`, `OPP-Track`, `AI-GitHub-Repository-Analyzer`, `Responsive-2D-character`) | Keep qualitative until independently re-measured | Stage F |
+| `PD-09` | Repository license (`MIT` vs other) | `MIT` (matches most owned repos) | Stage E |
+| `PD-10` | Primary deployment host (GitHub Pages vs Vercel) | GitHub Pages via GitHub Actions | Stage I |
+| `PD-11` | Forward removal of `stale-spectrum/` at Stage E | Approve clean `git rm -r stale-spectrum/` in Stage E commit | Stage E |
+| `PD-12` | Pause automatic timestamp commits (`committed at ...`) on this repo | Exclude `portfolio-6606` from auto-commit tool during active phases | Immediate |
+
+---
+
+## 6. Explicit Restrictions (Active Now)
+
+- **No** website code, Astro components, or production SVG files yet.
+- **No** new image or video generation.
+- **No** npm dependency installation at repository root.
+- **No** deletion/modification of `stale-spectrum/`.
+- **No** Git history rewrite, force-push, or pull requests.
+- **No** commit or push until owner explicitly approves the completed Stage A report.

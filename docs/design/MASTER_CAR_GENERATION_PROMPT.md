@@ -1,8 +1,8 @@
 # Master Car Generation Prompt — Google Flow
 
-> **Phase:** 02 — Reference Image Prompt Preparation  
+> **Stage:** **B — Visual Asset Preparation**  
 > **Selected Direction:** **Direction A — Pure Minimalist Technical Outline** (see [`CAR_CONCEPT_DIRECTIONS.md`](CAR_CONCEPT_DIRECTIONS.md))  
-> **CRITICAL STATUS:** **DESIGN APPROVED — MASTER IMAGE GENERATION PENDING.** Do not create production SVGs or start Phase 03 until the generated master reference image is supplied and passes [`CAR_REFERENCE_EVALUATION.md`](CAR_REFERENCE_EVALUATION.md).
+> **Current Status:** Prompt approved and Candidate 01 generated locally at gitignored `reference-media/master-car-ref-01.jpg` (`1344 × 756` JPEG, not tracked on GitHub). Evaluated in [`CAR_REFERENCE_EVALUATION.md`](CAR_REFERENCE_EVALUATION.md) (`7/7` hard gates `PASS`, `28.5/30`). **Awaiting owner `PD-01` sign-off** to lock Candidate 01 for Stage C SVG reconstruction (or generate an additional Google Flow candidate).
 
 ---
 

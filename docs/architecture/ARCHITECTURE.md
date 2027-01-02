@@ -81,19 +81,66 @@ portfolio-6606/
 
 Every portfolio data record uses strict TypeScript discriminated unions derived from [`../developer-profile/PROFILE.md`](../developer-profile/PROFILE.md) and [`../developer-profile/PROJECT_INVENTORY.md`](../developer-profile/PROJECT_INVENTORY.md):
 
-- `ownership`: `'original' | 'collaborative-fork'`
-- `verificationStatus`: `'VERIFIED' | 'USER_CONFIRMATION_REQUIRED'` (items marked `UNKNOWN` cannot compile into production arrays)
-- `evidenceUrls`: non-empty `readonly string[]` linking to GitHub repos, READMEs, or source files
+```ts
+export type VerificationStatus = 'VERIFIED' | 'USER_CONFIRMATION_REQUIRED';
+export type OwnershipType = 'original' | 'collaborative-fork';
+
+export interface ProjectRecord {
+  readonly id: string;
+  readonly title: string;
+  readonly tier: 'featured' | 'lab' | 'foundation' | 'collaboration';
+  readonly ownership: OwnershipType;
+  readonly upstreamRepo?: string; // Required when ownership === 'collaborative-fork'
+  readonly repoUrl: string;
+  readonly liveUrl?: string;
+  readonly summary: string;
+  readonly stack: readonly string[];
+  readonly license: string | 'Not specified';
+  readonly lastPushedAt: string; // ISO date from GitHub API
+  readonly verificationStatus: VerificationStatus;
+  readonly evidenceUrls: readonly [string, ...string[]]; // non-empty
+}
+```
+
+- Items classified `UNKNOWN` **cannot compile** into production arrays.
 - Zero runtime API calls, zero backend, zero tracking cookies.
 
-## 5. Deployment & CI Architecture
+## 5. SEO, Browser Support & Security Requirements
+
+### SEO Requirements
+- Unique `<title>` and `<meta name="description">` on `index.astro`.
+- Canonical `<link rel="canonical">` once final production URL is locked (`PD-10`).
+- Open Graph (`og:title`, `og:description`, `og:type`, `og:url`) & Twitter Card tags (`summary`).
+- Semantic single `<h1>` (`Ganesh Bakkera`), ordered `<h2>`/`<h3>` hierarchy, `robots.txt`, and `sitemap.xml` (if multi-page ever added).
+- Minimal JSON-LD `Person` schema using **only** `VERIFIED` public fields (no fabricated education dates or employment).
+
+### Browser Support Matrix
+- **Primary targets:** Latest 2 stable releases of Chrome, Edge, Firefox, and Safari (desktop & mobile iOS/Android).
+- **Graceful baseline:** Older browsers or disabled JS still display complete semantic HTML, static inline SVGs, and full navigation.
+
+### Security & Dependency Management
+- Zero runtime backend, zero user accounts, zero cookies, zero secret keys in client code.
+- Minimal dependency tree (`astro`, `@astrojs/check`, `typescript`, `gsap`, and dev-only QA tools).
+- Lockfile committed (`package-lock.json`); run `npm audit` cleanly before deployment (`Stage I`).
+- External links use `rel="noopener noreferrer"` when opening new tabs.
+- Static hosting friendly with strict Content Security Policy (no `unsafe-eval`, no untrusted third-party scripts).
+
+## 6. Deployment & CI Architecture
+
+```mermaid
+flowchart LR
+  Push["Push to main"] --> CI["GitHub Actions CI"]
+  CI --> Check["npm ci + astro check + tsc"]
+  Check --> Test["Unit tests + astro build"]
+  Test --> QA["Playwright smoke + link check"]
+  QA --> Deploy["Static deploy dist/ (PD-10: Pages or Vercel)"]
+```
 
 - **Build output:** Pure static HTML/CSS/SVG/minimal JS in `dist/`.
-- **Primary target:** GitHub Pages via `.github/workflows/ci.yml` + Pages deploy action (or Vercel if preferred by owner).
-- **CI gates (Phase 07):** `npm ci` → typecheck → lint → unit tests → `astro build` → Playwright smoke & link checks.
-- **Security posture:** Static assets only; no secrets, no dynamic backend endpoints, clean CSP compatibility.
+- **Primary target (`PENDING DECISION PD-10`):** GitHub Pages via `.github/workflows/ci.yml` + Pages deploy action, or Vercel.
+- **Security posture:** Static assets only; no secrets, no dynamic backend endpoints.
 
-## 6. Architectural Decisions Record (Phase 00)
+## 7. Architectural Decisions Record
 
 | Decision | Rationale |
 | --- | --- |
@@ -102,3 +149,4 @@ Every portfolio data record uses strict TypeScript discriminated unions derived 
 | DOM-anchored road geometry | Prevents curve/card desynchronization across fonts, viewports, and content edits |
 | Reference media excluded from `src/` and `public/` | Prevents bundle bloat and enforces `AGENTS.md` §8 |
 | No native scroll hijacking | Preserves browser accessibility, momentum, keyboard scroll, and anchor navigation (`AGENTS.md` §10) |
+| Forward removal of `stale-spectrum/` at Stage E | Keeps root clean without rewriting Git history (`AGENTS.md` §3; `PD-11`) |
