@@ -1,6 +1,6 @@
 # Public Project Inventory — `learnerforge`
 
-> **Snapshot Date:** 2027-01-01  
+> **Snapshot Date:** 2027-01-02  
 > **Source API:** https://api.github.com/users/learnerforge/repos (19 public repositories total: 13 non-fork including `portfolio-6606`, 6 forks).  
 > **Rule:** Original repositories and forked repositories are strictly separated. Upstream code is never attributed solely to `learnerforge`.
 
@@ -109,8 +109,13 @@
 - **Portfolio Role:** Cross-link / reference only.
 
 ### 1.13 `portfolio-6606` (This Repository)
-- **URL:** https://github.com/learnerforge/portfolio-6606
-- **Branch / Status:** `main` · Phase 00 initialization & blueprint (not yet implemented).
+- **URL:** https://github.com/learnerforge/portfolio-6606 · **Live target:** https://learnerforge.github.io/portfolio-6606/
+- **Branch / Status:** `main` · Astro 7 static portfolio with TypeScript content modules, GSAP scroll experience, Three.js Mustang hero, responsive section components, typed project data, unit / Playwright / axe-core tests and GitHub Pages CI deployment.
+- **Current Sections:** Hero, About, Selected Engineering Work, Lab Builds, Collaborative Repositories, Technical Evidence, Contact.
+- **Current Curated Records:** 5 featured projects, 4 lab/foundation entries, 4 collaborative/forked entries.
+- **Current Quality Gate:** Latest observed workflow on 2027-01-02 failed in 8 E2E tests; the CI log reports missing `#master-car` in the page and serious contrast failures in the About principles section. Do not label the current site production-ready until these are fixed.
+- **Portfolio Content Audit:** [Frontend & Backend Audit](https://github.com/learnerforge/portfolio-6606/blob/main/docs/PORTFOLIO_FRONTEND_BACKEND_AUDIT.md).
+- **Portfolio Role:** Primary professional portfolio; content accuracy, accessibility and visual-system integration are the next priorities.
 
 ---
 
