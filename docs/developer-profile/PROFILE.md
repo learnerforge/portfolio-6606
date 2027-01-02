@@ -45,7 +45,24 @@ All items below are quoted/paraphrased directly from the owner's public profile 
 
 ---
 
-## 3. Items Classified `UNKNOWN` (Do Not Publish)
+## 3. Verified Professional Experience & Activity
+
+The following records are supported by private primary-source email and formal-document evidence reviewed on 2027-01-02. The public portfolio should use only the concise, non-confidential summaries below. Full source documents and private correspondence must remain private.
+
+| Date | Record | Verified status | Publication note |
+|---|---|---|---|
+| 21 Oct 2024 | TCS iON — Introduction to Soft Skills, Batch 04 | Completion notification received | Course / learning record; certificate file not independently inspected. |
+| 21–24 Aug 2026 | ISRO Bharatiya Antariksh Hackathon 2026 | Participant certificate issued | One achievement; two emails refer to the same certificate ID. |
+| 27 Sep–27 Dec 2026 | VRITTIFY AI — AI/ML Intern (Remote) | Three-month internship completed; experience letter issued | Letter confirms product development, research and operations support. Keep internal project details confidential. |
+| 25 Oct 2026 | Hacktoberfest Hack Day Hyderabad × Kramer's Community | Organizer follow-up states attendance | Community event; no award or contribution count implied. |
+| 13 Nov 2026 | Social Winter of Code (SWOC) | Contributor selection confirmed | Selection is verified; actual accepted / merged contributions require separate GitHub evidence. |
+| 20 Dec 2026 | Google Cloud Arcade Build-a-thon — Deploy Your AI Agent | Submission verification passed; 7 Arcade points | Verified build activity, not a competition win. |
+| 30 Dec 2026 | Honeywell Future Skills Edge Program | Final submission approved; completion notification received | Exact certificate title / credential metadata still needs inspection. |
+| 29 Dec 2026 | IIRS–ISRO Course 197 — Geodata Processing using Python and Machine Learning | Application approved | Scheduled for 18–29 Jan 2027; upcoming, not completed. |
+
+Additional registration / application records and evidence gaps are maintained in [CAREER_AND_ACTIVITY_TIMELINE.md](CAREER_AND_ACTIVITY_TIMELINE.md). That document distinguishes registration, selection, attendance, completion and awards and should be treated as the detailed evidence register.
+
+## 4. Items Classified `UNKNOWN` (Do Not Publish)
 
 None of the following appear as verified facts in inspected public documentation and **must not** be fabricated or inferred:
 
@@ -60,9 +77,10 @@ None of the following appear as verified facts in inspected public documentation
 
 ---
 
-## 4. Portfolio Positioning Summary
+## 5. Portfolio Positioning Summary
 
 The verified public evidence supports positioning Ganesh Bakkera as a **practical AI/ML and software systems builder** whose standout trait across multiple repositories is engineering discipline: safety gates, provenance tracking, explicit documentation of limitations, hardware-budgeted design, and automated verification.
 
 For project-level details, see [`PROJECT_INVENTORY.md`](PROJECT_INVENTORY.md).  
-For source-file and capability mapping, see [`TECHNICAL_EVIDENCE.md`](TECHNICAL_EVIDENCE.md).
+For source-file and capability mapping, see [`TECHNICAL_EVIDENCE.md`](TECHNICAL_EVIDENCE.md).  
+For the detailed chronological career and activity evidence register, see [`CAREER_AND_ACTIVITY_TIMELINE.md`](CAREER_AND_ACTIVITY_TIMELINE.md).
