@@ -31,6 +31,7 @@ npm run preview    # preview dist/ locally
 | [`user/DESIGN_AND_MOTION_SPEC.md`](user/DESIGN_AND_MOTION_SPEC.md) | Unified car proportions, 9-group SVG rig, continuous road & 10-state motion contract |
 | [`user/ROADMAP_AND_PROMPTS.md`](user/ROADMAP_AND_PROMPTS.md) | Ordered execution prompts (01–13) mapped to Stages A–I |
 | [`user/EXECUTION_AND_ACCEPTANCE.md`](user/EXECUTION_AND_ACCEPTANCE.md) | Entry conditions, tests, failure gates, commit standards & rollback manual |
+| [`docs/developer-profile/CAREER_AND_ACTIVITY_TIMELINE.md`](docs/developer-profile/CAREER_AND_ACTIVITY_TIMELINE.md) | Verified career, program and event timeline with publication boundaries |
 
 ## Detailed Specifications (`docs/`)
 
